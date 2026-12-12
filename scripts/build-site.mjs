@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 import { COMPANY, CATEGORIES } from "./catalog.mjs";
 import { CATEGORY_THEMES } from "./category-themes.mjs";
 import { composeCategoryPage } from "./category-layouts.mjs";
@@ -8,6 +9,15 @@ import { composeSubcategoryPage } from "./subcategory-layouts.mjs";
 const ROOT = process.cwd();
 const BUSINESSES_DIR = path.join(ROOT, "businesses");
 fs.mkdirSync(BUSINESSES_DIR, { recursive: true });
+
+function assetHash(relPath) {
+  try {
+    const buf = fs.readFileSync(path.join(ROOT, relPath));
+    return crypto.createHash("md5").update(buf).digest("hex").slice(0, 8);
+  } catch {
+    return "1";
+  }
+}
 
 function esc(str) {
   return String(str)
@@ -313,6 +323,19 @@ function renderFooter() {
 }
 
 function renderDocument({ title, description, canonicalPath, activePath, bodyHtml, includeIntro = false, includeCatalogScript = false, jsonLd = null }) {
+  const depth = String(canonicalPath || "").startsWith("/businesses/") ? 1 : 0;
+  const prefix = depth === 1 ? "../" : "";
+  const cssVersion = assetHash("assets/css/styles.css");
+  const jsVersion = assetHash("assets/js/main.js");
+  const catalogVersion = assetHash("assets/js/catalog-data.js");
+
+  const rewriteBodyPaths = (htmlStr) =>
+    String(htmlStr || "")
+      .replace(/\b(src|href)="\/assets\/([^"]+)"/g, (_, attr, rest) => `${attr}="${prefix}assets/${rest}"`)
+      .replace(/\b(href|data-base-href)="\/businesses\/([^"]*)"/g, (_, attr, rest) => `${attr}="${prefix}businesses/${rest}"`)
+      .replace(/\b(href|data-base-href)="\/(index\.html|about\.html|industries\.html|initiatives\.html|contact\.html|privacy-policy\.html|terms\.html|disclaimer\.html)([^"]*)"/g, (_, attr, file, q) => `${attr}="${prefix}${file}${q}"`)
+      .replace(/\bhref="\/"/g, `href="${prefix}index.html"`);
+
   const orgJsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -332,27 +355,7 @@ function renderDocument({ title, description, canonicalPath, activePath, bodyHtm
     contactPoint: [{ "@type": "ContactPoint", telephone: COMPANY.phone, email: "contact@scavex.in", contactType: "corporate enquiries" }],
   };
 
-  return `<!DOCTYPE html>
-<html lang="en-IN">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${esc(title)}</title>
-  <meta name="description" content="${esc(description)}">
-  <link rel="canonical" href="https://scavex.in${esc(canonicalPath)}">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="${esc(title)}">
-  <meta property="og:description" content="${esc(description)}">
-  <meta property="og:url" content="https://scavex.in${esc(canonicalPath)}">
-  <meta property="og:image" content="https://scavex.in/assets/images/scavex-logo.png">
-  <link rel="icon" href="/assets/images/scavex-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/styles.css">
-  <script type="application/ld+json">${JSON.stringify(jsonLd || orgJsonLd)}</script>
-</head>
-<body>
+  const renderedShell = rewriteBodyPaths(`
   <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
   <a href="#main-content" class="skip-link">Skip to main content</a>
   ${includeIntro
@@ -373,9 +376,32 @@ function renderDocument({ title, description, canonicalPath, activePath, bodyHtm
   <main id="main-content">
     ${bodyHtml}
   </main>
-  ${renderFooter()}
-  ${includeCatalogScript ? '<script src="/assets/js/catalog-data.js" defer></script>' : ""}
-  <script src="/assets/js/main.js" defer></script>
+  ${renderFooter()}`);
+
+  return `<!DOCTYPE html>
+<html lang="en-IN" data-base-prefix="${prefix}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}">
+  <link rel="canonical" href="https://scavex.in${esc(canonicalPath)}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:url" content="https://scavex.in${esc(canonicalPath)}">
+  <meta property="og:image" content="https://scavex.in/assets/images/scavex-logo.png">
+  <link rel="icon" href="${prefix}assets/images/scavex-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="${prefix}assets/css/styles.css?v=${cssVersion}">
+  <script type="application/ld+json">${JSON.stringify(jsonLd || orgJsonLd)}</script>
+</head>
+<body>
+  ${renderedShell}
+  ${includeCatalogScript ? `<script src="${prefix}assets/js/catalog-data.js?v=${catalogVersion}" defer></script>` : ""}
+  <script src="${prefix}assets/js/main.js?v=${jsVersion}" defer></script>
 </body>
 </html>`;
 }

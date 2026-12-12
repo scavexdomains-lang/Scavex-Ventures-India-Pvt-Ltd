@@ -3,9 +3,48 @@
   "buildCommand": "node scripts/build-site.mjs",
   "outputDirectory": ".",
   "cleanUrls": false,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/businesses",
+      "destination": "/businesses/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/businesses/",
+      "destination": "/businesses/index.html",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
-      "source": "/assets/(.*)",
+      "source": "/assets/css/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    },
+    {
+      "source": "/assets/js/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    },
+    {
+      "source": "/assets/images/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

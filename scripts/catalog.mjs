@@ -133,8 +133,8 @@ export const CATEGORIES = [
         title: "Finance-Related Advisory",
         summary:
           "Practical business finance guidance, commercial viability support, and financial facilitation.",
-        image: "/assets/images/subcategories/sub-finance.jpg",
-        imageAlt: "Executive reviewing financial planning documents on a bright desk",
+        image: "/assets/images/subcategories/sub-fin-facilitation.jpg",
+        imageAlt: "Bright corporate financial glass tower representing advisory services",
         whatItMeans:
           "Growing enterprises need clear financial planning, budgeting discipline, and practical guidance when structuring new ventures or capital expansions.",
         whatScavexOffers:
@@ -156,8 +156,8 @@ export const CATEGORIES = [
         title: "Corporate Business Development",
         summary:
           "Commercial opportunity origination, strategic partnerships, and structured market entry.",
-        image: "/assets/images/about-corporate.jpg",
-        imageAlt: "Modern corporate glass campus representing enterprise partnerships",
+        image: "/assets/images/hero/infrastructure.jpg",
+        imageAlt: "Bright structural glass corporate bridge representing enterprise business development",
         whatItMeans:
           "Business development is about connecting capable suppliers, partners, and buyers to build steady, sustainable revenue channels.",
         whatScavexOffers:
@@ -219,8 +219,8 @@ export const CATEGORIES = [
         title: "Ship Construction & Supervision",
         summary:
           "Ship construction consultancy, yard supervision, owner representative services, and technical inspections.",
-        image: "/assets/images/divisions/maritime.jpg",
-        imageAlt: "Ocean-going vessel underway after maritime construction supervision",
+        image: "/assets/images/subcategories/sub-shipyard-build.jpg",
+        imageAlt: "Commercial vessel undergoing dry-dock construction supervision at shipyard",
         whatItMeans:
           "Building a ship takes months of precision fabrication and machinery installation. Shipowners rely on an experienced representative on-site to verify quality and timelines.",
         whatScavexOffers:
@@ -328,8 +328,8 @@ export const CATEGORIES = [
         title: "Theatre & Multiplex Management",
         summary:
           "Operational coordination, programming strategy, and commercial management for cinemas and multiplexes.",
-        image: "/assets/images/divisions/cinema.jpg",
-        imageAlt: "Cinema projection and film exhibition technology",
+        image: "/assets/images/subcategories/sub-theatre.jpg",
+        imageAlt: "Cinema auditorium seating and bright gold screen curtain",
         whatItMeans:
           "Running a modern cinema or multiplex requires reliable scheduling, projection standards, audience comfort, and sound commercial operations.",
         whatScavexOffers:
@@ -433,8 +433,8 @@ export const CATEGORIES = [
         title: "Spiritual Counselling, Poojas & Events",
         summary:
           "Spiritual counselling, poojas, religious ceremonies, spiritual discourses, and religious events.",
-        image: "/assets/images/divisions/spirituality.jpg",
-        imageAlt: "Serene lotus representing spiritual calm and holistic reflection",
+        image: "/assets/images/subcategories/sub-rituals.jpg",
+        imageAlt: "Illuminated traditional earthen clay diya oil lamp in calm light",
         whatItMeans:
           "Families and communities often seek respectful guidance for sacred ceremonies, daily mindfulness, and meaningful spiritual gatherings.",
         whatScavexOffers:
@@ -521,8 +521,8 @@ export const CATEGORIES = [
         title: "Josiyar.in Platform",
         summary:
           "Dedicated brand, website, and mobile application for astrology and spiritual services under Scavex Ventures.",
-        image: "/assets/images/subcategories/sub-astrology.jpg",
-        imageAlt: "Warm brass lamp symbolising Josiyar.in traditional digital platform",
+        image: "/assets/images/subcategories/sub-josiyar.jpg",
+        imageAlt: "Modern smartphone and laptop workspace supporting Josiyar.in platform",
         whatItMeans:
           "Josiyar.in is Scavex's dedicated digital gateway bringing astrology consultations and horoscope tools to modern web and mobile users.",
         whatScavexOffers:

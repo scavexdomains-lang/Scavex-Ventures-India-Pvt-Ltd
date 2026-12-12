@@ -2,7 +2,7 @@ export const CATEGORY_THEMES = {
   "corporate-consulting": {
     heroVariant: "editorial-split",
     heroLabel: "Multinational Corporate Advisory",
-    heroHeading: "Strategic Thinking. Stronger Businesses. Sustainable Growth.",
+    heroHeading: "Clarity in Strategy. Confidence in Business.",
     promoIntro:
       "Scavex Ventures brings together business consulting, strategic planning and professional advisory capabilities to help organisations identify opportunities, improve operations and navigate business challenges.",
     whatIndustryInvolves:
@@ -156,7 +156,7 @@ export const CATEGORY_THEMES = {
   "cinema-media": {
     heroVariant: "cinema-stage",
     heroLabel: "International Studio & Visual Storytelling",
-    heroHeading: "Stories That Inspire. Media That Connects.",
+    heroHeading: "Stories That Move Beyond the Screen.",
     promoIntro:
       "Scavex explores opportunities across cinema, film production, creative content, media distribution, entertainment and event management.",
     whatIndustryInvolves:
@@ -221,7 +221,7 @@ export const CATEGORY_THEMES = {
   "astrology-spirituality": {
     heroVariant: "sanctuary",
     heroLabel: "Cultural Heritage & Josiyar.in",
-    heroHeading: "Ancient Wisdom. Personal Guidance. Meaningful Experiences.",
+    heroHeading: "Tradition, Guidance and Spiritual Understanding.",
     promoIntro:
       "Discover traditional astrology, spiritual consulting and cultural practices presented through accessible consultation services, spiritual products and related experiences.",
     whatIndustryInvolves:
@@ -298,7 +298,7 @@ export const CATEGORY_THEMES = {
   "political-public-affairs": {
     heroVariant: "charter",
     heroLabel: "Corporate Public Affairs & Policy Consultancy",
-    heroHeading: "Strategy. Communication. Public Affairs.",
+    heroHeading: "Strategy, Communication and Public Affairs.",
     promoIntro:
       "Scavex's political and public affairs activities focus on strategic consulting, communication planning, policy-related research, campaign coordination and corporate-government engagement.",
     whatIndustryInvolves:
@@ -369,7 +369,7 @@ export const CATEGORY_THEMES = {
   "industrial-trade": {
     heroVariant: "mosaic",
     heroLabel: "Multi-Sector B2B Manufacturing & Trading",
-    heroHeading: "Connecting Industries. Supporting Industrial Growth.",
+    heroHeading: "Connecting Industries. Enabling Trade.",
     promoIntro:
       "Explore Scavex's broad industrial business interests across machinery, equipment, metals, electronics, textiles, food products, printing and other commercial product categories.",
     whatIndustryInvolves:
@@ -506,7 +506,7 @@ export const CATEGORY_THEMES = {
   "agriculture-animal-husbandry": {
     heroVariant: "mosaic",
     heroLabel: "Modern Agribusiness, Soil & Dairy Nutrition",
-    heroHeading: "Growing Opportunities. Advancing Agriculture.",
+    heroHeading: "Supporting Agriculture. Growing Possibilities.",
     promoIntro:
       "Explore agricultural solutions and related business opportunities focused on soil improvement, farming productivity, agricultural equipment, organic farming and animal husbandry products.",
     whatIndustryInvolves:
@@ -639,7 +639,7 @@ export const CATEGORY_THEMES = {
   "environmental-management": {
     heroVariant: "charter",
     heroLabel: "Industrial Circularity & Resource Recovery",
-    heroHeading: "Responsible Resources. Smarter Industrial Solutions.",
+    heroHeading: "Responsible Resources. Smarter Industrial Futures.",
     promoIntro:
       "Explore industrial waste management, recycling, processing and resource recovery activities designed around responsible handling and applicable environmental requirements.",
     whatIndustryInvolves:
@@ -709,7 +709,7 @@ export const CATEGORY_THEMES = {
   "social-development": {
     heroVariant: "charter",
     heroLabel: "Scavex Uplift India Foundation · Social Outreach",
-    heroHeading: "Creating Opportunities Through Social Initiatives.",
+    heroHeading: "Creating Opportunities Through Meaningful Initiatives.",
     promoIntro:
       "Explore institutional initiatives and programmes associated with entrepreneurship development, social welfare and government scheme facilitation.",
     whatIndustryInvolves:
@@ -777,7 +777,7 @@ export const CATEGORY_THEMES = {
   "sports-wellness": {
     heroVariant: "sanctuary",
     heroLabel: "Sports Management, Yoga & Natural Vitality",
-    heroHeading: "Performance. Wellbeing. Better Possibilities.",
+    heroHeading: "Performance, Balance and Wellbeing.",
     promoIntro:
       "Scavex explores opportunities in sports management, yoga, wellness consulting, fitness programmes and related natural wellness products.",
     whatIndustryInvolves:

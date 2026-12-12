@@ -5,6 +5,8 @@
   "use strict";
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const siteBase = document.documentElement.getAttribute("data-base-prefix") || "";
+  const relUrl = (p) => siteBase + String(p || "").replace(/^\/+/, "");
 
   /* 00. Top Scroll Progress Bar */
   const progressBar = document.getElementById("scroll-progress-bar");
@@ -193,9 +195,22 @@
           }
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.01, rootMargin: "120px 0px" }
     );
 
+    const revealPendingInView = () => {
+      revealEls.forEach((el) => {
+        if (el.getAttribute("data-reveal") === "pending") {
+          const r = el.getBoundingClientRect();
+          if (r.top <= window.innerHeight + 140) {
+            el.setAttribute("data-reveal", "shown");
+            observer.unobserve(el);
+          }
+        }
+      });
+    };
+
+    window.addEventListener("scroll", revealPendingInView, { passive: true });
     revealEls.forEach((el) => {
       if (el.getAttribute("data-reveal") === "pending") observer.observe(el);
     });
@@ -424,9 +439,9 @@
       const subTiles = cat.subcategories
         .map(
           (sub, idx) => `
-          <a href="/businesses/${escapeHtml(sub.slug)}.html" class="exp-sub-tile">
+          <a href="${relUrl(`businesses/${encodeURIComponent(sub.slug)}.html`)}" class="exp-sub-tile">
             <div class="exp-sub-thumb">
-              <img src="${escapeHtml(sub.image)}" alt="${escapeHtml(sub.imageAlt)}" loading="lazy">
+              <img src="${escapeHtml(relUrl(sub.image))}" alt="${escapeHtml(sub.imageAlt)}" loading="lazy">
             </div>
             <div class="exp-sub-body">
               <h4 class="exp-sub-title">${idx + 1}. ${escapeHtml(sub.title)}</h4>
@@ -452,7 +467,7 @@
 
       detailContainer.innerHTML = `
         <div class="exp-hero-banner">
-          <img class="exp-hero-banner-img" src="${escapeHtml(cat.image)}" alt="${escapeHtml(cat.imageAlt)}">
+          <img class="exp-hero-banner-img" src="${escapeHtml(relUrl(cat.image))}" alt="${escapeHtml(cat.imageAlt)}">
           <div class="exp-hero-scrim" aria-hidden="true"></div>
           <div class="exp-hero-overlay-card">
             <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
@@ -466,8 +481,8 @@
               <strong style="color:var(--scavex-green-accessible);">What We Offer Here:</strong> ${escapeHtml(cat.intro)}
             </div>
             <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;">
-              <a href="/businesses/${escapeHtml(cat.slug)}.html" class="btn btn-primary btn-sm">Explore ${escapeHtml(cat.shortTitle)} →</a>
-              <a href="/contact.html?category=${encodeURIComponent(cat.slug)}" class="btn btn-secondary btn-sm">Enquire Now</a>
+              <a href="${relUrl(`businesses/${encodeURIComponent(cat.slug)}.html`)}" class="btn btn-primary btn-sm">Explore ${escapeHtml(cat.shortTitle)} →</a>
+              <a href="${relUrl(`contact.html?category=${encodeURIComponent(cat.slug)}`)}" class="btn btn-secondary btn-sm">Enquire Now</a>
             </div>
           </div>
         </div>
@@ -562,9 +577,9 @@
           ${matches
           .map(
             ({ cat, sub }) => `
-            <a href="/businesses/${escapeHtml(sub.slug)}.html" class="exp-sub-tile">
+            <a href="${relUrl(`businesses/${encodeURIComponent(sub.slug)}.html`)}" class="exp-sub-tile">
               <div class="exp-sub-thumb">
-                <img src="${escapeHtml(sub.image)}" alt="${escapeHtml(sub.imageAlt)}" loading="lazy">
+                <img src="${escapeHtml(relUrl(sub.image))}" alt="${escapeHtml(sub.imageAlt)}" loading="lazy">
               </div>
               <div class="exp-sub-body">
                 <span style="font-size:0.68rem;font-weight:800;color:var(--scavex-gold-deep);text-transform:uppercase;">${escapeHtml(cat.number)} · ${escapeHtml(cat.shortTitle)}</span>
@@ -775,4 +790,100 @@
       }
     });
   }
+
+  /* --------------------------------------------------------------
+     Interactive Division & Category Tablists ([data-interactive-tabs])
+     -------------------------------------------------------------- */
+  document.querySelectorAll("[data-interactive-tabs]").forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll('[role="tab"][data-tab-idx]'));
+    const panels = Array.from(root.querySelectorAll('[role="tabpanel"][data-panel-idx]'));
+    if (!tabs.length || !panels.length) return;
+
+    const activateTab = (idx, focusTab = false) => {
+      const targetIdx = String(idx);
+      tabs.forEach((tab) => {
+        const isMatch = tab.getAttribute("data-tab-idx") === targetIdx;
+        tab.setAttribute("aria-selected", isMatch ? "true" : "false");
+        tab.setAttribute("tabindex", isMatch ? "0" : "-1");
+        if (isMatch && focusTab) tab.focus();
+      });
+      panels.forEach((panel) => {
+        const isMatch = panel.getAttribute("data-panel-idx") === targetIdx;
+        if (isMatch) {
+          panel.removeAttribute("hidden");
+        } else {
+          panel.setAttribute("hidden", "");
+        }
+      });
+    };
+
+    tabs.forEach((tab, pos) => {
+      tab.setAttribute("tabindex", pos === 0 ? "0" : "-1");
+      tab.addEventListener("click", () => {
+        activateTab(tab.getAttribute("data-tab-idx"));
+      });
+      tab.addEventListener("keydown", (ev) => {
+        let nextPos = null;
+        if (ev.key === "ArrowRight" || ev.key === "ArrowDown") {
+          nextPos = (pos + 1) % tabs.length;
+        } else if (ev.key === "ArrowLeft" || ev.key === "ArrowUp") {
+          nextPos = (pos - 1 + tabs.length) % tabs.length;
+        } else if (ev.key === "Home") {
+          nextPos = 0;
+        } else if (ev.key === "End") {
+          nextPos = tabs.length - 1;
+        }
+        if (nextPos !== null) {
+          ev.preventDefault();
+          activateTab(tabs[nextPos].getAttribute("data-tab-idx"), true);
+        }
+      });
+    });
+  });
+
+  /* --------------------------------------------------------------
+     Interactive Scope Readiness Checklist ([data-checklist-group])
+     -------------------------------------------------------------- */
+  document.querySelectorAll("[data-checklist-group]").forEach((group) => {
+    const toggles = Array.from(group.querySelectorAll("[data-checklist-toggle]"));
+    const countEl = group.querySelector("[data-checklist-count]");
+    const summaryEl = group.querySelector("[data-checklist-summary]");
+    const ctaEl = group.querySelector("[data-checklist-cta]");
+    const baseHref = group.getAttribute("data-base-href") || "/contact.html";
+    if (!toggles.length) return;
+
+    const refresh = () => {
+      const selected = toggles
+        .filter((btn) => btn.getAttribute("aria-pressed") === "true")
+        .map((btn) => btn.getAttribute("data-item-label") || "")
+        .filter(Boolean);
+
+      if (countEl) {
+        countEl.textContent = `${selected.length} of ${toggles.length} selected`;
+      }
+      if (summaryEl) {
+        summaryEl.textContent =
+          selected.length > 0
+            ? `Prepared enquiry scope: ${selected.join(" · ")}`
+            : "Select one or more items above to prepare a tailored enquiry note.";
+      }
+      if (ctaEl) {
+        ctaEl.setAttribute(
+          "href",
+          selected.length > 0
+            ? `${baseHref}&subject=${encodeURIComponent(selected.slice(0, 3).join(", "))}`
+            : baseHref
+        );
+      }
+    };
+
+    toggles.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const next = btn.getAttribute("aria-pressed") !== "true";
+        btn.setAttribute("aria-pressed", next ? "true" : "false");
+        btn.classList.toggle("is-checked", next);
+        refresh();
+      });
+    });
+  });
 })();

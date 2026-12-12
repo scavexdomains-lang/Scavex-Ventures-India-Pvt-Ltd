@@ -142,8 +142,12 @@ const server = http.createServer(async (req, res) => {
   }
 
   let pathname = decodeURIComponent(reqUrl.pathname);
+  if (pathname === "/businesses" || pathname === "/businesses/") {
+    res.writeHead(301, { Location: "/businesses/index.html" });
+    res.end();
+    return;
+  }
   if (pathname === "/") pathname = "/index.html";
-  if (pathname === "/businesses" || pathname === "/businesses/") pathname = "/businesses/index.html";
 
   // Normalize and protect against path traversal
   const resolved = path.normalize(path.join(ROOT, pathname));

@@ -6,7 +6,60 @@ function esc(str) {
     .replace(/"/g, "&quot;");
 }
 
-function renderDomainDiagram(cat) {
+/* Interactive Division Capability Explorer (Live JS-Powered Switcher for All 12 Divisions) */
+function renderInteractiveDivisionPanel(cat, theme) {
+  const items = theme.domainItems || [];
+  if (items.length === 0) return "";
+
+  return `
+  <div class="div-interactive-panel reveal" data-interactive-tabs>
+    <div class="div-int-head">
+      <div>
+        <span class="eyebrow-pill"><span class="eyebrow-dot"></span>Interactive ${esc(cat.shortTitle)} Explorer</span>
+        <h3 style="margin-top:6px;font-family:var(--font-display);font-size:clamp(1.18rem,2vw,1.45rem);font-weight:800;color:var(--ink-primary);">
+          ${esc(theme.domainSectionsTitle || `Explore ${cat.shortTitle} Areas`)}
+        </h3>
+      </div>
+      <span style="font-size:0.78rem;font-weight:700;color:var(--div-badge);">${items.length} Focus Areas</span>
+    </div>
+
+    <div class="div-int-tabs" role="tablist" aria-label="${esc(cat.shortTitle)} areas">
+      ${items
+      .map(
+        (it, idx) => `
+        <button type="button" class="div-int-tab" role="tab" aria-selected="${idx === 0 ? "true" : "false"}" data-tab-idx="${idx}">
+          <span>${String(idx + 1).padStart(2, "0")}</span>
+          <span>${esc(it.title)}</span>
+        </button>`
+      )
+      .join("")}
+    </div>
+
+    <div class="div-int-panels" aria-live="polite">
+      ${items
+      .map(
+        (it, idx) => `
+        <div class="div-int-body" role="tabpanel" data-panel-idx="${idx}" ${idx === 0 ? "" : "hidden"}>
+          <div class="div-int-content">
+            <span style="font-size:0.72rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--div-badge);">Focus Area ${String(idx + 1).padStart(2, "0")}</span>
+            <h4 style="margin-top:6px;font-family:var(--font-display);font-size:1.25rem;font-weight:800;color:var(--ink-primary);">${esc(it.title)}</h4>
+            <p style="margin-top:8px;font-size:0.95rem;color:var(--ink-body);line-height:1.68;">${esc(it.detail)}</p>
+          </div>
+          <div class="div-int-side">
+            <p style="font-size:0.74rem;font-weight:700;color:var(--ink-muted);text-transform:uppercase;">Division Coverage</p>
+            <p style="margin-top:4px;font-size:0.86rem;font-weight:600;color:var(--ink-primary);">${esc(theme.promoHeadline)}</p>
+            <a href="/contact.html?category=${encodeURIComponent(cat.slug)}&subject=${encodeURIComponent(it.title)}" class="btn btn-primary btn-sm" style="margin-top:12px;">
+              Enquire About This Area →
+            </a>
+          </div>
+        </div>`
+      )
+      .join("")}
+    </div>
+  </div>`;
+}
+
+function renderDomainWorkflowBand(cat) {
   const flows = {
     "maritime-engineering": {
       label: "Naval Engineering & Classification Coordination",
@@ -20,9 +73,9 @@ function renderDomainDiagram(cat) {
     },
     "technology-finance": {
       label: "Digital Architecture & Regulatory Boundaries",
-      note: "General technology engineering and commercial financial consulting are cleanly separated from regulated custody or banking.",
+      note: "Technology development and general financial consulting are cleanly separated from regulated custody or banking.",
       steps: [
-        { k: "01", t: "Experience & AI Layer", d: "Modern web portals, e-commerce engineering, and practical business workflow AI integration." },
+        { k: "01", t: "Experience & AI Layer", d: "Modern web portals, e-commerce engineering, and business workflow AI integration." },
         { k: "02", t: "Platform Engineering", d: "Scalable analytics dashboards, automation pipelines, and digital transformation." },
         { k: "03", t: "Blockchain & Wallets", d: "Distributed ledger systems, wallets, token creation, and exchange technology subject to permits." },
         { k: "04", t: "Commercial Advisory", d: "Business financial consulting and facilitation strictly separate from SEBI/RBI practice." },
@@ -32,18 +85,18 @@ function renderDomainDiagram(cat) {
       label: "Industrial Circular Recovery Pipeline",
       note: "Coordinated across industrial, metallic, electronic, chemical, and satellite-related waste under authorised Pollution Control Board channels.",
       steps: [
-        { k: "01", t: "Plant Collection", d: "Scheduled industrial, metallic, electronic, chemical, and specialised waste pick-up." },
-        { k: "02", t: "Segregation & Manifests", d: "Categorised sorting distinguishing recoverable alloys and electronics from regulated residues." },
-        { k: "03", t: "Resource Recovery", d: "Authorised recycling channels returning recovered metals and fractions into industry." },
-        { k: "04", t: "Responsible Disposal", d: "Transparent final handling through compliant treatment partners without unverified claims." },
+        { k: "01", t: "Plant Collection", d: "Scheduled industrial, metallic, electronic, chemical, and specialised waste handling." },
+        { k: "02", t: "Segregation & Tracking", d: "Categorised sorting distinguishing recoverable alloys and electronics from regulated residues." },
+        { k: "03", t: "Resource Recovery", d: "Authorised recycling pathways returning recovered metals and fractions into industry." },
+        { k: "04", t: "Responsible Disposal", d: "Transparent final handling through compliant processing partners without unverified claims." },
       ],
     },
     "agriculture-animal-husbandry": {
-      label: "Integrated Soil-to-Livestock Value Chain",
-      note: "Supporting farms, organic growers, and dairy cooperatives around Udumalpet and across agricultural belts.",
+      label: "Integrated Soil-to-Livestock Cycle",
+      note: "Supporting farms, organic growers, and dairy cooperatives with agricultural productivity and compound nutrition.",
       steps: [
         { k: "01", t: "Soil & Saturation", d: "Improving moisture retention and organic topsoil structure via soil catalysts." },
-        { k: "02", t: "Fertilisers & Inputs", d: "Nutritional blends and balanced crop inputs supporting dependable seasonal yield." },
+        { k: "02", t: "Fertilisers & Inputs", d: "Nutritional blends and balanced crop inputs supporting seasonal farm yield." },
         { k: "03", t: "Farm Mechanisation", d: "Equipping estates and farms with organic farming tools and agricultural machinery." },
         { k: "04", t: "Dairy Nutrition", d: "Supplying consistent compound cattle feed and supporting livestock feed manufacturing." },
       ],
@@ -51,13 +104,13 @@ function renderDomainDiagram(cat) {
   };
 
   const flow = flows[cat.slug] || {
-    label: `${cat.shortTitle} Delivery Methodology`,
-    note: "Plain-English scoping, specialist coordination, and regulatory distinction across all client mandates.",
+    label: `${cat.shortTitle} Approach & Process`,
+    note: "Plain-English scoping, specialist coordination, and regulatory distinction across all division activities.",
     steps: [
-      { k: "01", t: "Scope & Discovery", d: "Understand commercial goals, technical parameters, and statutory compliance boundaries." },
-      { k: "02", t: "Execution Blueprint", d: `Structure clear workstreams across ${cat.subcategories.length} aligned service verticals.` },
-      { k: "03", t: "Coordinated Delivery", d: "Mobilise domain specialists, engineering reviewers, suppliers, or operations teams." },
-      { k: "04", t: "Continuity & Growth", d: "Complete milestones transparently and connect complementary Scavex divisions where helpful." },
+      { k: "01", t: "Scope & Discovery", d: "Understand commercial objectives, industry context, and statutory compliance boundaries." },
+      { k: "02", t: "Execution Plan", d: `Structure clear workstreams across ${cat.subcategories.length} dedicated category areas.` },
+      { k: "03", t: "Coordinated Delivery", d: "Align domain specialists, technical reviewers, suppliers, or operational teams." },
+      { k: "04", t: "Ecosystem Synergy", d: "Connect relevant complementary Scavex divisions for cohesive enterprise support." },
     ],
   };
 
@@ -69,14 +122,14 @@ function renderDomainDiagram(cat) {
     </div>
     <div class="diagram-steps-strip">
       ${flow.steps
-        .map(
-          (s) => `
+      .map(
+        (s) => `
         <div class="diagram-step-pill">
           <strong style="color:var(--div-badge);">${s.k} · ${esc(s.t)}</strong>
           <span>${esc(s.d)}</span>
         </div>`
-        )
-        .join("")}
+      )
+      .join("")}
     </div>
     <p style="margin-top:14px;font-size:0.78rem;color:var(--ink-muted);">${esc(flow.note)}</p>
   </div>`;
@@ -88,12 +141,12 @@ function renderStorytellingNarrative(cat, theme) {
     <div class="container">
       <div class="editorial-split">
         <article class="editorial-col-lead reveal">
-          <span class="eyebrow-pill"><span class="eyebrow-dot"></span>What Is This Industry?</span>
+          <span class="eyebrow-pill"><span class="eyebrow-dot"></span>Industry Overview</span>
           <h2 class="editorial-h2">Understanding ${esc(cat.shortTitle)}</h2>
           <p class="editorial-p">${esc(theme.whatIndustryInvolves)}</p>
         </article>
         <article class="editorial-col-body reveal">
-          <span class="eyebrow-pill" style="background:var(--div-soft);">What Scavex Offers</span>
+          <span class="eyebrow-pill" style="color:var(--ink-primary);">What Scavex Covers</span>
           <h3 class="editorial-h3">${esc(theme.promoHeadline)}</h3>
           <p class="editorial-p">${esc(theme.divisionStory)}</p>
         </article>
@@ -102,7 +155,7 @@ function renderStorytellingNarrative(cat, theme) {
   </section>`;
 }
 
-function renderGalleryBand(cat, theme) {
+function renderGalleryBand(cat) {
   const photos = [
     { src: cat.image, alt: cat.imageAlt, label: cat.shortTitle },
     ...cat.subcategories.slice(0, 3).map((s) => ({ src: s.image, alt: s.imageAlt, label: s.title })),
@@ -110,7 +163,7 @@ function renderGalleryBand(cat, theme) {
   return `
   <section class="section-tight" style="background:#ffffff;">
     <div class="container">
-      <div class="industry-gallery-strip reveal" aria-label="${esc(cat.shortTitle)} Visual Gallery">
+      <div class="industry-gallery-strip reveal" aria-label="${esc(cat.shortTitle)} Illustrative Visual Gallery">
         ${photos
       .map(
         (p, idx) => `
@@ -130,11 +183,10 @@ export function composeCategoryPage({ cat, theme, relatedCats, totalCaps, helper
   const layoutKey = theme.artDirection.layoutKey;
   const motionCls = theme.artDirection.motionClass || "";
 
-  // Rich alternating subcategory rows for Catalog / Industrial / Agri layouts
   const alternatingSubSection = `
     <section class="section section-surface">
       <div class="container">
-        ${renderArchHead({ title: `${cat.shortTitle} Services`, icon: cat.icon })}
+        ${renderArchHead({ title: `${cat.shortTitle} Business Categories`, icon: cat.icon })}
         <div class="alt-bands-stack">
           ${cat.subcategories
       .map(
@@ -142,20 +194,19 @@ export function composeCategoryPage({ cat, theme, relatedCats, totalCaps, helper
             <article class="alt-feature-row ${sIdx % 2 === 1 ? "is-reversed" : ""} reveal">
               <div class="alt-feature-media">
                 <img src="${esc(sub.image)}" alt="${esc(sub.imageAlt)}" loading="lazy">
-                <span class="collage-tag-top">${esc(cat.number)}.${sIdx + 1}</span>
               </div>
               <div class="alt-feature-copy">
-                <span class="eyebrow-pill" style="font-size:0.68rem;">Subcategory ${sIdx + 1} of ${cat.subcategories.length}</span>
-                <h3 style="margin-top:10px;font-family:var(--font-display);font-size:1.35rem;font-weight:800;color:var(--ink-primary);">
+                <span class="eyebrow-pill">Category ${sIdx + 1} of ${cat.subcategories.length}</span>
+                <h3 style="margin-top:8px;font-family:var(--font-display);font-size:1.35rem;font-weight:800;color:var(--ink-primary);">
                   <a href="/businesses/${esc(sub.slug)}.html">${esc(sub.title)}</a>
                 </h3>
                 <p style="margin-top:8px;font-size:0.94rem;color:var(--ink-body);line-height:1.65;">${esc(sub.whatItMeans)}</p>
-                <p style="margin-top:8px;font-size:0.88rem;color:var(--ink-secondary);line-height:1.6;"><strong>Scavex Role:</strong> ${esc(sub.whatScavexOffers)}</p>
+                <p style="margin-top:8px;font-size:0.88rem;color:var(--ink-secondary);line-height:1.6;"><strong>Scavex Scope:</strong> ${esc(sub.whatScavexOffers)}</p>
                 <div class="rich-sub-caps">
                   ${sub.capabilities.map((cp) => `<span class="rich-sub-cap-pill">${esc(cp)}</span>`).join("")}
                 </div>
                 <div style="margin-top:16px;">
-                  <a href="/businesses/${esc(sub.slug)}.html" class="btn btn-primary btn-sm">Open ${esc(sub.title)} Guide →</a>
+                  <a href="/businesses/${esc(sub.slug)}.html" class="btn btn-primary btn-sm">Explore ${esc(sub.title)} →</a>
                 </div>
               </div>
             </article>`
@@ -165,19 +216,17 @@ export function composeCategoryPage({ cat, theme, relatedCats, totalCaps, helper
       </div>
     </section>`;
 
-  // Standard 3-column subcategory grid for blueprint / sanctuary / editorial layouts
   const cardSubSection = `
     <section class="section section-surface">
       <div class="container">
-        ${renderArchHead({ title: `${cat.shortTitle} Services`, icon: cat.icon })}
+        ${renderArchHead({ title: `${cat.shortTitle} Business Categories`, icon: cat.icon })}
         <div class="categories-grid">
           ${cat.subcategories
       .map(
-        (sub, sIdx) => `
+        (sub) => `
             <article class="rich-sub-card reveal">
               <div class="rich-sub-media">
                 <img src="${esc(sub.image)}" alt="${esc(sub.imageAlt)}" loading="lazy">
-                <span class="card-badge"><span>${esc(cat.number)}.${sIdx + 1}</span> Service Guide</span>
               </div>
               <div class="rich-sub-body">
                 <h3 class="card-title" style="font-size:1.12rem;"><a href="/businesses/${esc(sub.slug)}.html">${esc(sub.title)}</a></h3>
@@ -187,7 +236,7 @@ export function composeCategoryPage({ cat, theme, relatedCats, totalCaps, helper
                 </div>
                 <div class="service-card-footer" style="margin-top:auto;padding-top:14px;">
                   <span class="card-meta">${sub.capabilities.length} Capabilities</span>
-                  <a href="/businesses/${esc(sub.slug)}.html" class="card-link-cta">Explore Service →</a>
+                  <a href="/businesses/${esc(sub.slug)}.html" class="card-link-cta">Open Category →</a>
                 </div>
               </div>
             </article>`
@@ -197,54 +246,57 @@ export function composeCategoryPage({ cat, theme, relatedCats, totalCaps, helper
       </div>
     </section>`;
 
-  // Domain matrix layout varies between open typographic rows (editorial / sanctuary / dossier) vs blueprint numbered tracks
-  const domainMatrixSection = `
+  const domainInteractiveSection = `
     <section class="section ${theme.artDirection.patternClass}" style="background:#ffffff;">
       <div class="container">
         ${renderBracketHead({
-    title: theme.domainSectionsTitle || `Core Capabilities in ${cat.shortTitle}`,
+    title: theme.domainSectionsTitle || `Capabilities in ${cat.shortTitle}`,
     href: `/contact.html?category=${encodeURIComponent(cat.slug)}`,
     icon: cat.icon,
   })}
 
-        ${layoutKey === "cinema-storyboard" || layoutKey === "sports-vitality"
+        ${renderInteractiveDivisionPanel(cat, theme)}
+
+        <div style="margin-top:26px;">
+          ${layoutKey === "cinema-storyboard" || layoutKey === "sports-vitality"
       ? `<div class="storyboard-track reveal">
-                ${theme.domainItems
+                  ${theme.domainItems
         .map(
           (it, dIdx) => `
-                  <article class="storyboard-frame">
-                    <span class="storyboard-num">0${dIdx + 1}</span>
-                    <h3>${esc(it.title)}</h3>
-                    <p>${esc(it.detail)}</p>
-                  </article>`
-        )
-        .join("")}
-              </div>`
-      : layoutKey === "astrology-sanctuary" || layoutKey === "political-dossier" || layoutKey === "consulting-editorial"
-        ? `<div class="editorial-ledger reveal">
-                  ${theme.domainItems
-          .map(
-            (it, dIdx) => `
-                    <div class="ledger-row">
-                      <div class="ledger-title"><span class="ledger-num">${String(dIdx + 1).padStart(2, "0")}</span><strong>${esc(it.title)}</strong></div>
-                      <p class="ledger-desc">${esc(it.detail)}</p>
-                    </div>`
-          )
-          .join("")}
-                </div>`
-        : `<div class="blueprint-grid reveal">
-                  ${theme.domainItems
-          .map(
-            (it, dIdx) => `
-                    <article class="blueprint-cell">
-                      <span class="promo-pillar-tag">Track ${String(dIdx + 1).padStart(2, "0")}</span>
+                    <article class="storyboard-frame">
+                      <span class="storyboard-num">0${dIdx + 1}</span>
                       <h3>${esc(it.title)}</h3>
                       <p>${esc(it.detail)}</p>
                     </article>`
+        )
+        .join("")}
+                </div>`
+      : layoutKey === "astrology-sanctuary" || layoutKey === "political-dossier" || layoutKey === "consulting-editorial"
+        ? `<div class="editorial-ledger reveal">
+                    ${theme.domainItems
+          .map(
+            (it, dIdx) => `
+                      <div class="ledger-row">
+                        <div class="ledger-title"><span class="ledger-num">${String(dIdx + 1).padStart(2, "0")}</span><strong>${esc(it.title)}</strong></div>
+                        <p class="ledger-desc">${esc(it.detail)}</p>
+                      </div>`
           )
           .join("")}
-                </div>`
+                  </div>`
+        : `<div class="blueprint-grid reveal">
+                    ${theme.domainItems
+          .map(
+            (it, dIdx) => `
+                      <article class="blueprint-cell">
+                        <span class="promo-pillar-tag">Focus ${String(dIdx + 1).padStart(2, "0")}</span>
+                        <h3>${esc(it.title)}</h3>
+                        <p>${esc(it.detail)}</p>
+                      </article>`
+          )
+          .join("")}
+                  </div>`
     }
+        </div>
 
         ${renderSpecialSpotlight(theme)}
       </div>
@@ -254,12 +306,12 @@ export function composeCategoryPage({ cat, theme, relatedCats, totalCaps, helper
     <section class="section section-slate">
       <div class="container">
         ${renderArchHead({
-    title: `Why Partner With Scavex`,
+    title: `Approach & Capabilities`,
     actionHref: `/contact.html?category=${encodeURIComponent(cat.slug)}`,
     icon: cat.icon,
   })}
 
-        ${renderDomainDiagram(cat, theme)}
+        ${renderDomainWorkflowBand(cat)}
 
         <div class="promo-pillars-grid" style="margin-top:24px;">
           ${theme.valuePillars
@@ -279,14 +331,14 @@ export function composeCategoryPage({ cat, theme, relatedCats, totalCaps, helper
   const whoAndSynergySection = `
     <section class="section" style="background:#ffffff;">
       <div class="container">
-        ${renderBracketHead({ title: `Who Scavex Serves`, href: "/industries.html", icon: cat.icon })}
+        ${renderBracketHead({ title: `Applications & Ecosystem Links`, href: "/industries.html", icon: cat.icon })}
 
         <div class="who-serves-grid">
           ${theme.whoItServes
       .map(
         (ws, wIdx) => `
             <article class="who-card reveal">
-              <span class="eyebrow-pill" style="font-size:0.66rem;">Application Profile 0${wIdx + 1}</span>
+              <span class="eyebrow-pill">Relevance 0${wIdx + 1}</span>
               <h3 style="margin-top:10px;font-family:var(--font-display);font-size:1.02rem;font-weight:700;color:var(--ink-primary);">${esc(ws.role)}</h3>
               <p style="margin-top:7px;font-size:0.86rem;color:var(--ink-body);line-height:1.58;">${esc(ws.need)}</p>
             </article>`
@@ -296,7 +348,7 @@ export function composeCategoryPage({ cat, theme, relatedCats, totalCaps, helper
 
         <div style="margin-top:34px;">
           <p style="font-size:0.74rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--div-badge);margin-bottom:12px;">
-            Cross-Division Synergy · Connected Scavex Capabilities
+            Connected Scavex Divisions
           </p>
           <div class="synergy-grid">
             ${theme.synergies
@@ -339,12 +391,12 @@ export function composeCategoryPage({ cat, theme, relatedCats, totalCaps, helper
           <div style="max-width:640px;">
             <span class="eyebrow-pill"><span class="eyebrow-dot"></span>Scavex Ventures India Private Limited</span>
             <h2 style="margin-top:10px;font-family:var(--font-display);font-size:clamp(1.35rem,2.4vw,1.75rem);font-weight:800;">
-              Discuss a ${esc(cat.shortTitle)} Mandate With Our Desk
+              Discuss ${esc(cat.shortTitle)} With Our Team
             </h2>
-            <p style="margin-top:8px;color:var(--ink-body);">Submit your objectives or technical requirements so our Udumalpet desk can connect the appropriate team.</p>
+            <p style="margin-top:8px;color:var(--ink-body);">Share your requirements so our team can connect the appropriate business desk.</p>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:10px;">
-            <a href="/contact.html?category=${encodeURIComponent(cat.slug)}" class="btn btn-primary">Send Categorised Enquiry →</a>
+            <a href="/contact.html?category=${encodeURIComponent(cat.slug)}" class="btn btn-primary">Send Business Enquiry →</a>
             <a href="tel:+919363065266" class="btn btn-secondary">Call +91 93630 65266</a>
           </div>
         </div>
@@ -357,14 +409,14 @@ export function composeCategoryPage({ cat, theme, relatedCats, totalCaps, helper
 
     <section class="section-tight" style="background:#ffffff;">
       <div class="container">
-        ${renderBracketHead({ title: "Explore Other Business Categories", href: "/businesses/index.html", icon: "briefcase" })}
+        ${renderBracketHead({ title: "Explore Other Business Divisions", href: "/businesses/index.html", icon: "briefcase" })}
         <div class="categories-grid" style="margin-top:0;">
           ${relatedCats
       .map(
         (rc) => `
             <a href="/businesses/${esc(rc.slug)}.html" class="info-panel" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
               <div>
-                <p style="font-size:0.7rem;font-weight:800;color:var(--scavex-gold-deep);">CATEGORY ${esc(rc.number)}</p>
+                <p style="font-size:0.7rem;font-weight:800;color:var(--scavex-gold-deep);">DIVISION ${esc(rc.number)}</p>
                 <p style="font-weight:700;color:var(--ink-primary);margin-top:2px;">${esc(rc.title)}</p>
               </div>
               <span style="color:var(--scavex-green-accessible);font-weight:700;">→</span>
@@ -375,20 +427,22 @@ export function composeCategoryPage({ cat, theme, relatedCats, totalCaps, helper
       </div>
     </section>`;
 
-  // Vary actual Section Order by Architecture so no two pages run the same rhythm!
+  // Truly distinct section sequences across division archetypes
   let sectionsFlow;
   if (layoutKey === "industrial-catalog" || layoutKey === "agriculture-landscape") {
-    sectionsFlow = renderStorytellingNarrative(cat, theme) + alternatingSubSection + whyPartnerSection + domainMatrixSection + whoAndSynergySection + faqAndClosingSection;
+    sectionsFlow = renderStorytellingNarrative(cat, theme) + alternatingSubSection + domainInteractiveSection + whyPartnerSection + whoAndSynergySection + faqAndClosingSection;
   } else if (layoutKey === "cinema-storyboard" || layoutKey === "sports-vitality") {
-    sectionsFlow = renderStorytellingNarrative(cat, theme) + renderGalleryBand(cat, theme) + domainMatrixSection + cardSubSection + whyPartnerSection + whoAndSynergySection + faqAndClosingSection;
+    sectionsFlow = renderStorytellingNarrative(cat, theme) + renderGalleryBand(cat) + domainInteractiveSection + cardSubSection + whyPartnerSection + whoAndSynergySection + faqAndClosingSection;
   } else if (layoutKey === "astrology-sanctuary" || layoutKey === "social-foundation") {
-    sectionsFlow = renderStorytellingNarrative(cat, theme) + domainMatrixSection + cardSubSection + renderGalleryBand(cat, theme) + whoAndSynergySection + whyPartnerSection + faqAndClosingSection;
+    sectionsFlow = renderStorytellingNarrative(cat, theme) + domainInteractiveSection + cardSubSection + renderGalleryBand(cat) + whoAndSynergySection + whyPartnerSection + faqAndClosingSection;
+  } else if (layoutKey === "maritime-blueprint" || layoutKey === "infrastructure-architecture" || layoutKey === "technology-architecture") {
+    sectionsFlow = renderStorytellingNarrative(cat, theme) + whyPartnerSection + domainInteractiveSection + cardSubSection + renderGalleryBand(cat) + whoAndSynergySection + faqAndClosingSection;
   } else {
-    sectionsFlow = renderStorytellingNarrative(cat, theme) + whyPartnerSection + domainMatrixSection + cardSubSection + renderGalleryBand(cat, theme) + whoAndSynergySection + faqAndClosingSection;
+    sectionsFlow = renderStorytellingNarrative(cat, theme) + cardSubSection + domainInteractiveSection + whoAndSynergySection + whyPartnerSection + faqAndClosingSection;
   }
 
   return `
-  <div class="div-themed-scope ${motionCls}" data-div-theme="${esc(cat.slug)}" style="--div-accent:${theme.themeVars.accent};--div-soft:${theme.themeVars.accentSoft};--div-border:${theme.themeVars.accentBorder};--div-tint:${theme.themeVars.accentTint};--div-badge:${theme.themeVars.badgeText};">
+  <div class="div-themed-scope ${motionCls}" data-div-theme="${esc(cat.slug)}" style="--div-accent:${theme.themeVars.accent};--div-soft:${theme.themeVars.accentSoft};--div-accent-soft:${theme.themeVars.accentSoft};--div-border:${theme.themeVars.accentBorder};--div-accent-border:${theme.themeVars.accentBorder};--div-tint:${theme.themeVars.accentTint};--div-accent-tint:${theme.themeVars.accentTint};--div-badge:${theme.themeVars.badgeText};">
     ${renderCategoryHero(cat, theme, totalCaps)}
     ${sectionsFlow}
   </div>`;
