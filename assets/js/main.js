@@ -904,4 +904,451 @@
       });
     });
   });
+
+  /* --------------------------------------------------------------
+     09. Universal Mobile & Desktop UX Enhancements (All 60 Pages)
+     - Horizontal Swipe Indicators, Dot Pagination & Arrow Controls
+     - Auto-Center Active Interactive Tabs
+     - On-Page Quick Jump Bar for Long Division/Category Pages
+     - FAQ Expand/Collapse All Control
+     - Quick Service Search Modal (Ctrl+K) + Mobile Dock + Top ↑
+     -------------------------------------------------------------- */
+  const escHtml = (s) =>
+    String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+  /* Auto-center active tab button inside horizontal scrollable tab strips */
+  document.addEventListener("click", (e) => {
+    const tabBtn = e.target.closest(
+      '.div-int-tab, .viz-mini-tab, .viz-zone-btn, .viz-flow-node, [role="tab"]'
+    );
+    if (!tabBtn) return;
+    const strip = tabBtn.parentElement;
+    if (strip && strip.scrollWidth > strip.clientWidth + 8) {
+      tabBtn.scrollIntoView({
+        behavior: reducedMotion ? "auto" : "smooth",
+        inline: "center",
+        block: "nearest",
+      });
+    }
+  });
+
+  /* Universal Horizontal Swipe Guides + Dots + Scroll Arrows */
+  const carouselSelectors = [
+    ".why-advantage-grid",
+    ".rich-photo-grid",
+    ".industry-gallery-strip",
+    ".sub-story-grid",
+    ".sub-apps-grid",
+    ".sub-approach-grid",
+    ".founder-dual-pillars",
+    ".div-gfx-pillars",
+    ".div-who-matrix",
+    ".synergy-grid",
+    ".founder-timeline-grid",
+    ".blueprint-grid",
+    ".storyboard-track",
+    ".editorial-ledger",
+    ".alt-bands-stack",
+    ".div-themed-scope .categories-grid",
+    ".div-showcase-strip",
+  ];
+  const tabStripSelectors = [
+    ".exp-tabs-rail",
+    ".div-int-tabs",
+    ".viz-mini-tabs",
+    ".viz-zone-tabs",
+    ".viz-flow-rail",
+  ];
+
+  function attachSwipeBar(track, isCarousel) {
+    if (!track || track.dataset.uxSwipeReady === "1") return;
+    track.dataset.uxSwipeReady = "1";
+
+    const bar = document.createElement("div");
+    bar.className = "ux-swipe-bar";
+    bar.hidden = true;
+
+    const hintWrap = document.createElement("div");
+    hintWrap.className = "ux-swipe-hint";
+    hintWrap.innerHTML = `<span class="ux-swipe-label">${
+      isCarousel ? "Swipe cards" : "Swipe options"
+    }</span><span class="ux-swipe-arrow" aria-hidden="true">→</span><span class="ux-swipe-count"></span>`;
+
+    const dotsWrap = document.createElement("div");
+    dotsWrap.className = "ux-swipe-dots";
+
+    const btnsWrap = document.createElement("div");
+    btnsWrap.className = "ux-swipe-btns";
+    const prevBtn = document.createElement("button");
+    prevBtn.type = "button";
+    prevBtn.className = "ux-scroll-btn";
+    prevBtn.setAttribute("aria-label", "Scroll left");
+    prevBtn.textContent = "‹";
+
+    const nextBtn = document.createElement("button");
+    nextBtn.type = "button";
+    nextBtn.className = "ux-scroll-btn";
+    nextBtn.setAttribute("aria-label", "Scroll right");
+    nextBtn.textContent = "›";
+
+    btnsWrap.append(prevBtn, nextBtn);
+    bar.append(hintWrap);
+    if (isCarousel) bar.append(dotsWrap);
+    bar.append(btnsWrap);
+    track.insertAdjacentElement("afterend", bar);
+
+    const countEl = hintWrap.querySelector(".ux-swipe-count");
+    let dotButtons = [];
+
+    const buildDots = () => {
+      if (!isCarousel) return;
+      const items = Array.from(track.children).filter(
+        (el) => el.offsetParent !== null
+      );
+      if (dotButtons.length === items.length) return;
+      dotsWrap.innerHTML = "";
+      dotButtons = items.map((item, idx) => {
+        const d = document.createElement("button");
+        d.type = "button";
+        d.className = "ux-swipe-dot";
+        d.setAttribute("aria-label", `Go to item ${idx + 1}`);
+        d.addEventListener("click", () => {
+          bar.classList.add("is-interacted");
+          const targetLeft = track.scrollLeft + item.getBoundingClientRect().left - track.getBoundingClientRect().left;
+          track.scrollTo({
+            left: Math.max(0, targetLeft),
+            behavior: reducedMotion ? "auto" : "smooth",
+          });
+        });
+        dotsWrap.appendChild(d);
+        return d;
+      });
+    };
+
+    const syncBar = () => {
+      const overflow = track.scrollWidth - track.clientWidth;
+      if (overflow <= 10 || track.offsetParent === null) {
+        bar.hidden = true;
+        return;
+      }
+      bar.hidden = false;
+      buildDots();
+
+      const maxLeft = Math.max(0, overflow);
+      const sl = track.scrollLeft;
+      prevBtn.disabled = sl <= 4;
+      nextBtn.disabled = sl >= maxLeft - 4;
+
+      if (isCarousel) {
+        const items = Array.from(track.children).filter(
+          (el) => el.offsetParent !== null
+        );
+        const trackRect = track.getBoundingClientRect();
+        let activeIdx = 0;
+        let bestDist = Infinity;
+        items.forEach((item, idx) => {
+          const dist = Math.abs(item.getBoundingClientRect().left - trackRect.left);
+          if (dist < bestDist) {
+            bestDist = dist;
+            activeIdx = idx;
+          }
+        });
+        if (countEl && items.length > 1) {
+          countEl.textContent = `(${activeIdx + 1} / ${items.length})`;
+        }
+        dotButtons.forEach((d, idx) => {
+          d.classList.toggle("is-active", idx === activeIdx);
+        });
+      }
+    };
+
+    prevBtn.addEventListener("click", () => {
+      bar.classList.add("is-interacted");
+      const step = Math.max(180, Math.round(track.clientWidth * 0.78));
+      track.scrollBy({ left: -step, behavior: reducedMotion ? "auto" : "smooth" });
+    });
+
+    nextBtn.addEventListener("click", () => {
+      bar.classList.add("is-interacted");
+      const step = Math.max(180, Math.round(track.clientWidth * 0.78));
+      track.scrollBy({ left: step, behavior: reducedMotion ? "auto" : "smooth" });
+    });
+
+    track.addEventListener(
+      "scroll",
+      () => {
+        if (track.scrollLeft > 10) bar.classList.add("is-interacted");
+        window.requestAnimationFrame(syncBar);
+      },
+      { passive: true }
+    );
+
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(() => syncBar()).observe(track);
+    }
+    window.addEventListener("resize", syncBar, { passive: true });
+    window.setTimeout(syncBar, 120);
+  }
+
+  const scanAndEnhanceCarousels = () => {
+    document.querySelectorAll(carouselSelectors.join(",")).forEach((el) => {
+      attachSwipeBar(el, true);
+    });
+    document.querySelectorAll(tabStripSelectors.join(",")).forEach((el) => {
+      attachSwipeBar(el, false);
+    });
+  };
+  scanAndEnhanceCarousels();
+
+  /* FAQ Expand All / Collapse All Helper */
+  document.querySelectorAll(".faq-stack").forEach((stack) => {
+    const items = Array.from(stack.querySelectorAll("details.faq-item"));
+    if (items.length < 3 || stack.dataset.uxFaqReady === "1") return;
+    stack.dataset.uxFaqReady = "1";
+
+    const ctrl = document.createElement("div");
+    ctrl.className = "ux-faq-controls";
+    ctrl.innerHTML = `<span>${items.length} Questions</span><button type="button" class="ux-faq-toggle-all">Expand All</button>`;
+    stack.insertAdjacentElement("beforebegin", ctrl);
+
+    const toggleAllBtn = ctrl.querySelector(".ux-faq-toggle-all");
+    const updateLabel = () => {
+      const allOpen = items.every((d) => d.open);
+      toggleAllBtn.textContent = allOpen ? "Collapse All" : "Expand All";
+    };
+    toggleAllBtn.addEventListener("click", () => {
+      const openNext = !items.every((d) => d.open);
+      items.forEach((d) => {
+        d.open = openNext;
+      });
+      updateLabel();
+    });
+    items.forEach((d) => d.addEventListener("toggle", updateLabel));
+  });
+
+  /* Quick Section Jump Bar on Content-Rich Pages (Homepage, Founder, Divisions, Categories) */
+  const heroEl = document.querySelector(".sub-hero, .div-hero-shell, .hero-light-modern");
+  const sectionHeads = Array.from(document.querySelectorAll("section .scavex-pill-title"))
+    .filter((h) => h.closest("footer") === null);
+  if (heroEl && sectionHeads.length >= 4) {
+    const tocWrap = document.createElement("nav");
+    tocWrap.className = "ux-toc-bar-wrap";
+    tocWrap.setAttribute("aria-label", "Quick page sections");
+
+    const jumpLinks = [];
+    sectionHeads.slice(0, 8).forEach((heading, idx) => {
+      const sec = heading.closest("section");
+      if (!sec) return;
+      if (!sec.id) sec.id = `page-sec-${idx + 1}`;
+      const rawText = heading.textContent.trim();
+      const shortText = rawText.length > 28 ? `${rawText.slice(0, 26).trim()}…` : rawText;
+      jumpLinks.push({ id: sec.id, label: shortText });
+    });
+
+    if (jumpLinks.length >= 4) {
+      tocWrap.innerHTML = `
+        <div class="container ux-toc-inner">
+          <span class="ux-toc-label">Jump To →</span>
+          <div class="ux-toc-strip">
+            ${jumpLinks
+              .map(
+                (j, i) =>
+                  `<a href="#${escHtml(j.id)}" class="ux-toc-pill${i === 0 ? " is-active" : ""}">${escHtml(j.label)}</a>`
+              )
+              .join("")}
+          </div>
+        </div>`;
+      heroEl.insertAdjacentElement("afterend", tocWrap);
+
+      const pills = Array.from(tocWrap.querySelectorAll(".ux-toc-pill"));
+      pills.forEach((pill) => {
+        pill.addEventListener("click", (ev) => {
+          const id = pill.getAttribute("href")?.slice(1);
+          const target = id ? document.getElementById(id) : null;
+          if (!target) return;
+          ev.preventDefault();
+          const y = target.getBoundingClientRect().top + window.scrollY - 82;
+          window.scrollTo({ top: Math.max(0, y), behavior: reducedMotion ? "auto" : "smooth" });
+          pills.forEach((p) => p.classList.toggle("is-active", p === pill));
+          pill.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", inline: "center", block: "nearest" });
+        });
+      });
+    }
+  }
+
+  /* Universal Quick Service Search Modal + Mobile Quick-Action Dock + Desktop Float Bar */
+  const pathMatch = window.location.pathname.match(/businesses\/([^/]+)\.html$/);
+  const currentBizSlug = pathMatch ? pathMatch[1] : "";
+  const enquireUrl = currentBizSlug
+    ? relUrl(`contact.html?category=${encodeURIComponent(currentBizSlug)}`)
+    : relUrl("contact.html");
+
+  const finderDialog = document.createElement("dialog");
+  finderDialog.id = "ux-quick-finder";
+  finderDialog.className = "ux-quick-finder";
+  finderDialog.setAttribute("aria-label", "Quick search Scavex businesses and services");
+  finderDialog.innerHTML = `
+    <div class="ux-qf-head">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#027a15" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="ux-qf-input" class="ux-qf-input" type="search" placeholder="Search 12 divisions, 39 categories, ship design, astrology, founder…" autocomplete="off">
+      <button type="button" id="ux-qf-close" class="ux-qf-close">Close</button>
+    </div>
+    <div id="ux-qf-body" class="ux-qf-body"></div>`;
+  document.body.appendChild(finderDialog);
+
+  const qfInput = finderDialog.querySelector("#ux-qf-input");
+  const qfBody = finderDialog.querySelector("#ux-qf-body");
+  const qfClose = finderDialog.querySelector("#ux-qf-close");
+
+  let catalogItemsCache = null;
+  async function loadQuickCatalog() {
+    if (catalogItemsCache) return catalogItemsCache;
+    if (!Array.isArray(window.SCAVEX_CATEGORIES)) {
+      try {
+        await import("./catalog-data.js");
+      } catch {
+        // ignore fallback
+      }
+    }
+    const items = [
+      { type: "Page", title: "Home — Scavex Ventures India Pvt Ltd", href: relUrl("index.html"), keys: "home group overview" },
+      { type: "Page", title: "Mr. P. SenthilBalaji — Founder & Managing Director", href: relUrl("founder.html"), keys: "founder managing director astrologer naval architect senthilbalaji" },
+      { type: "Page", title: "About Scavex Ventures", href: relUrl("about.html"), keys: "about company profile mission vision background" },
+      { type: "Page", title: "12 Industries & Business Categories Directory", href: relUrl("industries.html"), keys: "industries businesses all divisions categories" },
+      { type: "Page", title: "Initiatives & Brands — Scavex Uplift & Josiyar.in", href: relUrl("initiatives.html"), keys: "initiatives uplift foundation josiyar" },
+      { type: "Page", title: "Contact Desk & Enquiry Form", href: relUrl("contact.html"), keys: "contact enquiry phone email udumalpet" },
+    ];
+    if (Array.isArray(window.SCAVEX_CATEGORIES)) {
+      window.SCAVEX_CATEGORIES.forEach((cat) => {
+        items.push({
+          type: `Division ${cat.number}`,
+          title: cat.title,
+          href: relUrl(`businesses/${encodeURIComponent(cat.slug)}.html`),
+          keys: `${cat.title} ${cat.intro} division`.toLowerCase(),
+        });
+        cat.subcategories.forEach((sub) => {
+          items.push({
+            type: cat.shortTitle,
+            title: sub.title,
+            href: relUrl(`businesses/${encodeURIComponent(sub.slug)}.html`),
+            keys: `${sub.title} ${sub.summary} ${sub.capabilities.join(" ")}`.toLowerCase(),
+          });
+        });
+      });
+    }
+    catalogItemsCache = items;
+    return items;
+  }
+
+  async function renderFinderResults(query) {
+    if (!qfBody) return;
+    const all = await loadQuickCatalog();
+    const q = String(query || "").trim().toLowerCase();
+    const list = q
+      ? all.filter((it) => `${it.title} ${it.type} ${it.keys}`.toLowerCase().includes(q)).slice(0, 24)
+      : all.slice(0, 14);
+
+    if (!list.length) {
+      qfBody.innerHTML = `<p style="padding:18px;text-align:center;color:var(--ink-muted);font-size:0.88rem;">No matching pages or services found for "${escHtml(query)}".</p>`;
+      return;
+    }
+
+    qfBody.innerHTML = list
+      .map(
+        (it) => `
+        <a href="${escHtml(it.href)}" class="ux-qf-item">
+          <div>
+            <div class="ux-qf-meta">${escHtml(it.type)}</div>
+            <div class="ux-qf-title">${escHtml(it.title)}</div>
+          </div>
+          <span aria-hidden="true" style="font-weight:800;color:var(--scavex-green-accessible);">→</span>
+        </a>`
+      )
+      .join("");
+  }
+
+  function openQuickFinder() {
+    if (typeof finderDialog.showModal === "function") finderDialog.showModal();
+    else finderDialog.setAttribute("open", "");
+    renderFinderResults(qfInput?.value || "");
+    window.setTimeout(() => qfInput?.focus(), 40);
+  }
+
+  function closeQuickFinder() {
+    if (typeof finderDialog.close === "function" && finderDialog.open) finderDialog.close();
+    else finderDialog.removeAttribute("open");
+  }
+
+  if (qfClose) qfClose.addEventListener("click", closeQuickFinder);
+  finderDialog.addEventListener("click", (e) => {
+    if (e.target === finderDialog) closeQuickFinder();
+  });
+  if (qfInput) qfInput.addEventListener("input", () => renderFinderResults(qfInput.value));
+
+  document.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (finderDialog.open) closeQuickFinder();
+      else openQuickFinder();
+    }
+  });
+
+  /* Mobile Bottom Action Dock */
+  const mobDock = document.createElement("nav");
+  mobDock.className = "ux-mobile-dock";
+  mobDock.setAttribute("aria-label", "Quick mobile actions");
+  mobDock.innerHTML = `
+    <button type="button" class="ux-dock-btn" data-ux-open-search>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>Find</span>
+    </button>
+    <a href="${escHtml(relUrl("industries.html"))}" class="ux-dock-btn">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>Divisions</span>
+    </a>
+    <a href="${escHtml(enquireUrl)}" class="ux-dock-btn is-primary">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>Enquire</span>
+    </a>
+    <button type="button" class="ux-dock-btn" data-ux-scroll-top>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+      <span>Top</span>
+    </button>`;
+  document.body.appendChild(mobDock);
+
+  /* Desktop Floating Utility Pills (Quick Find Ctrl+K + Back to Top) */
+  const deskFloat = document.createElement("div");
+  deskFloat.className = "ux-desktop-float";
+  deskFloat.innerHTML = `
+    <button type="button" class="ux-float-pill" data-ux-open-search aria-label="Quick search services">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>Quick Find</span>
+      <span class="ux-kbd-badge">Ctrl K</span>
+    </button>
+    <button type="button" class="ux-float-pill is-top" data-ux-scroll-top aria-label="Scroll back to top">
+      <span>Top ↑</span>
+    </button>`;
+  document.body.appendChild(deskFloat);
+
+  document.querySelectorAll("[data-ux-open-search]").forEach((b) => {
+    b.addEventListener("click", openQuickFinder);
+  });
+  document.querySelectorAll("[data-ux-scroll-top]").forEach((b) => {
+    b.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+    });
+  });
+
+  const deskTopBtn = deskFloat.querySelector("[data-ux-scroll-top]");
+  const syncFloatVisibility = () => {
+    const show = window.scrollY > 240;
+    mobDock.classList.toggle("is-visible", show);
+    if (deskTopBtn) deskTopBtn.classList.toggle("is-visible", show);
+  };
+  window.addEventListener("scroll", syncFloatVisibility, { passive: true });
+  syncFloatVisibility();
 })();
