@@ -1,0 +1,11 @@
+{
+  "name": "scavex-ventures-india",
+  "version": "2.0.0",
+  "description": "Scavex Ventures India Private Limited - Multi-Page HTML Corporate Platform",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-site.mjs",
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  }
+}
