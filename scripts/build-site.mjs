@@ -149,7 +149,7 @@ function renderHeader(activePath) {
           <span>Our Businesses</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
-        <a href="/industries.html" class="nav-item-link" ${activePath === "/industries.html" ? 'aria-current="page"' : ""}>Industries</a>
+        <a href="/industries.html" class="nav-item-link" ${activePath === "/industries.html" ? 'aria-current="page"' : ""}>Our Services</a>
         <a href="/initiatives.html" class="nav-item-link" ${activePath === "/initiatives.html" ? 'aria-current="page"' : ""}>Initiatives</a>
         <a href="/contact.html" class="nav-item-link" ${activePath === "/contact.html" ? 'aria-current="page"' : ""}>Contact Us</a>
       </nav>
@@ -176,7 +176,7 @@ function renderHeader(activePath) {
             </p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a href="/industries.html" class="btn btn-dark-ink btn-sm">Industry Explorer →</a>
+            <a href="/industries.html" class="btn btn-dark-ink btn-sm">Our Services →</a>
           </div>
         </div>
         <div class="mega-menu-grid">
@@ -199,7 +199,7 @@ function renderHeader(activePath) {
               <li><a href="/index.html" class="mobile-nav-link" ${activePath === "/index.html" ? 'aria-current="page"' : ""}>Home</a></li>
               <li><a href="/about.html" class="mobile-nav-link" ${activePath === "/about.html" ? 'aria-current="page"' : ""}>About Us</a></li>
               <li><a href="/founder.html" class="mobile-nav-link" ${activePath === "/founder.html" ? 'aria-current="page"' : ""}>Founder &amp; MD</a></li>
-              <li><a href="/industries.html" class="mobile-nav-link" ${activePath.startsWith("/businesses") || activePath === "/industries.html" ? 'aria-current="page"' : ""}>Industry Explorer (12 Divisions)</a></li>
+              <li><a href="/industries.html" class="mobile-nav-link" ${activePath.startsWith("/businesses") || activePath === "/industries.html" ? 'aria-current="page"' : ""}>Our Services (12 Divisions)</a></li>
               <li><a href="/initiatives.html" class="mobile-nav-link" ${activePath === "/initiatives.html" ? 'aria-current="page"' : ""}>Initiatives</a></li>
               <li><a href="/contact.html" class="mobile-nav-link" ${activePath === "/contact.html" ? 'aria-current="page"' : ""}>Contact Us</a></li>
             </ul>
@@ -236,7 +236,7 @@ function renderMobileDock(activePath) {
     </a>
     <a href="/industries.html" class="dock-item" ${activePath === "/industries.html" || activePath.startsWith("/businesses") ? 'aria-current="page"' : ""}>
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <span>Industries</span>
+      <span>Services</span>
     </a>
     <a href="/contact.html" class="dock-item is-primary" ${activePath === "/contact.html" ? 'aria-current="page"' : ""}>
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
@@ -285,7 +285,7 @@ function renderFooter() {
             <li><a href="/index.html">Home</a></li>
             <li><a href="/about.html">About Us</a></li>
             <li><a href="/founder.html">Founder &amp; MD</a></li>
-            <li><a href="/industries.html">Industry Explorer</a></li>
+            <li><a href="/industries.html">Our Services</a></li>
             <li><a href="/initiatives.html">Initiatives &amp; Brands</a></li>
             <li><a href="/contact.html">Contact Us</a></li>
             <li style="margin-top:10px;"><a href="/businesses/scavex-uplift-india-foundation.html">Scavex Uplift India Foundation</a></li>
@@ -332,6 +332,7 @@ function renderDocument({ title, description, canonicalPath, activePath, bodyHtm
 
   const rewriteBodyPaths = (htmlStr) =>
     String(htmlStr || "")
+      .replace(/<img(?![^>]*decoding=)/g, '<img decoding="async"')
       .replace(/\b(src|href)="\/assets\/([^"]+)"/g, (_, attr, rest) => `${attr}="${prefix}assets/${rest}"`)
       .replace(/\b(href|data-base-href)="\/businesses\/([^"]*)"/g, (_, attr, rest) => `${attr}="${prefix}businesses/${rest}"`)
       .replace(/\b(href|data-base-href)="\/(index\.html|about\.html|founder\.html|industries\.html|initiatives\.html|contact\.html|privacy-policy\.html|terms\.html|disclaimer\.html)([^"]*)"/g, (_, attr, file, q) => `${attr}="${prefix}${file}${q}"`)
@@ -482,7 +483,7 @@ function renderCategoriesSectionContent() {
 
   <div id="cat-filter-empty" hidden class="info-panel" style="margin-top:18px;text-align:center;">
     <p style="font-weight:700;">No categories matched that filter.</p>
-    <p style="font-size:0.88rem;color:var(--ink-body);margin-top:4px;">Try switching back to "All (12)" or open the <a href="/industries.html" style="color:var(--scavex-green-accessible);font-weight:700;text-decoration:underline;">full Industry Explorer</a>.</p>
+    <p style="font-size:0.88rem;color:var(--ink-body);margin-top:4px;">Try switching back to "All (12)" or open the <a href="/industries.html" style="color:var(--scavex-green-accessible);font-weight:700;text-decoration:underline;">full Our Services page</a>.</p>
   </div>`;
 }
 
@@ -539,7 +540,7 @@ function renderExplorerSection(isEmbedded = false) {
 
     ${isEmbedded
       ? `<div style="margin-top:26px;text-align:center;">
-            <a href="/industries.html" class="btn btn-mint">Open Full Industry Explorer Page →</a>
+            <a href="/industries.html" class="btn btn-mint">Explore All Our Services →</a>
           </div>`
       : ""
     }
@@ -643,7 +644,7 @@ const homeBody = `
                 </span>
                 <span>Read More About Scavex →</span>
               </a>
-              <a href="/industries.html" class="btn btn-mint btn-sm">Industry Explorer</a>
+              <a href="/industries.html" class="btn btn-mint btn-sm">Our Services</a>
             </div>
           </div>
 
@@ -1147,7 +1148,7 @@ function renderCategoryHero(cat, theme, totalCaps) {
       <ol>
         <li><a href="/index.html">Home</a></li>
         <li aria-hidden="true">›</li>
-        <li><a href="/industries.html">Industries</a></li>
+        <li><a href="/industries.html">Our Services</a></li>
         <li aria-hidden="true">›</li>
         <li aria-current="page">${esc(cat.title)}</li>
       </ol>
@@ -1392,9 +1393,9 @@ CATEGORIES.forEach((cat, idx) => {
 fs.writeFileSync(
   path.join(ROOT, "industries.html"),
   renderDocument({
-    title: `Industry Explorer | ${COMPANY.shortName}`,
+    title: `What We Offer — Our Services | ${COMPANY.shortName}`,
     description:
-      "Search and browse all 12 main business categories and 39 subcategories across Scavex Ventures India Private Limited.",
+      "Search and browse all 12 main business categories and 39 services across Scavex Ventures India Private Limited.",
     canonicalPath: "/industries.html",
     activePath: "/industries.html",
     includeCatalogScript: true,
@@ -1405,16 +1406,16 @@ fs.writeFileSync(
           <ol>
             <li><a href="/index.html">Home</a></li>
             <li aria-hidden="true">›</li>
-            <li aria-current="page">Industry Explorer</li>
+            <li aria-current="page">What We Offer</li>
           </ol>
         </nav>
         ${renderArchHead({
-      index: "IE",
-      kicker: "Interactive Directory",
-      title: "Industry Explorer",
-      desc: "Search any capability or select a main category below to inspect every subcategory and open its detail page.",
-      actionLabel: "Browse Industries",
-      actionHref: "/industries.html",
+      index: "01–12",
+      kicker: "Our Services",
+      title: "What We Offer",
+      desc: "Search any capability or select a business division below to inspect every service and open its detailed page.",
+      actionLabel: "Enquire Now",
+      actionHref: "/contact.html",
     })}
         ${renderExplorerSection(false)}
       </div>
@@ -2022,7 +2023,7 @@ fs.writeFileSync(
               <div class="div-int-side">
                 <span class="sub-side-kicker">Related Platform</span>
                 <p class="sub-side-focus">12 Sectors · 39 Service Tracks</p>
-                <a href="/industries.html" class="btn btn-primary btn-sm">Open Industry Explorer →</a>
+                <a href="/industries.html" class="btn btn-primary btn-sm">Explore Our Services →</a>
               </div>
             </div>
             <div class="div-int-body" role="tabpanel" data-panel-idx="3" hidden>

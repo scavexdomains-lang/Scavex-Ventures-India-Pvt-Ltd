@@ -112,7 +112,7 @@ function renderBreadcrumb(cat, sub) {
   <nav class="sub-breadcrumb" aria-label="Breadcrumb">
     <a href="/">Home</a>
     <span aria-hidden="true">/</span>
-    <a href="/industries.html">Industries</a>
+    <a href="/industries.html">Our Services</a>
     <span aria-hidden="true">/</span>
     <a href="/businesses/${esc(cat.slug)}.html">${esc(cat.shortTitle)}</a>
     <span aria-hidden="true">/</span>

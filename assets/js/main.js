@@ -548,8 +548,11 @@
       if (mobStepper) mobStepper.style.display = "none";
       searchResultsContainer.hidden = false;
 
+      const catMatches = [];
       const matches = [];
       categories.forEach((cat) => {
+        const divHay = `${cat.title} ${cat.shortTitle} ${cat.summary} ${cat.intro}`.toLowerCase();
+        if (divHay.includes(needle)) catMatches.push(cat);
         cat.subcategories.forEach((sub) => {
           const hay = [cat.title, sub.title, sub.summary, sub.whatItMeans, ...sub.capabilities]
             .join(" ")
@@ -558,12 +561,13 @@
         });
       });
 
-      if (countLabel) countLabel.textContent = `${matches.length} matching service${matches.length === 1 ? "" : "s"}`;
+      const totalFound = catMatches.length + matches.length;
+      if (countLabel) countLabel.textContent = `${totalFound} matching result${totalFound === 1 ? "" : "s"}`;
 
-      if (matches.length === 0) {
+      if (totalFound === 0) {
         searchResultsContainer.innerHTML = `
           <div class="info-panel" style="text-align:center;padding:36px 24px;">
-            <p style="font-size:1.05rem;font-weight:700;color:var(--ink-primary);">No business activities matched "${escapeHtml(q)}"</p>
+            <p style="font-size:1.05rem;font-weight:700;color:var(--ink-primary);">No business divisions or services matched "${escapeHtml(q)}"</p>
             <p style="margin-top:8px;font-size:0.88rem;color:var(--ink-body);">Try terms like ship design, consulting, film, Vastu, textiles, AI, cattle feed, waste, or yoga.</p>
             <button type="button" id="explorer-empty-reset" class="btn btn-primary btn-sm" style="margin-top:16px;">Back to All 12 Divisions</button>
           </div>`;
@@ -574,32 +578,63 @@
         return;
       }
 
+      const divCardsHtml = catMatches.length
+        ? `<div class="exp-search-group-head"><h3>Business Divisions</h3><span>${catMatches.length} Division${catMatches.length === 1 ? "" : "s"}</span></div>
+           <div class="exp-sub-grid" style="margin-bottom:18px;">
+             ${catMatches
+               .map(
+                 (cat) => `
+               <a href="${relUrl(`businesses/${encodeURIComponent(cat.slug)}.html`)}" class="exp-sub-tile">
+                 <div class="exp-sub-thumb">
+                   <img src="${escapeHtml(relUrl(cat.image))}" alt="${escapeHtml(cat.imageAlt)}" loading="lazy" decoding="async">
+                 </div>
+                 <div class="exp-sub-body">
+                   <span style="font-size:0.68rem;font-weight:800;color:var(--scavex-green-accessible);text-transform:uppercase;">Division ${escapeHtml(cat.number)} · Overview</span>
+                   <h4 class="exp-sub-title" style="margin-top:2px;">${escapeHtml(cat.title)}</h4>
+                   <p class="exp-sub-desc">${escapeHtml(cat.summary)}</p>
+                   <div class="exp-sub-meta">
+                     <span>${cat.subcategories.length} Services</span>
+                     <span>Explore Division →</span>
+                   </div>
+                 </div>
+               </a>`
+               )
+               .join("")}
+           </div>`
+        : "";
+
+      const subCardsHtml = matches.length
+        ? `<div class="exp-search-group-head"><h3>Specialized Services</h3><span>${matches.length} Service${matches.length === 1 ? "" : "s"}</span></div>
+           <div class="exp-sub-grid">
+             ${matches
+               .map(
+                 ({ cat, sub }) => `
+               <a href="${relUrl(`businesses/${encodeURIComponent(sub.slug)}.html`)}" class="exp-sub-tile">
+                 <div class="exp-sub-thumb">
+                   <img src="${escapeHtml(relUrl(sub.image))}" alt="${escapeHtml(sub.imageAlt)}" loading="lazy" decoding="async">
+                 </div>
+                 <div class="exp-sub-body">
+                   <span style="font-size:0.68rem;font-weight:800;color:var(--scavex-gold-deep);text-transform:uppercase;">${escapeHtml(cat.number)} · ${escapeHtml(cat.shortTitle)}</span>
+                   <h4 class="exp-sub-title" style="margin-top:2px;">${escapeHtml(sub.title)}</h4>
+                   <p class="exp-sub-desc">${escapeHtml(sub.summary)}</p>
+                   <div class="exp-sub-meta">
+                     <span>${sub.capabilities.length} Capabilities</span>
+                     <span>View Service →</span>
+                   </div>
+                 </div>
+               </a>`
+               )
+               .join("")}
+           </div>`
+        : "";
+
       searchResultsContainer.innerHTML = `
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
-          <p style="font-weight:700;color:var(--ink-primary);">Found ${matches.length} service${matches.length === 1 ? "" : "s"} matching "${escapeHtml(q)}"</p>
-          <button type="button" id="explorer-search-back" class="btn btn-mint btn-sm">← Back to 12 Divisions</button>
+          <p style="font-weight:800;color:var(--ink-primary);">Search Results for "${escapeHtml(q)}" (${totalFound})</p>
+          <button type="button" id="explorer-search-back" class="btn btn-mint btn-sm">← Back to What We Offer</button>
         </div>
-        <div class="exp-sub-grid">
-          ${matches
-          .map(
-            ({ cat, sub }) => `
-            <a href="${relUrl(`businesses/${encodeURIComponent(sub.slug)}.html`)}" class="exp-sub-tile">
-              <div class="exp-sub-thumb">
-                <img src="${escapeHtml(relUrl(sub.image))}" alt="${escapeHtml(sub.imageAlt)}" loading="lazy">
-              </div>
-              <div class="exp-sub-body">
-                <span style="font-size:0.68rem;font-weight:800;color:var(--scavex-gold-deep);text-transform:uppercase;">${escapeHtml(cat.number)} · ${escapeHtml(cat.shortTitle)}</span>
-                <h4 class="exp-sub-title" style="margin-top:2px;">${escapeHtml(sub.title)}</h4>
-                <p class="exp-sub-desc">${escapeHtml(sub.summary)}</p>
-                <div class="exp-sub-meta">
-                  <span>${sub.capabilities.length} Capabilities</span>
-                  <span>View Service →</span>
-                </div>
-              </div>
-            </a>`
-          )
-          .join("")}
-        </div>`;
+        ${divCardsHtml}
+        ${subCardsHtml}`;
 
       document.getElementById("explorer-search-back")?.addEventListener("click", () => {
         if (searchInput) searchInput.value = "";
@@ -1194,8 +1229,17 @@
   finderDialog.innerHTML = `
     <div class="ux-qf-head">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#027a15" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input id="ux-qf-input" class="ux-qf-input" type="search" placeholder="Search 12 divisions, 39 categories, ship design, astrology, founder…" autocomplete="off">
+      <input id="ux-qf-input" class="ux-qf-input" type="search" placeholder="Search What We Offer, divisions, services, founder…" autocomplete="off">
       <button type="button" id="ux-qf-close" class="ux-qf-close">Close</button>
+    </div>
+    <div class="ux-qf-chips" aria-label="Quick search topics">
+      <button type="button" class="ux-qf-chip" data-qf-topic="">All Highlights</button>
+      <button type="button" class="ux-qf-chip" data-qf-topic="ship design">Ship Design</button>
+      <button type="button" class="ux-qf-chip" data-qf-topic="astrology">Astrology</button>
+      <button type="button" class="ux-qf-chip" data-qf-topic="consulting">Consulting</button>
+      <button type="button" class="ux-qf-chip" data-qf-topic="cinema">Cinema &amp; Media</button>
+      <button type="button" class="ux-qf-chip" data-qf-topic="textiles">Textiles</button>
+      <button type="button" class="ux-qf-chip" data-qf-topic="founder">Founder</button>
     </div>
     <div id="ux-qf-body" class="ux-qf-body"></div>`;
   document.body.appendChild(finderDialog);
@@ -1203,6 +1247,16 @@
   const qfInput = finderDialog.querySelector("#ux-qf-input");
   const qfBody = finderDialog.querySelector("#ux-qf-body");
   const qfClose = finderDialog.querySelector("#ux-qf-close");
+  finderDialog.querySelectorAll("[data-qf-topic]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const topic = btn.getAttribute("data-qf-topic") || "";
+      if (qfInput) {
+        qfInput.value = topic;
+        renderFinderResults(topic);
+        qfInput.focus();
+      }
+    });
+  });
 
   let catalogItemsCache = null;
   async function loadQuickCatalog() {
@@ -1215,25 +1269,31 @@
       }
     }
     const items = [
-      { type: "Page", title: "Home — Scavex Ventures India Pvt Ltd", href: relUrl("index.html"), keys: "home group overview" },
-      { type: "Page", title: "Mr. P. SenthilBalaji — Founder & Managing Director", href: relUrl("founder.html"), keys: "founder managing director astrologer naval architect senthilbalaji" },
-      { type: "Page", title: "About Scavex Ventures", href: relUrl("about.html"), keys: "about company profile mission vision background" },
-      { type: "Page", title: "12 Industries & Business Categories Directory", href: relUrl("industries.html"), keys: "industries businesses all divisions categories" },
-      { type: "Page", title: "Initiatives & Brands — Scavex Uplift & Josiyar.in", href: relUrl("initiatives.html"), keys: "initiatives uplift foundation josiyar" },
-      { type: "Page", title: "Contact Desk & Enquiry Form", href: relUrl("contact.html"), keys: "contact enquiry phone email udumalpet" },
+      { group: "Corporate Pages", type: "Our Group", title: "Home — Scavex Ventures India Pvt Ltd", desc: "Diversified Indian corporate group connecting twelve industries.", img: relUrl("assets/images/scavex-emblem.jpg"), href: relUrl("index.html"), keys: "home group overview" },
+      { group: "Corporate Pages", type: "What We Offer", title: "Our Services — Complete Directory", desc: "Browse all 12 divisions and 39 specialised services.", img: relUrl("assets/images/divisions/consulting.jpg"), href: relUrl("industries.html"), keys: "industries our services what we offer divisions categories" },
+      { group: "Corporate Pages", type: "Leadership", title: "Mr. P. SenthilBalaji — Founder & Managing Director", desc: "Naval Architecture engineering lineage and Vedic Astrology platform.", img: relUrl("assets/images/founder-senthilbalaji.jpg"), href: relUrl("founder.html"), keys: "founder managing director astrologer naval architect senthilbalaji" },
+      { group: "Corporate Pages", type: "Company", title: "About Scavex Ventures", desc: "Corporate background, governance philosophy, mission & vision.", img: relUrl("assets/images/about-corporate.jpg"), href: relUrl("about.html"), keys: "about company profile mission vision background" },
+      { group: "Corporate Pages", type: "Ecosystem", title: "Initiatives & Brands — Scavex Uplift & Josiyar.in", desc: "Social welfare initiatives and digital spiritual platform.", img: relUrl("assets/images/divisions/social.jpg"), href: relUrl("initiatives.html"), keys: "initiatives uplift foundation josiyar" },
+      { group: "Corporate Pages", type: "Enquiries", title: "Contact Desk & Enquiry Form", desc: "Direct office contact in Udumalpet, Tamil Nadu (+91 93630 65266).", img: relUrl("assets/images/hero/infrastructure.jpg"), href: relUrl("contact.html"), keys: "contact enquiry phone email udumalpet" },
     ];
     if (Array.isArray(window.SCAVEX_CATEGORIES)) {
       window.SCAVEX_CATEGORIES.forEach((cat) => {
         items.push({
+          group: "Business Divisions",
           type: `Division ${cat.number}`,
           title: cat.title,
+          desc: cat.summary,
+          img: relUrl(cat.image),
           href: relUrl(`businesses/${encodeURIComponent(cat.slug)}.html`),
           keys: `${cat.title} ${cat.intro} division`.toLowerCase(),
         });
         cat.subcategories.forEach((sub) => {
           items.push({
-            type: cat.shortTitle,
+            group: "Services",
+            type: `${cat.number} · ${cat.shortTitle}`,
             title: sub.title,
+            desc: sub.summary,
+            img: relUrl(sub.image),
             href: relUrl(`businesses/${encodeURIComponent(sub.slug)}.html`),
             keys: `${sub.title} ${sub.summary} ${sub.capabilities.join(" ")}`.toLowerCase(),
           });
@@ -1249,26 +1309,42 @@
     const all = await loadQuickCatalog();
     const q = String(query || "").trim().toLowerCase();
     const list = q
-      ? all.filter((it) => `${it.title} ${it.type} ${it.keys}`.toLowerCase().includes(q)).slice(0, 24)
-      : all.slice(0, 14);
+      ? all.filter((it) => `${it.title} ${it.type} ${it.desc} ${it.keys}`.toLowerCase().includes(q)).slice(0, 24)
+      : all.slice(0, 18);
 
     if (!list.length) {
-      qfBody.innerHTML = `<p style="padding:18px;text-align:center;color:var(--ink-muted);font-size:0.88rem;">No matching pages or services found for "${escHtml(query)}".</p>`;
+      qfBody.innerHTML = `<p style="padding:20px;text-align:center;color:var(--ink-muted);font-size:0.88rem;">No matching pages, divisions, or services found for "${escHtml(query)}".</p>`;
       return;
     }
 
-    qfBody.innerHTML = list
-      .map(
-        (it) => `
-        <a href="${escHtml(it.href)}" class="ux-qf-item">
-          <div>
-            <div class="ux-qf-meta">${escHtml(it.type)}</div>
-            <div class="ux-qf-title">${escHtml(it.title)}</div>
+    const order = ["Business Divisions", "Services", "Corporate Pages"];
+    const groupedHtml = order
+      .map((grp) => {
+        const subset = list.filter((it) => it.group === grp);
+        if (!subset.length) return "";
+        return `
+          <div class="ux-qf-group-head">
+            <h3>${escHtml(grp)}</h3>
+            <span>${subset.length} result${subset.length === 1 ? "" : "s"}</span>
           </div>
-          <span aria-hidden="true" style="font-weight:800;color:var(--scavex-green-accessible);">→</span>
-        </a>`
-      )
+          ${subset
+            .map(
+              (it) => `
+            <a href="${escHtml(it.href)}" class="ux-qf-item">
+              <img class="ux-qf-thumb" src="${escHtml(it.img)}" alt="${escHtml(it.title)}" loading="lazy" decoding="async">
+              <div class="ux-qf-info">
+                <div class="ux-qf-meta">${escHtml(it.type)}</div>
+                <div class="ux-qf-title">${escHtml(it.title)}</div>
+                <div class="ux-qf-desc">${escHtml(it.desc)}</div>
+              </div>
+              <span aria-hidden="true" style="font-weight:800;color:var(--scavex-green-accessible);flex-shrink:0;">→</span>
+            </a>`
+            )
+            .join("")}`;
+      })
       .join("");
+
+    qfBody.innerHTML = groupedHtml;
   }
 
   function openQuickFinder() {
@@ -1304,11 +1380,11 @@
   mobDock.innerHTML = `
     <button type="button" class="ux-dock-btn" data-ux-open-search>
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <span>Find</span>
+      <span>Search</span>
     </button>
     <a href="${escHtml(relUrl("industries.html"))}" class="ux-dock-btn">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-      <span>Divisions</span>
+      <span>Services</span>
     </a>
     <a href="${escHtml(enquireUrl)}" class="ux-dock-btn is-primary">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
@@ -1320,13 +1396,13 @@
     </button>`;
   document.body.appendChild(mobDock);
 
-  /* Desktop Floating Utility Pills (Quick Find Ctrl+K + Back to Top) */
+  /* Desktop Floating Utility Pills (Search Ctrl+K + Back to Top) */
   const deskFloat = document.createElement("div");
   deskFloat.className = "ux-desktop-float";
   deskFloat.innerHTML = `
-    <button type="button" class="ux-float-pill" data-ux-open-search aria-label="Quick search services">
+    <button type="button" class="ux-float-pill" data-ux-open-search aria-label="Search services">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <span>Quick Find</span>
+      <span>Search</span>
       <span class="ux-kbd-badge">Ctrl K</span>
     </button>
     <button type="button" class="ux-float-pill is-top" data-ux-scroll-top aria-label="Scroll back to top">
