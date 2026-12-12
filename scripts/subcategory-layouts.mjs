@@ -1,4 +1,5 @@
 import { CATEGORY_BLUEPRINTS_39 } from "./blueprints-39.mjs";
+import { renderCategoryVisualModule, renderRichVisualGallery } from "./visual-widgets.mjs";
 
 function esc(str) {
   return String(str || "")
@@ -792,27 +793,70 @@ function renderApproachSection({ cat, sub, bp, helpers }) {
   </section>`;
 }
 
-function renderGallerySection({ cat, sub, helpers }) {
-  const others = cat.subcategories.filter((s) => s.slug !== sub.slug);
-  const frames = [sub, ...others.slice(0, 2)];
-
+function renderVisualInsightSection({ cat, sub }) {
   return `
-  <section class="section">
+  <section class="section section-slate">
     <div class="container">
-      ${helpers.renderBracketHead({ title: `Visual Context & Related Areas`, href: `/businesses/${esc(cat.slug)}.html`, icon: cat.icon })}
-      <div class="industry-gallery-strip reveal">
-        ${frames
-          .map(
-            (item, idx) => `
-          <a href="/businesses/${esc(item.slug)}.html" class="gallery-fig ${idx === 0 ? "is-wide" : ""}" style="text-decoration:none;">
-            <img src="${esc(item.image)}" alt="${esc(item.imageAlt)}" loading="lazy" />
-            <figcaption>${esc(item.title)} — ${esc(subLabel(item))}</figcaption>
-          </a>`
-          )
-          .join("")}
-      </div>
+      ${renderCategoryVisualModule(cat, sub)}
     </div>
   </section>`;
+}
+
+function renderGallerySection({ cat, sub, theme, helpers }) {
+  const layoutKey = theme?.artDirection?.layoutKey || "";
+  const variantMap = {
+    "cinema-storyboard": "filmstrip",
+    "industrial-catalog": "grid4",
+    "infrastructure-architecture": "grid4",
+    "agriculture-landscape": "grid4",
+    "maritime-blueprint": "spread",
+    "astrology-sanctuary": "spread",
+    "social-foundation": "spread",
+  };
+  const variant = variantMap[layoutKey] || "mosaic";
+
+  const others = cat.subcategories.filter((s) => s.slug !== sub.slug);
+  const cross = (helpers.allCategories || [])
+    .filter((c) => c.slug !== cat.slug)
+    .map((c) => ({
+      src: c.image,
+      alt: c.imageAlt,
+      title: c.title,
+      tag: `Division ${c.number}`,
+      href: `/businesses/${c.slug}.html`,
+    }));
+
+  const items = [
+    {
+      src: sub.image,
+      alt: sub.imageAlt,
+      title: sub.title,
+      tag: `Active Focus · ${cat.shortTitle}`,
+      href: `/businesses/${sub.slug}.html`,
+    },
+    ...others.map((o) => ({
+      src: o.image,
+      alt: o.imageAlt,
+      title: o.title,
+      tag: `${cat.shortTitle} Category`,
+      href: `/businesses/${o.slug}.html`,
+    })),
+    {
+      src: cat.image,
+      alt: cat.imageAlt,
+      title: `${cat.title} Hub`,
+      tag: `Division ${cat.number}`,
+      href: `/businesses/${cat.slug}.html`,
+    },
+    ...cross,
+  ].slice(0, 4);
+
+  return renderRichVisualGallery({
+    heading: `${subLabel(sub)} — Visual Context & Allied Divisions`,
+    subtitle: `Multi-perspective photography showing related business tracks across ${cat.shortTitle} and the wider Scavex group.`,
+    items,
+    variant,
+  });
 }
 
 function renderFaqSection({ cat, sub, bp, helpers }) {
@@ -890,12 +934,23 @@ export function composeSubcategoryPage({ cat, sub, subIdx, theme, helpers }) {
     faq: renderFaqSection,
   };
 
-  const bodySections = bp.sectionOrder
+  const bodySectionsList = bp.sectionOrder
     .map((key) => {
       const fn = sectionRenderers[key];
-      return fn ? fn({ cat, sub, bp, helpers }) : "";
+      return fn ? fn({ cat, sub, bp, theme, helpers }) : "";
     })
-    .join("");
+    .filter(Boolean);
+
+  const visualInsertIdx = Math.min(subIdx % 2 === 0 ? 1 : 2, bodySectionsList.length);
+  bodySectionsList.splice(visualInsertIdx, 0, renderVisualInsightSection({ cat, sub }));
+
+  if (!bp.sectionOrder.includes("gallery")) {
+    const faqIdx = bp.sectionOrder.indexOf("faq");
+    const targetIdx = faqIdx >= 0 ? Math.min(bodySectionsList.length - 1, faqIdx + 1) : bodySectionsList.length;
+    bodySectionsList.splice(targetIdx, 0, renderGallerySection({ cat, sub, theme, helpers }));
+  }
+
+  const bodySections = bodySectionsList.join("");
 
   const showSpotlight =
     helpers.renderSpecialSpotlight &&

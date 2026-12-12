@@ -1,3 +1,5 @@
+import { renderDivisionVisualStudio, renderRichVisualGallery } from "./visual-widgets.mjs";
+
 function esc(str) {
   return String(str)
     .replace(/&/g, "&amp;")
@@ -155,27 +157,48 @@ function renderStorytellingNarrative(cat, theme) {
   </section>`;
 }
 
-function renderGalleryBand(cat) {
-  const photos = [
-    { src: cat.image, alt: cat.imageAlt, label: cat.shortTitle },
-    ...cat.subcategories.slice(0, 3).map((s) => ({ src: s.image, alt: s.imageAlt, label: s.title })),
-  ];
-  return `
-  <section class="section-tight" style="background:#ffffff;">
-    <div class="container">
-      <div class="industry-gallery-strip reveal" aria-label="${esc(cat.shortTitle)} Illustrative Visual Gallery">
-        ${photos
-      .map(
-        (p, idx) => `
-          <figure class="gallery-fig ${idx === 0 ? "is-wide" : ""}">
-            <img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy">
-            <figcaption>${esc(p.label)}</figcaption>
-          </figure>`
-      )
-      .join("")}
-      </div>
-    </div>
-  </section>`;
+function renderGalleryBand(cat, relatedCats = [], layoutKey = "mosaic") {
+  const variantMap = {
+    "cinema-storyboard": "filmstrip",
+    "industrial-catalog": "grid4",
+    "maritime-blueprint": "spread",
+    "astrology-sanctuary": "spread",
+    "infrastructure-architecture": "grid4",
+  };
+  const variant = variantMap[layoutKey] || "mosaic";
+  const subPhotos = cat.subcategories.map((s) => ({
+    src: s.image,
+    alt: s.imageAlt,
+    title: s.title,
+    tag: cat.shortTitle,
+    href: `/businesses/${s.slug}.html`,
+  }));
+  const fallbackPhotos = relatedCats.map((rc) => ({
+    src: rc.image,
+    alt: rc.imageAlt,
+    title: rc.title,
+    tag: `Allied · ${rc.shortTitle}`,
+    href: `/businesses/${rc.slug}.html`,
+  }));
+
+  const combined = [
+    {
+      src: cat.image,
+      alt: cat.imageAlt,
+      title: `${cat.shortTitle} Overview`,
+      tag: `Division ${cat.number}`,
+      href: `/businesses/${cat.slug}.html`,
+    },
+    ...subPhotos,
+    ...fallbackPhotos,
+  ].slice(0, 4);
+
+  return renderRichVisualGallery({
+    heading: `${cat.shortTitle} Across Real Environments`,
+    subtitle: `Explore related service tracks and complementary capabilities connected to ${cat.title}.`,
+    items: combined,
+    variant,
+  });
 }
 
 export function composeCategoryPage({ cat, theme, relatedCats, totalCaps, helpers }) {
@@ -427,18 +450,27 @@ export function composeCategoryPage({ cat, theme, relatedCats, totalCaps, helper
       </div>
     </section>`;
 
-  // Truly distinct section sequences across division archetypes
+  const visualStudioBand = `
+    <section class="section section-surface">
+      <div class="container">
+        ${renderDivisionVisualStudio(cat)}
+      </div>
+    </section>`;
+
+  const gallerySection = renderGalleryBand(cat, relatedCats, layoutKey);
+
+  // Truly distinct section sequences across division archetypes — every division includes bespoke visuals & photos
   let sectionsFlow;
   if (layoutKey === "industrial-catalog" || layoutKey === "agriculture-landscape") {
-    sectionsFlow = renderStorytellingNarrative(cat, theme) + alternatingSubSection + domainInteractiveSection + whyPartnerSection + whoAndSynergySection + faqAndClosingSection;
+    sectionsFlow = renderStorytellingNarrative(cat, theme) + visualStudioBand + alternatingSubSection + gallerySection + domainInteractiveSection + whyPartnerSection + whoAndSynergySection + faqAndClosingSection;
   } else if (layoutKey === "cinema-storyboard" || layoutKey === "sports-vitality") {
-    sectionsFlow = renderStorytellingNarrative(cat, theme) + renderGalleryBand(cat) + domainInteractiveSection + cardSubSection + whyPartnerSection + whoAndSynergySection + faqAndClosingSection;
+    sectionsFlow = renderStorytellingNarrative(cat, theme) + gallerySection + visualStudioBand + domainInteractiveSection + cardSubSection + whyPartnerSection + whoAndSynergySection + faqAndClosingSection;
   } else if (layoutKey === "astrology-sanctuary" || layoutKey === "social-foundation") {
-    sectionsFlow = renderStorytellingNarrative(cat, theme) + domainInteractiveSection + cardSubSection + renderGalleryBand(cat) + whoAndSynergySection + whyPartnerSection + faqAndClosingSection;
+    sectionsFlow = renderStorytellingNarrative(cat, theme) + domainInteractiveSection + visualStudioBand + cardSubSection + gallerySection + whoAndSynergySection + whyPartnerSection + faqAndClosingSection;
   } else if (layoutKey === "maritime-blueprint" || layoutKey === "infrastructure-architecture" || layoutKey === "technology-architecture") {
-    sectionsFlow = renderStorytellingNarrative(cat, theme) + whyPartnerSection + domainInteractiveSection + cardSubSection + renderGalleryBand(cat) + whoAndSynergySection + faqAndClosingSection;
+    sectionsFlow = renderStorytellingNarrative(cat, theme) + visualStudioBand + whyPartnerSection + domainInteractiveSection + cardSubSection + gallerySection + whoAndSynergySection + faqAndClosingSection;
   } else {
-    sectionsFlow = renderStorytellingNarrative(cat, theme) + cardSubSection + domainInteractiveSection + whoAndSynergySection + whyPartnerSection + faqAndClosingSection;
+    sectionsFlow = renderStorytellingNarrative(cat, theme) + cardSubSection + visualStudioBand + gallerySection + domainInteractiveSection + whoAndSynergySection + whyPartnerSection + faqAndClosingSection;
   }
 
   return `

@@ -397,8 +397,8 @@
 
   /* 07. BRAND-NEW BUSINESS ECOSYSTEM EXPLORER UX (Mobile + Desktop) */
   const explorerRoot = document.getElementById("industry-explorer-root");
-  if (explorerRoot && Array.isArray(window.SCAVEX_CATEGORIES)) {
-    const categories = window.SCAVEX_CATEGORIES;
+  function initExplorer(categories) {
+    if (!explorerRoot || !Array.isArray(categories)) return;
     const searchInput = document.getElementById("explorer-search-input");
     const clearBtn = document.getElementById("explorer-search-clear");
     const countLabel = document.getElementById("explorer-count-label");
@@ -630,6 +630,18 @@
     }
 
     renderActiveCategory(false);
+  }
+
+  if (explorerRoot) {
+    if (Array.isArray(window.SCAVEX_CATEGORIES)) {
+      initExplorer(window.SCAVEX_CATEGORIES);
+    } else {
+      import("./catalog-data.js").then(() => {
+        if (Array.isArray(window.SCAVEX_CATEGORIES)) {
+          initExplorer(window.SCAVEX_CATEGORIES);
+        }
+      });
+    }
   }
 
   /* 08. Contact Form Validation & Submission (/contact.html) */

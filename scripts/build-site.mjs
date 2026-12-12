@@ -395,13 +395,12 @@ function renderDocument({ title, description, canonicalPath, activePath, bodyHtm
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="${prefix}assets/css/styles.css?v=${cssVersion}">
+  <link rel="stylesheet" href="/assets/css/styles.css">
   <script type="application/ld+json">${JSON.stringify(jsonLd || orgJsonLd)}</script>
 </head>
 <body>
   ${renderedShell}
-  ${includeCatalogScript ? `<script src="${prefix}assets/js/catalog-data.js?v=${catalogVersion}" defer></script>` : ""}
-  <script src="${prefix}assets/js/main.js?v=${jsVersion}" defer></script>
+  <script type="module" src="/assets/js/main.js"></script>
 </body>
 </html>`;
 }
