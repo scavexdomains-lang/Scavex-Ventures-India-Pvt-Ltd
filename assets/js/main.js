@@ -183,7 +183,7 @@
     revealEls.forEach((el, idx) => {
       el.style.setProperty("--stagger", String(idx % 4));
       const rect = el.getBoundingClientRect();
-      el.setAttribute("data-reveal", rect.top > window.innerHeight * 0.94 ? "pending" : "shown");
+      el.setAttribute("data-reveal", rect.top > window.innerHeight * 0.96 ? "pending" : "shown");
     });
 
     const observer = new IntersectionObserver(
@@ -195,14 +195,14 @@
           }
         });
       },
-      { threshold: 0.01, rootMargin: "120px 0px" }
+      { threshold: 0.01, rootMargin: "240px 0px" }
     );
 
     const revealPendingInView = () => {
       revealEls.forEach((el) => {
         if (el.getAttribute("data-reveal") === "pending") {
           const r = el.getBoundingClientRect();
-          if (r.top <= window.innerHeight + 140) {
+          if (r.top <= window.innerHeight + 240) {
             el.setAttribute("data-reveal", "shown");
             observer.unobserve(el);
           }
@@ -211,9 +211,15 @@
     };
 
     window.addEventListener("scroll", revealPendingInView, { passive: true });
+    window.addEventListener("resize", revealPendingInView, { passive: true });
+    window.addEventListener("load", revealPendingInView, { once: true });
+    window.addEventListener("hashchange", revealPendingInView);
+    window.setTimeout(revealPendingInView, 350);
     revealEls.forEach((el) => {
       if (el.getAttribute("data-reveal") === "pending") observer.observe(el);
     });
+  } else if (revealEls.length > 0) {
+    revealEls.forEach((el) => el.setAttribute("data-reveal", "shown"));
   }
 
   if (!reducedMotion && window.matchMedia("(hover: hover)").matches) {

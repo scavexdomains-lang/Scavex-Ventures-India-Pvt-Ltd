@@ -87,7 +87,7 @@ export const CATEGORY_THEMES = {
     whatIndustryInvolves:
       "Designing, constructing, and certifying commercial and research vessels demands coordinated naval architecture, shipyard quality oversight, equipment integration, and strict adherence to classification rules. Shipowners, shipyards, and marine OEMs depend on experienced technical representatives to bridge engineering drawings with dockyard reality.",
     divisionStory:
-      "Scavex Ventures' Maritime & Engineering Solutions division draws directly upon the formal academic and field background of Founder & Managing Director Mr. P. SenthilBalaji—combining Mechanical Engineering, a Shipbuilding & Naval Architecture course at IIT Madras, Design Engineering experience with Vik-Sandvik Ship Design Consultant (Wartsila), and service as Owner's Representative on the Government of India oceanographic research vessel Sindhu Sadhana (IMO 9608855), which completed four years of operations in 2014. From conceptual design and yard supervision to IRS/DNV technical coordination and Make in India OEM localisation, Scavex provides structured maritime consultancy cleanly distinguished from independent statutory certification.",
+      "Scavex Ventures' Maritime & Engineering Solutions division draws directly upon the formal academic and field background of Founder & Managing Director Mr. P. SenthilBalaji—combining Mechanical Engineering, Shipbuilding & Naval Architecture training, Design Engineering experience with Vik-Sandvik Ship Design Consultant (Wartsila), and service as Owner's Representative on the Government of India oceanographic research vessel Sindhu Sadhana (IMO 9608855), which completed four years of operations in 2014. From conceptual design and yard supervision to IRS/DNV technical coordination and Make in India OEM localisation, Scavex provides structured maritime consultancy cleanly distinguished from independent statutory certification.",
     artDirection: {
       layoutKey: "maritime-blueprint",
       patternClass: "pattern-blueprint",
@@ -104,7 +104,7 @@ export const CATEGORY_THEMES = {
       eyebrow: "Verified Founder Maritime Heritage",
       title: "Rooted in Naval Architecture, Design Engineering & Research Vessel Representation",
       points: [
-        "Graduation in Mechanical Engineering paired with Shipbuilding & Naval Architecture coursework at IIT Madras.",
+        "Graduation in Mechanical Engineering paired with Shipbuilding & Naval Architecture coursework.",
         "Former Design Engineer at Vik-Sandvik Ship Design Consultant (Wartsila).",
         "Served as Owner's Representative for the Government of India research vessel Sindhu Sadhana (IMO 9608855), National Institute of Oceanography – Goa.",
       ],
@@ -123,7 +123,7 @@ export const CATEGORY_THEMES = {
     promoLead:
       "Every vessel programme relies on clear technical communication across owners, yards, foreign OEMs, and classification surveyors.",
     valuePillars: [
-      { tag: "IIT Madras & Wartsila", title: "Design-Office Technical Rigour", desc: "Naval architecture and mechanical discipline applied from preliminary specification through technical review." },
+      { tag: "Naval Design Lineage", title: "Design-Office Technical Rigour", desc: "Naval architecture and mechanical discipline applied from preliminary specification through technical review." },
       { tag: "IMO 9608855 Insight", title: "Owner's Representative Mindset", desc: "Real appreciation of shipyard inspection checkpoints, trial coordination, and owner quality priorities." },
       { tag: "Class & OEM Liaison", title: "IRS, DNV & Make in India Bridge", desc: "Organised engineering documentation and statutory clearance facilitation without overstepping statutory authority." },
     ],

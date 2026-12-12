@@ -93,7 +93,7 @@ export const CATEGORY_BLUEPRINTS_39 = {
     interactiveMode: "phase-switcher",
     whyMatters: "A vessel's fuel efficiency, seakeeping stability, and build cost are locked in during early conceptual design and general arrangement drafting long before steel cutting.",
     opportunities: "Conceptual vessel design, coastal workboat/tug/research specifications, modification studies, and applied marine engineering research.",
-    approach: "Drawing upon our founder's Shipbuilding & Naval Architecture training at IIT Madras and Design Engineer background with Vik-Sandvik (Wartsila), Scavex prepares disciplined preliminary concepts and technical specifications.",
+    approach: "Drawing upon our founder's Mechanical Engineering and Naval Architecture background along with Design Engineer experience at Vik-Sandvik (Wartsila), Scavex prepares disciplined preliminary concepts and technical specifications.",
     promotionalMessage: "Naval architecture sensibility combining real design-office lineage with practical Indian yard buildability.",
     ctaLabel: "Discuss Vessel Design Concept",
     mobileConcept: "Blueprint drafting frame simplifies to crisp stacked technical parameter blocks",

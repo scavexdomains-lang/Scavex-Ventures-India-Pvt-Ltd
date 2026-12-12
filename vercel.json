@@ -8,12 +8,17 @@
   "redirects": [
     {
       "source": "/businesses",
-      "destination": "/businesses/index.html",
+      "destination": "/industries.html",
       "permanent": false
     },
     {
       "source": "/businesses/",
-      "destination": "/businesses/index.html",
+      "destination": "/industries.html",
+      "permanent": false
+    },
+    {
+      "source": "/businesses/index.html",
+      "destination": "/industries.html",
       "permanent": false
     }
   ],

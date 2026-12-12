@@ -13,6 +13,30 @@ function subLabel(s) {
   return (s && (s.shortTitle || s.title)) || "";
 }
 
+function getSubGfxStyle(catSlug) {
+  switch (catSlug) {
+    case "maritime-engineering":
+    case "infrastructure-real-estate":
+      return "blueprint-draft";
+    case "cinema-media":
+    case "sports-wellness":
+      return "cinema-frames";
+    case "astrology-spirituality":
+      return "sanctuary-ornate";
+    case "technology-finance":
+      return "tech-network";
+    case "industrial-trade":
+    case "agriculture-animal-husbandry":
+    case "environmental-management":
+    case "social-development":
+      return "industrial-organic";
+    case "corporate-consulting":
+    case "political-public-affairs":
+    default:
+      return "editorial-serif";
+  }
+}
+
 /* Subtle light-UI SVG hairline ornament tailored per blueprint graphicElement */
 function renderGraphicMotif(graphicElement) {
   switch (graphicElement) {
@@ -88,7 +112,7 @@ function renderBreadcrumb(cat, sub) {
   <nav class="sub-breadcrumb" aria-label="Breadcrumb">
     <a href="/">Home</a>
     <span aria-hidden="true">/</span>
-    <a href="/businesses/index.html">Businesses</a>
+    <a href="/industries.html">Industries</a>
     <span aria-hidden="true">/</span>
     <a href="/businesses/${esc(cat.slug)}.html">${esc(cat.shortTitle)}</a>
     <span aria-hidden="true">/</span>
@@ -650,28 +674,32 @@ function renderSubInteractiveModule(cat, sub, bp) {
 
 /* Individual Section Renderers invoked dynamically via bp.sectionOrder */
 function renderStorySection({ cat, sub, bp, helpers }) {
+  const gfxStyle = getSubGfxStyle(cat.slug);
   return `
   <section class="section">
     <div class="container">
       ${helpers.renderArchHead({ title: `Understanding ${subLabel(sub)}`, icon: cat.icon })}
-      <div class="sub-story-grid">
-        <article class="sub-story-card reveal">
+      <div class="sub-story-grid is-gfx-${gfxStyle}">
+        <article class="sub-story-card is-gfx-${gfxStyle} reveal">
+          <span class="sub-story-wm" aria-hidden="true">01</span>
           <span class="sub-story-tag">01 · Industry Context</span>
           <h3>What This Area Means</h3>
           <p>${esc(sub.whatItMeans)}</p>
         </article>
-        <article class="sub-story-card reveal">
+        <article class="sub-story-card is-gfx-${gfxStyle} reveal">
+          <span class="sub-story-wm" aria-hidden="true">02</span>
           <span class="sub-story-tag">02 · Scavex Scope</span>
           <h3>What Scavex Offers</h3>
           <p>${esc(sub.whatScavexOffers)}</p>
         </article>
-        <article class="sub-story-card reveal">
+        <article class="sub-story-card is-gfx-${gfxStyle} reveal">
+          <span class="sub-story-wm" aria-hidden="true">03</span>
           <span class="sub-story-tag">03 · Business Relevance</span>
           <h3>Why It Matters</h3>
           <p>${esc(bp.whyMatters)}</p>
         </article>
       </div>
-      <div class="sub-promo-callout reveal">
+      <div class="sub-promo-callout is-gfx-${gfxStyle} reveal">
         <div>
           <span class="sub-story-tag">Key Perspective</span>
           <p class="sub-promo-quote">${esc(bp.promotionalMessage)}</p>
@@ -766,23 +794,27 @@ function renderApplicationsSection({ cat, sub, bp, helpers }) {
 }
 
 function renderApproachSection({ cat, sub, bp, helpers }) {
+  const gfxStyle = getSubGfxStyle(cat.slug);
   const stages = [
-    { num: "01", title: "Requirement Clarity", desc: `Define scope, regulatory context, and priorities around ${subLabel(sub).toLowerCase()}.` },
-    { num: "02", title: "Structured Strategy", desc: bp.approach },
-    { num: "03", title: "Coordinated Execution", desc: `Align specialists, documentation, vendors, or market partners with transparent milestones.` },
-    { num: "04", title: "Sustainable Value", desc: bp.opportunities },
+    { num: "01", title: "Requirement Clarity", desc: `Define scope, regulatory context, and priorities around ${subLabel(sub).toLowerCase()}.`, ratio: 25 },
+    { num: "02", title: "Structured Strategy", desc: bp.approach, ratio: 50 },
+    { num: "03", title: "Coordinated Execution", desc: `Align specialists, documentation, vendors, or market partners with transparent milestones.`, ratio: 75 },
+    { num: "04", title: "Sustainable Value", desc: bp.opportunities, ratio: 100 },
   ];
 
   return `
   <section class="section section-surface">
     <div class="container">
       ${helpers.renderCenterHead({ title: `How Work Progresses`, icon: cat.icon })}
-      <div class="sub-approach-grid reveal">
+      <div class="sub-approach-grid is-gfx-${gfxStyle} reveal">
         ${stages
           .map(
             (st) => `
-          <article class="sub-stage-card">
-            <span class="sub-stage-num">${st.num}</span>
+          <article class="sub-stage-card is-gfx-${gfxStyle}">
+            <div class="sub-stage-top">
+              <span class="sub-stage-num">${st.num}</span>
+              <span class="sub-stage-track" aria-hidden="true"><i style="width:${st.ratio}%"></i></span>
+            </div>
             <h4>${esc(st.title)}</h4>
             <p>${esc(st.desc)}</p>
           </article>`
@@ -1018,7 +1050,7 @@ export function composeSubcategoryPage({ cat, sub, subIdx, theme, helpers }) {
     ${crossDivisions.length > 0 ? `
     <section class="section">
       <div class="container">
-        ${helpers.renderBracketHead({ title: `Related Scavex Divisions`, href: `/businesses/index.html`, icon: "briefcase" })}
+        ${helpers.renderBracketHead({ title: `Related Scavex Divisions`, href: `/industries.html`, icon: "briefcase" })}
         <div class="synergy-grid reveal">
           ${crossDivisions
             .map(

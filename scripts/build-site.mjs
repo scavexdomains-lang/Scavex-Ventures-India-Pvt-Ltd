@@ -144,6 +144,7 @@ function renderHeader(activePath) {
       <nav class="desktop-nav" aria-label="Primary Navigation">
         <a href="/index.html" class="nav-item-link" ${activePath === "/index.html" ? 'aria-current="page"' : ""}>Home</a>
         <a href="/about.html" class="nav-item-link" ${activePath === "/about.html" ? 'aria-current="page"' : ""}>About Us</a>
+        <a href="/founder.html" class="nav-item-link" ${activePath === "/founder.html" ? 'aria-current="page"' : ""}>Founder</a>
         <button type="button" id="mega-menu-trigger" class="nav-mega-btn" aria-expanded="false" aria-controls="mega-menu-panel">
           <span>Our Businesses</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
@@ -154,7 +155,7 @@ function renderHeader(activePath) {
       </nav>
 
       <div class="header-actions">
-        <a href="/businesses/index.html" class="btn btn-primary btn-sm header-cta">
+        <a href="/industries.html" class="btn btn-primary btn-sm header-cta">
           Explore Our Businesses
           <span class="btn-arrow" aria-hidden="true">→</span>
         </a>
@@ -175,8 +176,7 @@ function renderHeader(activePath) {
             </p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a href="/industries.html" class="btn btn-mint btn-sm">Industry Explorer</a>
-            <a href="/businesses/index.html" class="btn btn-dark-ink btn-sm">All 12 Categories →</a>
+            <a href="/industries.html" class="btn btn-dark-ink btn-sm">Industry Explorer →</a>
           </div>
         </div>
         <div class="mega-menu-grid">
@@ -198,8 +198,8 @@ function renderHeader(activePath) {
             <ul class="mobile-nav-list">
               <li><a href="/index.html" class="mobile-nav-link" ${activePath === "/index.html" ? 'aria-current="page"' : ""}>Home</a></li>
               <li><a href="/about.html" class="mobile-nav-link" ${activePath === "/about.html" ? 'aria-current="page"' : ""}>About Us</a></li>
-              <li><a href="/businesses/index.html" class="mobile-nav-link" ${activePath.startsWith("/businesses") ? 'aria-current="page"' : ""}>Our Businesses (12 Categories)</a></li>
-              <li><a href="/industries.html" class="mobile-nav-link" ${activePath === "/industries.html" ? 'aria-current="page"' : ""}>Industry Explorer</a></li>
+              <li><a href="/founder.html" class="mobile-nav-link" ${activePath === "/founder.html" ? 'aria-current="page"' : ""}>Founder &amp; MD</a></li>
+              <li><a href="/industries.html" class="mobile-nav-link" ${activePath.startsWith("/businesses") || activePath === "/industries.html" ? 'aria-current="page"' : ""}>Industry Explorer (12 Divisions)</a></li>
               <li><a href="/initiatives.html" class="mobile-nav-link" ${activePath === "/initiatives.html" ? 'aria-current="page"' : ""}>Initiatives</a></li>
               <li><a href="/contact.html" class="mobile-nav-link" ${activePath === "/contact.html" ? 'aria-current="page"' : ""}>Contact Us</a></li>
             </ul>
@@ -215,7 +215,7 @@ function renderHeader(activePath) {
           </div>
         </div>
         <div class="mobile-drawer-foot">
-          <a href="/businesses/index.html" class="btn btn-primary">Explore Our Businesses →</a>
+          <a href="/industries.html" class="btn btn-primary">Explore Our Businesses →</a>
           <a href="/contact.html" class="btn btn-secondary">Contact Our Team</a>
         </div>
       </div>
@@ -230,13 +230,13 @@ function renderMobileDock(activePath) {
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
       <span>Home</span>
     </a>
-    <a href="/businesses/index.html" class="dock-item" ${activePath.startsWith("/businesses") ? 'aria-current="page"' : ""}>
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-      <span>Categories</span>
+    <a href="/about.html" class="dock-item" ${activePath === "/about.html" || activePath === "/founder.html" ? 'aria-current="page"' : ""}>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>About</span>
     </a>
-    <a href="/industries.html" class="dock-item" ${activePath === "/industries.html" ? 'aria-current="page"' : ""}>
+    <a href="/industries.html" class="dock-item" ${activePath === "/industries.html" || activePath.startsWith("/businesses") ? 'aria-current="page"' : ""}>
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <span>Explorer</span>
+      <span>Industries</span>
     </a>
     <a href="/contact.html" class="dock-item is-primary" ${activePath === "/contact.html" ? 'aria-current="page"' : ""}>
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
@@ -275,7 +275,7 @@ function renderFooter() {
           `<li><a href="/businesses/${esc(c.slug)}.html">${esc(c.number)}. ${esc(c.shortTitle)}</a></li>`
       )
       .join("")}
-            <li><a href="/businesses/index.html" style="font-weight:700;color:var(--scavex-green-accessible);">View all 12 categories →</a></li>
+            <li><a href="/industries.html" style="font-weight:700;color:var(--scavex-green-accessible);">View all 12 categories →</a></li>
           </ul>
         </div>
 
@@ -284,6 +284,7 @@ function renderFooter() {
           <ul class="footer-links">
             <li><a href="/index.html">Home</a></li>
             <li><a href="/about.html">About Us</a></li>
+            <li><a href="/founder.html">Founder &amp; MD</a></li>
             <li><a href="/industries.html">Industry Explorer</a></li>
             <li><a href="/initiatives.html">Initiatives &amp; Brands</a></li>
             <li><a href="/contact.html">Contact Us</a></li>
@@ -333,7 +334,7 @@ function renderDocument({ title, description, canonicalPath, activePath, bodyHtm
     String(htmlStr || "")
       .replace(/\b(src|href)="\/assets\/([^"]+)"/g, (_, attr, rest) => `${attr}="${prefix}assets/${rest}"`)
       .replace(/\b(href|data-base-href)="\/businesses\/([^"]*)"/g, (_, attr, rest) => `${attr}="${prefix}businesses/${rest}"`)
-      .replace(/\b(href|data-base-href)="\/(index\.html|about\.html|industries\.html|initiatives\.html|contact\.html|privacy-policy\.html|terms\.html|disclaimer\.html)([^"]*)"/g, (_, attr, file, q) => `${attr}="${prefix}${file}${q}"`)
+      .replace(/\b(href|data-base-href)="\/(index\.html|about\.html|founder\.html|industries\.html|initiatives\.html|contact\.html|privacy-policy\.html|terms\.html|disclaimer\.html)([^"]*)"/g, (_, attr, file, q) => `${attr}="${prefix}${file}${q}"`)
       .replace(/\bhref="\/"/g, `href="${prefix}index.html"`);
 
   const orgJsonLd = {
@@ -572,7 +573,7 @@ const homeBody = `
         <p class="hero-desc">${esc(COMPANY.heroDescription)}</p>
 
         <div class="hero-cta-row">
-          <a href="/businesses/index.html" class="btn btn-primary">
+          <a href="/industries.html" class="btn btn-primary">
             Explore Our Businesses <span class="btn-arrow" aria-hidden="true">→</span>
           </a>
           <a href="/contact.html" class="btn btn-secondary">Contact Our Team</a>
@@ -628,10 +629,10 @@ const homeBody = `
               SCAVEX VENTURES <span class="text-brand-gradient">INDIA PVT LTD</span>
             </h3>
             <p style="margin-top:14px;font-size:0.96rem;color:var(--ink-body);line-height:1.7;">
-              Founded by Managing Director <strong>${esc(COMPANY.founder.name)}</strong>, ${esc(COMPANY.name)} unites mechanical engineering, IIT Madras naval architecture training, Owner's Representative maritime heritage on <em>Sindhu Sadhana</em> (IMO 9608855), and diversified consulting and trading divisions.
+              Founded by Managing Director <strong>${esc(COMPANY.founder.name)}</strong>, ${esc(COMPANY.name)} unites Mechanical Engineering and Naval Architecture expertise, Owner's Representative maritime heritage on <em>Sindhu Sadhana</em> (IMO 9608855), Vedic astrology guidance, and diversified consulting and trading divisions.
             </p>
             <div class="about-pillars-mini">
-              <span class="about-mini-chip"><span class="eyebrow-dot"></span>IIT Madras Heritage</span>
+              <span class="about-mini-chip"><span class="eyebrow-dot"></span>Naval Architecture &amp; Astrology</span>
               <span class="about-mini-chip"><span class="eyebrow-dot"></span>IMO 9608855 Experience</span>
               <span class="about-mini-chip"><span class="eyebrow-dot"></span>12 Integrated Sectors</span>
             </div>
@@ -782,52 +783,207 @@ const homeBody = `
         </div>
       </div>
 
-      <div class="bento-why-grid">
-        <!-- Featured 2-Row Anchor Bento Card with Custom SVG Architecture Hub -->
-        <article class="bento-anchor-card reveal">
-          <div>
-            <span class="eyebrow-pill"><span class="eyebrow-dot"></span>Unified Group Command</span>
-            <h3 style="margin-top:14px;font-family:var(--font-display);font-size:1.5rem;font-weight:800;color:var(--ink-primary);line-height:1.2;">
-              One Governance Core. Twelve Sector Arms.
-            </h3>
-            <p style="margin-top:10px;font-size:0.92rem;color:var(--ink-body);">
-              Instead of uncoordinated agencies, Scavex connects consulting, maritime engineering, industrial supply, creative production, digital technology, and social outreach under one accountable Indian corporate structure.
-            </p>
-          </div>
+      <div class="why-hub-banner reveal">
+        <div class="why-hub-copy">
+          <span class="eyebrow-pill"><span class="eyebrow-dot"></span>Visual Group Architecture</span>
+          <h3>How One Company Coordinates Twelve Distinct Industries</h3>
+          <p>Scavex connects corporate advisory, technical engineering, cinema production, spiritual platforms, industrial B2B trade, and community initiatives under one transparent governance structure.</p>
+        </div>
+        <div class="why-hub-svg-wrap">
+          <svg viewBox="0 0 540 210" class="why-hub-svg" role="img" aria-label="Scavex 12-Division Unified Architecture Diagram">
+            <circle cx="270" cy="105" r="88" fill="none" stroke="#d5e7da" stroke-width="1.2" stroke-dasharray="4 4"/>
+            <circle cx="270" cy="105" r="54" fill="#f6fbf7" stroke="#027a15" stroke-width="1.8"/>
+            <line x1="270" y1="105" x2="96" y2="48" stroke="#1b9c85" stroke-width="1.6" stroke-dasharray="4 3" class="viz-line-draw"/>
+            <line x1="270" y1="105" x2="444" y2="48" stroke="#027a15" stroke-width="1.6" stroke-dasharray="4 3" class="viz-line-draw"/>
+            <line x1="270" y1="105" x2="96" y2="162" stroke="#0369a1" stroke-width="1.6" stroke-dasharray="4 3" class="viz-line-draw"/>
+            <line x1="270" y1="105" x2="444" y2="162" stroke="#9a7102" stroke-width="1.6" stroke-dasharray="4 3" class="viz-line-draw"/>
+            <g>
+              <rect x="20" y="24" width="144" height="46" rx="11" fill="#ffffff" stroke="#cde3d3" stroke-width="1.4"/>
+              <text x="92" y="45" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Consulting &amp; Policy</text>
+              <text x="92" y="60" text-anchor="middle" font-size="9.5" font-weight="700" fill="#027a15">Strategy · Lawful Affairs</text>
+            </g>
+            <g>
+              <rect x="376" y="24" width="144" height="46" rx="11" fill="#ffffff" stroke="#cde3d3" stroke-width="1.4"/>
+              <text x="448" y="45" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Cinema &amp; Digital Tech</text>
+              <text x="448" y="60" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0e7490">Media · AI &amp; Blockchain</text>
+            </g>
+            <g>
+              <rect x="20" y="138" width="144" height="46" rx="11" fill="#ffffff" stroke="#c8dfee" stroke-width="1.4"/>
+              <text x="92" y="159" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Maritime &amp; Trade</text>
+              <text x="92" y="174" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">Ships · Industry · Infra</text>
+            </g>
+            <g>
+              <rect x="376" y="138" width="144" height="46" rx="11" fill="#fffdf6" stroke="#eadcb6" stroke-width="1.4"/>
+              <text x="448" y="159" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">Astrology &amp; Social</text>
+              <text x="448" y="174" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9a7102">Josiyar.in · Uplift Trust</text>
+            </g>
+            <text x="270" y="101" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">SCAVEX</text>
+            <text x="270" y="117" text-anchor="middle" font-size="9" font-weight="800" fill="#027a15">12 DIVISIONS</text>
+          </svg>
+        </div>
+      </div>
 
-          <div class="exec-heritage-list">
-            <div class="exec-heritage-row"><strong>Headquarters</strong><span>Udumalpet, Tamil Nadu</span></div>
-            <div class="exec-heritage-row"><strong>Incorporated</strong><span>December 16, 2020</span></div>
-            <div class="exec-heritage-row"><strong>Academic Lineage</strong><span>Mechanical &amp; IIT Madras</span></div>
-            <div class="exec-heritage-row"><strong>Design Background</strong><span>Vik-Sandvik / Wartsila</span></div>
-            <div class="exec-heritage-row"><strong>Vessel Representation</strong><span>Sindhu Sadhana (IMO 9608855)</span></div>
-          </div>
-
-          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
-            <span style="font-size:0.78rem;font-weight:700;color:var(--ink-secondary);">Unified Leadership Governance</span>
-            <a href="/about.html" class="btn btn-primary btn-sm">Leadership Profile →</a>
-          </div>
-        </article>
-
+      <div class="why-advantage-grid">
         ${[
-    { n: "01", tag: "Breadth", t: "Diversified Business Expertise", d: "Coordinated capabilities spanning consulting, marine supervision, cinema, industrial trading, digital platforms, and agribusiness." },
-    { n: "02", tag: "Context", t: "Multi-Industry Understanding", d: "Practical understanding of how Indian manufacturing, public policy, technology, and regional commerce intersect." },
-    { n: "03", tag: "Clarity", t: "Strategic Business Approach", d: "Every mandate is scoped with objective research, structured milestones, and plain-English deliverables." },
-    { n: "04", tag: "Alignment", t: "Professional Coordination", d: "Direct liaison across foreign OEMs, classification societies, production teams, and institutional stakeholders." },
-    { n: "05", tag: "Compliance", t: "Focus on Responsible Growth", d: "Transparent distinction between general advisory/trading and regulated activities requiring statutory approvals." },
+    {
+      num: "01",
+      tag: "One Group",
+      ratio: 96,
+      title: "Twelve Sector Divisions Under One Roof",
+      desc: "Instead of hiring separate uncoordinated vendors, work with one organised company covering consulting, maritime engineering, cinema, industrial trading, digital tech, and wellness.",
+      linkText: "Explore 12 Divisions",
+      href: "/industries.html",
+      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>`,
+    },
+    {
+      num: "02",
+      tag: "Real Lineage",
+      ratio: 92,
+      title: "Engineering & Advisory Roots",
+      desc: "Backed by formal Mechanical Engineering, Naval Architecture training, Vik-Sandvik / Wartsila design work, and real vessel supervision on RV Sindhu Sadhana.",
+      linkText: "See Founder Lineage",
+      href: "/founder.html",
+      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg>`,
+    },
+    {
+      num: "03",
+      tag: "Simple English",
+      ratio: 88,
+      title: "Clear Actionable Business Plans",
+      desc: "Every mandate—whether launching a brand, importing machinery, or planning civil infrastructure—is broken down into practical steps and milestones anyone can follow.",
+      linkText: "Business Consulting",
+      href: "/businesses/corporate-consulting.html",
+      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,
+    },
+    {
+      num: "04",
+      tag: "Technical Sync",
+      ratio: 90,
+      title: "Global OEM & Regulatory Coordination",
+      desc: "Hands-on coordination with classification societies like IRS and DNV, international equipment OEMs, production floors, and institutional stakeholders.",
+      linkText: "Maritime & Trade",
+      href: "/businesses/maritime-engineering.html",
+      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+    },
+    {
+      num: "05",
+      tag: "Culture & Media",
+      ratio: 86,
+      title: "Trusted Traditional & Creative Guidance",
+      desc: "Home to authentic Vedic astrology leadership through Josiyar.in alongside cinema production, story development, live events, and cultural outreach.",
+      linkText: "Astrology & Media",
+      href: "/businesses/astrology-spirituality.html",
+      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>`,
+    },
+    {
+      num: "06",
+      tag: "Integrity",
+      ratio: 100,
+      title: "Transparent Legal & Licensing Boundaries",
+      desc: "Clear ethical distinction between general business consulting, B2B trading, and specialised activities requiring statutory licences or institutional registrations.",
+      linkText: "Read Compliance Policy",
+      href: "/disclaimer.html",
+      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+    },
   ]
     .map(
-      (w) => `
-          <article class="why-card reveal">
-            <div class="why-card-top">
-              <span class="why-card-num">${w.n}</span>
-              <span class="why-card-tag">${w.tag}</span>
+      (item) => `
+          <article class="why-adv-card reveal">
+            <div class="why-adv-head">
+              <span class="why-adv-icon" aria-hidden="true">${item.icon}</span>
+              <span class="why-adv-tag">${item.num} · ${item.tag}</span>
             </div>
-            <h3>${w.t}</h3>
-            <p>${w.d}</p>
+            <h3>${item.title}</h3>
+            <p>${item.desc}</p>
+            <div class="why-adv-meter" aria-hidden="true"><span style="width:${item.ratio}%"></span></div>
+            <a href="${item.href}" class="why-adv-link">${item.linkText} →</a>
           </article>`
     )
     .join("")}
+      </div>
+    </div>
+  </section>
+
+  <!-- 08B. FOUNDER & MANAGING DIRECTOR SPOTLIGHT -->
+  <section class="section" style="background:#ffffff;">
+    <div class="container">
+      ${renderArchHead({
+      title: "Founder & Managing Director",
+      actionHref: "/founder.html",
+      icon: "briefcase",
+    })}
+
+      <div class="founder-exec-card reveal">
+        <div class="founder-exec-grid">
+          <div class="founder-exec-media">
+            <div class="founder-exec-portrait-box">
+              <img class="founder-exec-img" src="/assets/images/founder-senthilbalaji.jpg" alt="Mr. P. SenthilBalaji, Founder, Managing Director and Vedic Astrologer of Scavex Ventures India Private Limited" loading="lazy">
+            </div>
+            <div class="founder-exec-nameplate">
+              <strong>${esc(COMPANY.founder.name)}</strong>
+              <span>Founder &amp; Managing Director</span>
+              <small>Naval Architect · Renowned Vedic Astrologer</small>
+            </div>
+          </div>
+
+          <div class="founder-exec-content">
+            <div class="founder-role-pills">
+              <span class="eyebrow-pill"><span class="eyebrow-dot"></span>Engineering &amp; Corporate Leadership</span>
+              <span class="eyebrow-pill is-gold">Vedic Astrologer · Josiyar.in</span>
+            </div>
+            <h3 class="founder-home-title">
+              Where Naval Architecture Precision Meets Authentic Astrological Wisdom
+            </h3>
+            <p class="founder-home-copy">
+              Trained in Mechanical Engineering and Shipbuilding &amp; Naval Architecture, <strong>${esc(COMPANY.founder.name)}</strong> began his career at Vik-Sandvik (Wartsila) and served as Owner’s Representative for the Government of India research vessel <em>Sindhu Sadhana</em> (IMO 9608855). Alongside industrial leadership, he is an accomplished and respected <strong>Vedic Astrologer</strong> guiding individuals, families, and entrepreneurs through thoughtful horoscope analysis, numerology, prashanam, and Vasthu insights.
+            </p>
+
+            <div class="founder-quad-grid">
+              <div class="founder-quad-item">
+                <span class="founder-fact-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
+                </span>
+                <div>
+                  <small>Vedic Astrologer</small>
+                  <strong>Horoscope, Prashanam &amp; Josiyar.in</strong>
+                </div>
+              </div>
+              <div class="founder-quad-item">
+                <span class="founder-fact-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                </span>
+                <div>
+                  <small>Academic Root</small>
+                  <strong>Mechanical &amp; Naval Architecture</strong>
+                </div>
+              </div>
+              <div class="founder-quad-item">
+                <span class="founder-fact-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg>
+                </span>
+                <div>
+                  <small>Ship Design &amp; Vessel</small>
+                  <strong>Vik-Sandvik · RV Sindhu Sadhana</strong>
+                </div>
+              </div>
+              <div class="founder-quad-item">
+                <span class="founder-fact-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg>
+                </span>
+                <div>
+                  <small>Scavex Ventures</small>
+                  <strong>Incorporated Dec 16, 2020</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="founder-home-actions">
+              <a href="/founder.html" class="btn btn-primary btn-sm">Read Full Founder Profile →</a>
+              <a href="/businesses/vedic-astrology.html" class="btn btn-gold btn-sm">Astrology &amp; Josiyar.in Services</a>
+              <a href="/about.html" class="btn btn-secondary btn-sm">Company Profile</a>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -903,7 +1059,7 @@ const homeBody = `
             </p>
             <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;">
               <a href="/contact.html" class="btn btn-primary">Open Enquiry Form →</a>
-              <a href="/businesses/index.html" class="btn btn-secondary">Explore All Categories</a>
+              <a href="/industries.html" class="btn btn-secondary">Explore All Categories</a>
             </div>
           </div>
 
@@ -938,38 +1094,6 @@ fs.writeFileSync(
     bodyHtml: homeBody,
     includeIntro: true,
     includeCatalogScript: true,
-  })
-);
-
-fs.writeFileSync(
-  path.join(BUSINESSES_DIR, "index.html"),
-  renderDocument({
-    title: `Our Businesses | 12 Main Categories | ${COMPANY.shortName}`,
-    description:
-      "Browse all 12 main business categories and 39 subcategories of Scavex Ventures India Private Limited.",
-    canonicalPath: "/businesses/index.html",
-    activePath: "/businesses/index.html",
-    bodyHtml: `
-    <section class="section section-surface">
-      <div class="container">
-        <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <ol>
-            <li><a href="/index.html">Home</a></li>
-            <li aria-hidden="true">›</li>
-            <li aria-current="page">Our Businesses</li>
-          </ol>
-        </nav>
-        ${renderArchHead({
-      index: "L1",
-      kicker: "Main Categories",
-      title: "All Twelve Business Categories",
-      desc: "Filter by sector or search directly. Click any category to inspect its subcategories and full service pages.",
-      actionLabel: "Industry Explorer",
-      actionHref: "/industries.html",
-    })}
-        ${renderCategoriesSectionContent()}
-      </div>
-    </section>`,
   })
 );
 
@@ -1023,7 +1147,7 @@ function renderCategoryHero(cat, theme, totalCaps) {
       <ol>
         <li><a href="/index.html">Home</a></li>
         <li aria-hidden="true">›</li>
-        <li><a href="/businesses/index.html">Our Businesses</a></li>
+        <li><a href="/industries.html">Industries</a></li>
         <li aria-hidden="true">›</li>
         <li aria-current="page">${esc(cat.title)}</li>
       </ol>
@@ -1036,7 +1160,7 @@ function renderCategoryHero(cat, theme, totalCaps) {
   const ctas = `
     <div class="hero-cta-row">
       <a href="/contact.html?category=${encodeURIComponent(cat.slug)}" class="btn btn-primary">Enquire About ${esc(cat.shortTitle)} →</a>
-      <a href="/businesses/index.html" class="btn btn-secondary">← All 12 Categories</a>
+      <a href="/industries.html" class="btn btn-secondary">← All 12 Categories</a>
     </div>`;
 
   if (theme.heroVariant === "cinema-stage" || theme.heroVariant === "sanctuary") {
@@ -1050,7 +1174,7 @@ function renderCategoryHero(cat, theme, totalCaps) {
           <p class="hero-desc" style="margin-inline:auto;max-width:680px;">${esc(subCopy)}</p>
           <div class="hero-cta-row" style="justify-content:center;">
             <a href="/contact.html?category=${encodeURIComponent(cat.slug)}" class="btn btn-primary">Enquire About ${esc(cat.shortTitle)} →</a>
-            <a href="/businesses/index.html" class="btn btn-secondary">← All 12 Categories</a>
+            <a href="/industries.html" class="btn btn-secondary">← All 12 Categories</a>
           </div>
         </div>
 
@@ -1289,8 +1413,8 @@ fs.writeFileSync(
       kicker: "Interactive Directory",
       title: "Industry Explorer",
       desc: "Search any capability or select a main category below to inspect every subcategory and open its detail page.",
-      actionLabel: "All 12 Categories",
-      actionHref: "/businesses/index.html",
+      actionLabel: "Browse Industries",
+      actionHref: "/industries.html",
     })}
         ${renderExplorerSection(false)}
       </div>
@@ -1326,7 +1450,7 @@ fs.writeFileSync(
             Incorporated on <strong>${esc(COMPANY.incorporationDate)}</strong>, ${esc(COMPANY.name)} unites structured corporate consulting, maritime engineering coordination, media production, spiritual services, public affairs, industrial trade, digital solutions, agriculture, infrastructure, environment, social upliftment, and wellness.
           </p>
           <div class="hero-cta-row">
-            <a href="/businesses/index.html" class="btn btn-primary">Explore 12 Categories →</a>
+            <a href="/industries.html" class="btn btn-primary">Explore 12 Categories →</a>
             <a href="/contact.html" class="btn btn-secondary">Contact Leadership Desk</a>
           </div>
         </div>
@@ -1344,26 +1468,38 @@ fs.writeFileSync(
       index: "MD",
       kicker: "Founder & Leadership",
       title: COMPANY.founder.name,
-      desc: "Formal Mechanical Engineering and IIT Madras Shipbuilding & Naval Architecture background.",
+      desc: "Formal Mechanical Engineering and Shipbuilding & Naval Architecture background.",
     })}
 
         <div class="about-showcase-card" style="padding:clamp(22px,4vw,40px);">
-          <div class="split-grid" style="align-items:start;">
+          <div class="founder-split" style="align-items:start;">
             <div>
-              <span class="eyebrow-pill">${esc(COMPANY.founder.role)}</span>
-              <h3 style="margin-top:14px;font-family:var(--font-display);font-size:1.85rem;font-weight:700;">${esc(COMPANY.founder.name)}</h3>
-              <p style="font-weight:700;color:var(--scavex-gold-deep);margin-top:4px;">${esc(COMPANY.name)}</p>
-              <div class="info-panel" style="margin-top:20px;">
-                <p style="font-size:0.75rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--scavex-green-accessible);">Academic Foundation</p>
-                <ul style="margin-top:10px;display:flex;flex-direction:column;gap:8px;font-size:0.92rem;">
-                  ${COMPANY.founder.education.map((e) => `<li class="activity-chip"><span class="activity-dot"></span><span>${esc(e)}</span></li>`).join("")}
-                </ul>
+              <div class="founder-portrait-frame" style="margin-bottom:18px;">
+                <img class="founder-portrait-img" src="/assets/images/founder-senthilbalaji.jpg" alt="Mr. P. SenthilBalaji, Founder and Managing Director" loading="lazy">
+                <div class="founder-portrait-caption">
+                  <strong>${esc(COMPANY.founder.name)}</strong>
+                  <span>${esc(COMPANY.founder.role)}</span>
+                </div>
+              </div>
+              <div style="text-align:center;">
+                <a href="/founder.html" class="btn btn-primary btn-sm">View Dedicated Founder Profile →</a>
               </div>
             </div>
             <div>
-              <p style="font-size:0.75rem;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-muted);">Verified Background &amp; Milestones</p>
-              <div style="margin-top:12px;display:flex;flex-direction:column;gap:12px;">
-                ${COMPANY.founder.experience.map((exp) => `<div class="info-panel" style="padding:16px;font-size:0.92rem;">${esc(exp)}</div>`).join("")}
+              <span class="eyebrow-pill">${esc(COMPANY.founder.role)}</span>
+              <h3 style="margin-top:12px;font-family:var(--font-display);font-size:1.75rem;font-weight:700;">${esc(COMPANY.founder.name)}</h3>
+              <p style="font-weight:700;color:var(--scavex-gold-deep);margin-top:4px;">${esc(COMPANY.name)}</p>
+
+              <div class="info-panel" style="margin-top:18px;">
+                <p style="font-size:0.75rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--scavex-green-accessible);">Academic Foundation</p>
+                <ul style="margin-top:10px;display:flex;flex-direction:column;gap:8px;font-size:0.92rem;list-style:none;padding:0;">
+                  ${COMPANY.founder.education.map((e) => `<li class="activity-chip"><span class="activity-dot"></span><span>${esc(e)}</span></li>`).join("")}
+                </ul>
+              </div>
+
+              <p style="margin-top:20px;font-size:0.75rem;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-muted);">Verified Background &amp; Milestones</p>
+              <div style="margin-top:10px;display:flex;flex-direction:column;gap:10px;">
+                ${COMPANY.founder.experience.map((exp) => `<div class="info-panel" style="padding:14px 16px;font-size:0.91rem;">${esc(exp)}</div>`).join("")}
               </div>
             </div>
           </div>
@@ -1379,6 +1515,40 @@ fs.writeFileSync(
             <span class="eyebrow-pill is-gold">Our Vision</span>
             <h3 style="margin-top:12px;font-family:var(--font-display);font-size:1.45rem;font-weight:700;">Responsible Multi-Industry Growth</h3>
             <p style="margin-top:10px;color:var(--ink-body);">${esc(COMPANY.vision)}</p>
+          </div>
+        </div>
+
+        <div class="about-footprint-card reveal" style="margin-top:38px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:20px;">
+            <div>
+              <span class="eyebrow-pill"><span class="eyebrow-dot"></span>Structured Business Footprint</span>
+              <h3 style="margin-top:8px;font-family:var(--font-display);font-size:clamp(1.25rem,2.3vw,1.65rem);font-weight:800;color:var(--ink-primary);">
+                How All 12 Divisions &amp; 39 Categories Are Organised
+              </h3>
+            </div>
+            <a href="/industries.html" class="btn btn-primary btn-sm">Open Interactive Explorer →</a>
+          </div>
+          <div class="about-cluster-bars">
+            ${[
+              { cluster: "Advisory & Public Affairs", divs: "Divisions 01 & 05", cats: 7, pct: 70, color: "#027a15", href: "/businesses/corporate-consulting.html" },
+              { cluster: "Maritime & Industrial Trade", divs: "Divisions 02 & 06", cats: 10, pct: 100, color: "#0369a1", href: "/businesses/maritime-engineering.html" },
+              { cluster: "Cinema, Media & Technology", divs: "Divisions 03 & 07", cats: 7, pct: 70, color: "#0e7490", href: "/businesses/cinema-media.html" },
+              { cluster: "Agri, Infrastructure & Environment", divs: "Divisions 08, 09 & 10", cats: 6, pct: 60, color: "#15803d", href: "/businesses/agriculture-animal-husbandry.html" },
+              { cluster: "Spirituality, Social & Wellness", divs: "Divisions 04, 11 & 12", cats: 9, pct: 90, color: "#9a7102", href: "/businesses/astrology-spirituality.html" },
+            ]
+              .map(
+                (row) => `
+              <a href="${row.href}" class="about-cluster-row">
+                <div class="about-cluster-meta">
+                  <strong>${row.cluster}</strong>
+                  <span>${row.divs} · ${row.cats} Categories</span>
+                </div>
+                <div class="about-cluster-track" aria-hidden="true">
+                  <span style="width:${row.pct}%;background:${row.color};"></span>
+                </div>
+              </a>`
+              )
+              .join("")}
           </div>
         </div>
       </div>
@@ -1631,16 +1801,287 @@ fs.writeFileSync(
   })
 );
 
+const founderJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: COMPANY.founder.name,
+  jobTitle: COMPANY.founder.role,
+  worksFor: { "@type": "Organization", name: COMPANY.name, url: "https://scavex.in" },
+  url: "https://scavex.in/founder.html",
+  image: "https://scavex.in/assets/images/founder-senthilbalaji.jpg",
+};
+
+fs.writeFileSync(
+  path.join(ROOT, "founder.html"),
+  renderDocument({
+    title: `${COMPANY.founder.name} | Founder, Managing Director & Vedic Astrologer | ${COMPANY.shortName}`,
+    description:
+      "Official profile of Mr. P. SenthilBalaji — Founder & Managing Director of Scavex Ventures India Private Limited, Mechanical Engineer & Naval Architect (Vik-Sandvik / Wartsila), and Accomplished Vedic Astrologer leading Josiyar.in.",
+    canonicalPath: "/founder.html",
+    activePath: "/founder.html",
+    jsonLd: founderJsonLd,
+    bodyHtml: `
+    <section class="hero-light-modern founder-page-hero">
+      <div class="hero-light-bg" aria-hidden="true">
+        <div class="hero-light-grid"></div>
+      </div>
+      <div class="container founder-exec-grid" style="position:relative;z-index:2;">
+        <div class="founder-exec-media">
+          <div class="founder-exec-portrait-box">
+            <img class="founder-exec-img" src="/assets/images/founder-senthilbalaji.jpg" alt="Mr. P. SenthilBalaji, Founder, Managing Director and Vedic Astrologer of Scavex Ventures India Private Limited" fetchpriority="high">
+          </div>
+          <div class="founder-exec-nameplate">
+            <strong>${esc(COMPANY.founder.name)}</strong>
+            <span>Founder &amp; Managing Director</span>
+            <small>Naval Architect · Accomplished Vedic Astrologer</small>
+          </div>
+        </div>
+
+        <div class="founder-exec-content">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="/index.html">Home</a></li>
+              <li aria-hidden="true">›</li>
+              <li><a href="/about.html">About Us</a></li>
+              <li aria-hidden="true">›</li>
+              <li aria-current="page">Founder &amp; Managing Director</li>
+            </ol>
+          </nav>
+          <div class="founder-role-pills">
+            <span class="eyebrow-pill"><span class="eyebrow-dot"></span>Executive Profile</span>
+            <span class="eyebrow-pill is-gold">Practising Vedic Astrologer · Josiyar.in</span>
+          </div>
+          <h1 class="hero-title">${esc(COMPANY.founder.name)}</h1>
+          <p class="hero-subtitle-accent">${esc(COMPANY.founder.role)} — ${esc(COMPANY.name)}</p>
+          <p class="hero-desc">
+            Combining formal Mechanical Engineering and Shipbuilding &amp; Naval Architecture training with deep traditional expertise as an <strong>accomplished Vedic Astrologer</strong>, Mr. P. SenthilBalaji guides both Scavex Ventures’ analytical industrial divisions and its respected spiritual advisory platform, Josiyar.in.
+          </p>
+
+          <div class="founder-quad-grid">
+            <div class="founder-quad-item">
+              <span class="founder-fact-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
+              </span>
+              <div>
+                <small>Vedic Astrology Practice</small>
+                <strong>Horoscope, Numerology &amp; Vasthu</strong>
+              </div>
+            </div>
+            <div class="founder-quad-item">
+              <span class="founder-fact-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              </span>
+              <div>
+                <small>Engineering Base</small>
+                <strong>Mechanical &amp; Naval Engg.</strong>
+              </div>
+            </div>
+            <div class="founder-quad-item">
+              <span class="founder-fact-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg>
+              </span>
+              <div>
+                <small>Ship Design &amp; Vessel</small>
+                <strong>Vik-Sandvik · RV Sindhu Sadhana</strong>
+              </div>
+            </div>
+            <div class="founder-quad-item">
+              <span class="founder-fact-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg>
+              </span>
+              <div>
+                <small>Group Founded</small>
+                <strong>Dec 16, 2020 · Tamil Nadu</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="founder-home-actions">
+            <a href="/businesses/vedic-astrology.html" class="btn btn-gold">Consult on Astrology &amp; Vasthu →</a>
+            <a href="/industries.html" class="btn btn-primary">Explore 12 Divisions</a>
+            <a href="/contact.html?category=general-corporate" class="btn btn-secondary">Contact Desk</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background:#ffffff;">
+      <div class="container">
+        ${renderArchHead({
+      title: "Engineering Precision & Astrological Wisdom",
+      actionHref: "/businesses/vedic-astrology.html",
+      icon: "sparkles",
+    })}
+
+        <div class="founder-dual-pillars reveal">
+          <article class="founder-pillar-card">
+            <span class="eyebrow-pill"><span class="eyebrow-dot"></span>Maritime &amp; Industrial Discipline</span>
+            <h3>Naval Architecture &amp; Corporate Structuring</h3>
+            <p>
+              Drawing upon his Mechanical Engineering graduation, Shipbuilding &amp; Naval Architecture training, ship design tenure at Vik-Sandvik (Wartsila), and Owner’s Representative service for the Government of India research vessel <em>Sindhu Sadhana</em> (IMO 9608855), Mr. P. SenthilBalaji brings disciplined engineering precision to consulting, construction, trading, and maritime supervision.
+            </p>
+          </article>
+          <article class="founder-pillar-card is-gold-pillar">
+            <span class="eyebrow-pill is-gold">Vedic Astrology &amp; Cultural Guidance</span>
+            <h3>Accomplished Astrologer &amp; Josiyar.in Steward</h3>
+            <p>
+              Deeply versed in classical Vedic astrology, birth-chart horoscope interpretation, numerology, palmistry, prashanam, and Vasthu Shastra, Mr. P. SenthilBalaji is known for thoughtful, compassionate, and clear consultations that help individuals and decision-makers find calm clarity—supported digitally through <strong>Josiyar.in</strong>.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-slate">
+      <div class="container">
+        ${renderArchHead({
+      title: "Verified Career & Leadership Milestones",
+      actionHref: "/about.html",
+      icon: "briefcase",
+    })}
+
+        <div class="founder-timeline-grid reveal">
+          <article class="founder-milestone-card">
+            <span class="founder-milestone-num">01 · Academic Foundation</span>
+            <h3>Mechanical Engineering &amp; Naval Architecture</h3>
+            <p>
+              Graduated in Mechanical Engineering and completed specialised Shipbuilding &amp; Naval Architecture training, establishing the technical rigour behind Scavex’s engineering divisions.
+            </p>
+          </article>
+
+          <article class="founder-milestone-card">
+            <span class="founder-milestone-num">02 · Ship Design &amp; Vessel Delivery</span>
+            <h3>Vik-Sandvik &amp; RV Sindhu Sadhana</h3>
+            <p>
+              Performed as Design Engineer at Vik-Sandvik Ship Design Consultant (Wartsila), and served as Owner’s Representative for the Government of India (NIO Goa) research vessel <em>Sindhu Sadhana</em> (IMO 9608855).
+            </p>
+          </article>
+
+          <article class="founder-milestone-card">
+            <span class="founder-milestone-num">03 · Astrology &amp; Multi-Sector Practice</span>
+            <h3>Vedic Astrologer &amp; CRM Business Solution (2017)</h3>
+            <p>
+              Combined active Vedic astrology, horoscope, and Vasthu advisory with entrepreneurial delivery across Spirituality, Politics, Cinema, and Sports through CRM Business Solution &amp; Traders founded in 2017.
+            </p>
+          </article>
+
+          <article class="founder-milestone-card">
+            <span class="founder-milestone-num">04 · Enterprise Platform (2020–Present)</span>
+            <h3>Scavex Ventures India Pvt Ltd &amp; Josiyar.in</h3>
+            <p>
+              Incorporated Scavex Ventures India Private Limited on December 16, 2020 in Udumalpet, Tamil Nadu—uniting 12 commercial divisions alongside Scavex Uplift India Foundation and Josiyar.in.
+            </p>
+          </article>
+        </div>
+
+        <div class="div-interactive-panel reveal" style="margin-top:34px;" data-interactive-tabs>
+          <div class="div-int-head">
+            <div>
+              <span class="eyebrow-pill"><span class="eyebrow-dot"></span>Leadership &amp; Practice Focus</span>
+              <h3>Explore Core Pillars Guided by Mr. P. SenthilBalaji</h3>
+            </div>
+            <span class="sub-widget-badge">4 Areas of Leadership</span>
+          </div>
+          <div class="div-int-tabs" role="tablist" aria-label="Founder leadership pillars">
+            <button type="button" class="div-int-tab" role="tab" aria-selected="true" data-tab-idx="0"><span>01</span><span>Vedic Astrology &amp; Vasthu</span></button>
+            <button type="button" class="div-int-tab" role="tab" aria-selected="false" data-tab-idx="1"><span>02</span><span>Maritime Engineering</span></button>
+            <button type="button" class="div-int-tab" role="tab" aria-selected="false" data-tab-idx="2"><span>03</span><span>Business Strategy &amp; Trade</span></button>
+            <button type="button" class="div-int-tab" role="tab" aria-selected="false" data-tab-idx="3"><span>04</span><span>Community Upliftment</span></button>
+          </div>
+          <div class="div-int-panels" aria-live="polite">
+            <div class="div-int-body" role="tabpanel" data-panel-idx="0">
+              <div class="div-int-content">
+                <span class="sub-panel-kicker">Astrology &amp; Spiritual Guidance</span>
+                <h4>Honest, Culturally Rooted Horoscope &amp; Vasthu Insight</h4>
+                <p>Through personal consultations and the Josiyar.in platform, Mr. P. SenthilBalaji guides families, professionals, and entrepreneurs with Vedic astrology, numerology, prashanam, palmistry, and Vasthu Shastra explained in plain, respectful language.</p>
+              </div>
+              <div class="div-int-side">
+                <span class="sub-side-kicker">Related Practice</span>
+                <p class="sub-side-focus">Josiyar.in &amp; Vedic Astrology</p>
+                <a href="/businesses/vedic-astrology.html" class="btn btn-primary btn-sm">Explore Astrology Services →</a>
+              </div>
+            </div>
+            <div class="div-int-body" role="tabpanel" data-panel-idx="1" hidden>
+              <div class="div-int-content">
+                <span class="sub-panel-kicker">Maritime Heritage</span>
+                <h4>Real Shipyard &amp; Classification Experience</h4>
+                <p>Experience with Vik-Sandvik (Wartsila) and Government of India research vessel Sindhu Sadhana (IMO 9608855) directly informs Scavex’s ship design review, OEM liaison, and IRS/DNV coordination.</p>
+              </div>
+              <div class="div-int-side">
+                <span class="sub-side-kicker">Primary Division Link</span>
+                <p class="sub-side-focus">Maritime &amp; Engineering Solutions</p>
+                <a href="/businesses/maritime-engineering.html" class="btn btn-primary btn-sm">Explore Maritime →</a>
+              </div>
+            </div>
+            <div class="div-int-body" role="tabpanel" data-panel-idx="2" hidden>
+              <div class="div-int-content">
+                <span class="sub-panel-kicker">Corporate &amp; Multi-Sector</span>
+                <h4>Structured Growth Across Twelve Industries</h4>
+                <p>Since launching CRM Business Solution &amp; Traders in 2017 across spirituality, cinema, politics, and sports, he has connected practical commercial coordination under one disciplined enterprise framework.</p>
+              </div>
+              <div class="div-int-side">
+                <span class="sub-side-kicker">Related Platform</span>
+                <p class="sub-side-focus">12 Sectors · 39 Service Tracks</p>
+                <a href="/industries.html" class="btn btn-primary btn-sm">Open Industry Explorer →</a>
+              </div>
+            </div>
+            <div class="div-int-body" role="tabpanel" data-panel-idx="3" hidden>
+              <div class="div-int-content">
+                <span class="sub-panel-kicker">Social &amp; Statutory Governance</span>
+                <h4>Clear Distinction Between Commercial &amp; Foundation Work</h4>
+                <p>Scavex maintains strict clarity separating general advisory and trading from regulated activities requiring statutory approvals, and clearly distinguishes commercial divisions from Scavex Uplift India Foundation.</p>
+              </div>
+              <div class="div-int-side">
+                <span class="sub-side-kicker">Initiatives</span>
+                <p class="sub-side-focus">Uplift India Foundation &amp; Josiyar.in</p>
+                <a href="/initiatives.html" class="btn btn-primary btn-sm">View Initiatives →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface">
+      <div class="container">
+        ${renderCenterHead({ title: "Mission, Vision & Governance Commitment", icon: "sparkles" })}
+        <div class="split-grid" style="align-items:stretch;">
+          <div class="info-panel reveal">
+            <span class="eyebrow-pill">Corporate Mission</span>
+            <h3 style="margin-top:12px;font-family:var(--font-display);font-size:1.38rem;font-weight:800;">Empowering Progress Across Twelve Sectors</h3>
+            <p style="margin-top:10px;color:var(--ink-body);line-height:1.7;">${esc(COMPANY.mission)}</p>
+          </div>
+          <div class="info-panel section-gold reveal">
+            <span class="eyebrow-pill is-gold">Long-Term Vision</span>
+            <h3 style="margin-top:12px;font-family:var(--font-display);font-size:1.38rem;font-weight:800;">Responsible Enterprise Growth</h3>
+            <p style="margin-top:10px;color:var(--ink-body);line-height:1.7;">${esc(COMPANY.vision)}</p>
+          </div>
+        </div>
+
+        <div class="cta-banner reveal" style="margin-top:34px;">
+          <span class="eyebrow-pill" style="background:#fff;"><span class="eyebrow-dot"></span>Direct Corporate Communication</span>
+          <h2 class="cta-title" style="margin-top:12px;">Connect With Scavex Leadership &amp; Business Teams</h2>
+          <p class="cta-copy">Reach our registered headquarters in Udumalpet, Tamil Nadu for strategic consulting, maritime coordination, industrial trading, cinema partnerships, or institutional enquiries.</p>
+          <div style="margin-top:24px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
+            <a href="/contact.html?category=general-corporate" class="btn btn-primary">Send Corporate Enquiry →</a>
+            <a href="/industries.html" class="btn btn-secondary">Browse All 12 Divisions</a>
+          </div>
+        </div>
+      </div>
+    </section>`,
+  })
+);
+
 const urls = [
   "/index.html",
   "/about.html",
+  "/founder.html",
   "/industries.html",
   "/initiatives.html",
   "/contact.html",
   "/privacy-policy.html",
   "/terms.html",
   "/disclaimer.html",
-  "/businesses/index.html",
   ...CATEGORIES.map((c) => `/businesses/${c.slug}.html`),
   ...CATEGORIES.flatMap((c) => c.subcategories.map((s) => `/businesses/${s.slug}.html`)),
 ];

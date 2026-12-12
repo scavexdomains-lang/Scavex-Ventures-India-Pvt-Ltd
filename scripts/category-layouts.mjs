@@ -325,6 +325,15 @@ export function composeCategoryPage({ cat, theme, relatedCats, totalCaps, helper
       </div>
     </section>`;
 
+  const gfxFamily =
+    layoutKey === "maritime-blueprint" || layoutKey === "infrastructure-architecture" || layoutKey === "technology-architecture"
+      ? "spec"
+      : layoutKey === "cinema-storyboard" || layoutKey === "sports-vitality"
+        ? "reel"
+        : layoutKey === "astrology-sanctuary" || layoutKey === "social-foundation"
+          ? "medallion"
+          : "conduit";
+
   const whyPartnerSection = `
     <section class="section section-slate">
       <div class="container">
@@ -336,15 +345,28 @@ export function composeCategoryPage({ cat, theme, relatedCats, totalCaps, helper
 
         ${renderDomainWorkflowBand(cat)}
 
-        <div class="promo-pillars-grid" style="margin-top:24px;">
+        <div class="div-gfx-pillars div-gfx-${gfxFamily}" style="margin-top:26px;">
           ${theme.valuePillars
       .map(
-        (vp) => `
-            <article class="promo-pillar-card reveal">
-              <span class="promo-pillar-tag">${esc(vp.tag)}</span>
+        (vp, vIdx) => {
+          const pct = [92, 86, 80, 76][vIdx % 4];
+          return `
+            <article class="div-gfx-card is-${gfxFamily} reveal">
+              <div class="div-gfx-card-top">
+                <span class="promo-pillar-tag">${esc(vp.tag)}</span>
+                <span class="div-gfx-num">0${vIdx + 1}</span>
+              </div>
               <h3>${esc(vp.title)}</h3>
               <p>${esc(vp.desc)}</p>
-            </article>`
+              ${gfxFamily === "spec"
+              ? `<div class="div-gfx-meter"><span style="width:${pct}%"></span></div>`
+              : gfxFamily === "reel"
+                ? `<div class="div-gfx-reel-bar"><span>FRAME 0${vIdx + 1}</span><span>● ACTIVE TRACK</span></div>`
+                : gfxFamily === "medallion"
+                  ? `<div class="div-gfx-ornament" aria-hidden="true"><span></span></div>`
+                  : `<div class="div-gfx-step-line"><span>Stage 0${vIdx + 1}</span><span>→</span></div>`}
+            </article>`;
+        }
       )
       .join("")}
         </div>
@@ -356,14 +378,17 @@ export function composeCategoryPage({ cat, theme, relatedCats, totalCaps, helper
       <div class="container">
         ${renderBracketHead({ title: `Applications & Ecosystem Links`, href: "/industries.html", icon: cat.icon })}
 
-        <div class="who-serves-grid">
+        <div class="div-who-matrix is-${gfxFamily}">
           ${theme.whoItServes
       .map(
         (ws, wIdx) => `
-            <article class="who-card reveal">
-              <span class="eyebrow-pill">Relevance 0${wIdx + 1}</span>
-              <h3 style="margin-top:10px;font-family:var(--font-display);font-size:1.02rem;font-weight:700;color:var(--ink-primary);">${esc(ws.role)}</h3>
-              <p style="margin-top:7px;font-size:0.86rem;color:var(--ink-body);line-height:1.58;">${esc(ws.need)}</p>
+            <article class="div-who-node reveal">
+              <div class="div-who-node-head">
+                <span class="div-who-badge">0${wIdx + 1}</span>
+                <span class="eyebrow-pill">Stakeholder Fit</span>
+              </div>
+              <h3>${esc(ws.role)}</h3>
+              <p>${esc(ws.need)}</p>
             </article>`
       )
       .join("")}
@@ -432,7 +457,7 @@ export function composeCategoryPage({ cat, theme, relatedCats, totalCaps, helper
 
     <section class="section-tight" style="background:#ffffff;">
       <div class="container">
-        ${renderBracketHead({ title: "Explore Other Business Divisions", href: "/businesses/index.html", icon: "briefcase" })}
+        ${renderBracketHead({ title: "Explore Other Business Divisions", href: "/industries.html", icon: "briefcase" })}
         <div class="categories-grid" style="margin-top:0;">
           ${relatedCats
       .map(

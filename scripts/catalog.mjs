@@ -17,14 +17,16 @@ export const COMPANY = {
   hours: "Weekdays: 8:00 AM – 5:00 PM IST · Weekends: Closed",
   founder: {
     name: "Mr. P. SenthilBalaji",
-    role: "Founder & Managing Director",
+    role: "Founder, Managing Director & Accomplished Vedic Astrologer",
     education: [
       "Graduation in Mechanical Engineering",
-      "Short-term course in Shipbuilding & Naval Architecture, IIT Madras",
+      "Shipbuilding & Naval Architecture coursework",
+      "Deep traditional study and practical mastery in Vedic Astrology, Horoscope Analysis, Numerology & Vasthu Shastra",
     ],
     experience: [
       "Performed as a Design Engineer at Vik-Sandvik Ship Design Consultant (Wartsila).",
       "Served as Owner's Representative for the research vessel Sindhu Sadhana (IMO 9608855) belonging to the National Institute of Oceanography – Goa, under the Government of India (vessel completed 4 years of oceanographic research operations in 2014).",
+      "Recognised Vedic Astrologer and spiritual advisor offering horoscope consultation, numerology, prashanam, and Vasthu guidance—and leading the Josiyar.in platform under Scavex Ventures.",
       "Started CRM Business Solution & Traders in 2017, delivering advisory and commercial solutions across Spirituality, Politics, Cinema, and Sports (Cricket).",
       "Incorporated Scavex Ventures India Private Limited on December 16, 2020.",
     ],
@@ -184,7 +186,7 @@ export const CATEGORIES = [
     summary:
       "Ship design, shipbuilding supervision, owner representation, IRS/DNV coordination, and Make in India marine support.",
     intro:
-      "Rooted in our founder's naval architecture training at IIT Madras, design engineering work at Vik-Sandvik (Wartsila), and Owner's Representative experience on research vessel Sindhu Sadhana (IMO 9608855).",
+      "Rooted in our founder's Mechanical Engineering and Naval Architecture background, design engineering work at Vik-Sandvik (Wartsila), and Owner's Representative experience on research vessel Sindhu Sadhana (IMO 9608855).",
     image: "/assets/images/divisions/maritime.jpg",
     imageAlt: "Commercial maritime vessel cruising through open ocean waters",
     icon: "ship",
