@@ -590,7 +590,7 @@ const homeBody = `
           </div>
           <div class="metric-pill">
             <p class="metric-val">${totalSubcategories}</p>
-            <p class="metric-lbl">Service Pages</p>
+            <p class="metric-lbl">Services</p>
           </div>
           <div class="metric-pill">
             <p class="metric-val">TN · India</p>

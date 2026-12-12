@@ -7174,6 +7174,1024 @@ dialog.mobile-drawer::backdrop {
   }
 }
 
+/* Mobile / Tablet Hero Stack Order — compact square emblem card with caption */
+@media (max-width: 1023px) {
+  .hero-grid > :nth-child(2) {
+    order: -1;
+  }
+
+  .hero-logo-stage {
+    width: min(306px, 100%);
+    aspect-ratio: 1 / 1;
+    margin-inline: auto;
+    padding: 10px 12px 12px;
+    border-radius: 20px;
+    background: #ffffff;
+    border: 1.5px solid #d5e5d9;
+    box-shadow: 0 12px 32px rgba(10, 42, 22, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .hero-logo-frame {
+    flex: 1 1 0%;
+    min-height: 0;
+    width: 100%;
+    height: auto;
+    padding: 0;
+    border: none;
+    background: transparent;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .hero-logo-frame img {
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center;
+    transform: none;
+  }
+
+  .hero-logo-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    flex-shrink: 0;
+    margin-top: 6px;
+    padding-top: 8px;
+    border-top: 1px solid #e4eee6;
+    gap: 2px;
+    font-size: 0.72rem;
+    line-height: 1.3;
+  }
+}
+
+/* ==========================================================================
+   SMALL-SCREEN MOBILE ERGONOMICS (<= 640px / 360px FULL-WIDTH COMPACT UX)
+   Expands horizontal width to ~95.5% & reduces vertical scroll bloat cleanly
+   ========================================================================== */
+@media (max-width: 640px) {
+  :root {
+    --container-pad: 8px;
+  }
+
+  .section {
+    padding-block: 16px;
+  }
+
+  .section-tight {
+    padding-block: 11px;
+  }
+
+  .hero-light-modern,
+  .div-hero-shell,
+  .sub-hero {
+    padding-block: 10px 16px;
+  }
+
+  .hero-grid,
+  .split-grid,
+  .div-hero-grid,
+  .sub-eo-grid,
+  .sub-sp-grid,
+  .sub-ac-grid,
+  .sub-tl-cols,
+  .sub-fl-stage,
+  .sub-mc-spread,
+  .sub-ld-grid,
+  .sub-hr-top,
+  .sub-vp-grid,
+  .sub-ps-shell,
+  .viz-body-split,
+  .viz-donut-split,
+  .sub-caps-split,
+  .founder-exec-grid,
+  .why-hub-banner,
+  .div-int-body,
+  .div-mosaic-grid {
+    gap: 12px;
+  }
+
+  /* Reset desktop negative overlaps so cards align at crisp full mobile width */
+  .sub-eo-brief,
+  .sub-ac-note-card,
+  .sub-fl-card,
+  .sub-ld-front {
+    margin: 0;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .scavex-pill-header {
+    padding: 11px 12px 11px 14px;
+    margin-bottom: 22px;
+    gap: 10px;
+    border-radius: 13px;
+    box-shadow: 0 6px 18px rgba(10, 42, 22, 0.07);
+  }
+
+  .scavex-pill-title {
+    font-size: clamp(1.34rem, 5.5vw, 1.64rem);
+    line-height: 1.22;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+
+  .scavex-pill-badge {
+    padding: 7px 10px;
+  }
+
+  /* Single-layer light mobile card padding — avoids squeezed 260px inner columns */
+  .div-interactive-panel,
+  .viz-showcase-card,
+  .founder-exec-card,
+  .about-showcase-card,
+  .cta-banner,
+  .sub-tb-sheet,
+  .sub-ps-shell,
+  .sub-promo-callout,
+  .info-panel,
+  .about-footprint-card,
+  .diagram-stage-box,
+  .why-hub-banner,
+  .sub-mc-spread,
+  .sub-fl-card,
+  .div-mosaic-grid,
+  .div-blueprint-stage,
+  .div-charter-panel,
+  .div-showcase-panorama,
+  .hero-logo-stage,
+  .spotlight-banner-card {
+    padding: 10px;
+    border-radius: 13px;
+  }
+
+  .sub-tb-grid,
+  .viz-svg-stage,
+  .viz-flow-panel {
+    padding: 6px;
+    gap: 10px;
+  }
+
+  .div-int-body,
+  .div-int-side,
+  .sub-story-card,
+  .sub-caps-approach,
+  .sub-apps-panel,
+  .sub-apps-opp,
+  .sub-stage-card,
+  .why-adv-card,
+  .div-gfx-card,
+  .div-who-node,
+  .founder-milestone-card,
+  .founder-pillar-card,
+  .rich-sub-body,
+  .editorial-col-lead,
+  .editorial-col-body,
+  .sub-eo-brief,
+  .sub-sp-callout,
+  .sub-ac-note-card,
+  .sub-vp-steps li {
+    padding: 10px 11px;
+    border-radius: 11px;
+  }
+
+  /* Tight body typography inside dense mobile cards */
+  .sub-story-card p,
+  .div-gfx-card p,
+  .div-who-node p,
+  .why-adv-card p,
+  .sub-stage-card p,
+  .editorial-col-body p,
+  .why-hub-copy p,
+  .div-int-body p,
+  .sub-caps-approach p,
+  .sub-apps-opp p,
+  .founder-pillar-card p,
+  .founder-milestone-card p {
+    font-size: 0.82rem;
+    line-height: 1.46;
+  }
+
+  /* Full-Width Hero & Showcase Media — prevents narrow aspect-ratio box shrink */
+  .sub-eo-media,
+  .sub-tl-frame,
+  .sub-fl-photo,
+  .sub-tb-media,
+  .sub-mc-img,
+  .sub-hr-frame,
+  .sub-vp-img,
+  .sub-ps-media,
+  .div-mosaic-primary,
+  .div-showcase-panorama-img,
+  .sub-sp-frame,
+  .sub-pl-banner {
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: auto !important;
+  }
+
+  .sub-eo-media img,
+  .sub-tl-frame img,
+  .sub-fl-photo img,
+  .sub-tb-media img,
+  .sub-mc-img img,
+  .sub-hr-frame img,
+  .sub-vp-img img,
+  .sub-ps-media img,
+  .div-mosaic-primary,
+  .div-showcase-panorama-img {
+    width: 100%;
+    height: 150px;
+    min-height: 135px;
+    max-height: 168px;
+  }
+
+  .div-mosaic-secondary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .div-mosaic-tile {
+    width: 100%;
+    height: 82px;
+    aspect-ratio: auto;
+  }
+
+  .sub-sp-frame,
+  .sub-pl-banner {
+    min-height: 165px;
+    max-height: 195px;
+  }
+
+  .hero-logo-stage {
+    width: min(286px, 100%);
+    aspect-ratio: 1 / 1;
+    margin-inline: auto;
+    padding: 8px 10px 10px;
+    border-radius: 18px;
+    background: #ffffff;
+    border: 1.5px solid #d5e5d9;
+    box-shadow: 0 10px 26px rgba(10, 42, 22, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .hero-logo-frame {
+    flex: 1 1 0%;
+    min-height: 0;
+    width: 100%;
+    height: auto;
+    padding: 0;
+    border: none;
+    background: transparent;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .hero-logo-frame img {
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center;
+    transform: none;
+  }
+
+  .hero-logo-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    flex-shrink: 0;
+    margin-top: 4px;
+    padding-top: 7px;
+    border-top: 1px solid #e4eee6;
+    gap: 2px;
+    font-size: 0.69rem;
+    line-height: 1.28;
+  }
+
+  .split-grid,
+  .hero-grid,
+  .div-hero-grid,
+  .exp-browse-grid {
+    gap: 12px !important;
+  }
+
+  .sub-promo-quote,
+  .sub-promo-quote p {
+    font-size: clamp(0.95rem, 3.8vw, 1.12rem);
+    line-height: 1.38;
+  }
+
+  .sub-promo-q {
+    padding: 9px 11px;
+  }
+
+  .spotlight-banner-card p {
+    font-size: 0.81rem;
+    line-height: 1.44;
+  }
+
+  .founder-exec-media {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    align-items: center;
+    text-align: left;
+    max-width: 100%;
+    padding: 8px 10px;
+    gap: 10px;
+  }
+
+  .founder-exec-portrait-box {
+    width: 112px;
+    max-width: 112px;
+    aspect-ratio: 4 / 4.4;
+  }
+
+  .founder-exec-nameplate {
+    width: 100%;
+    padding: 2px;
+    border-radius: 0;
+    background: transparent;
+    border: none;
+  }
+
+  /* Large, Highlighted Mobile Headings + Clear Heading-to-Content Spacing (All Pages) */
+  .hero-title,
+  .sub-eo-h1,
+  .sub-tl-h1,
+  .sub-mc-h1,
+  .sub-hero-title,
+  main h1 {
+    font-size: clamp(1.88rem, 7.2vw, 2.42rem);
+    margin-top: 12px;
+    margin-bottom: 14px;
+    line-height: 1.14;
+    letter-spacing: -0.02em;
+  }
+
+  .cta-title,
+  .viz-title,
+  .founder-home-title,
+  .editorial-col-lead h2,
+  .editorial-col-lead h3,
+  .about-showcase-card h3,
+  .why-hub-copy h3,
+  .div-int-body h3,
+  .exp-hero-overlay-card h3,
+  main h2:not(.scavex-pill-title):not(.footer-heading) {
+    font-size: clamp(1.36rem, 5.4vw, 1.66rem);
+    line-height: 1.2;
+    margin-top: 10px;
+    margin-bottom: 14px;
+    font-weight: 800;
+  }
+
+  .sub-story-card h3,
+  .div-gfx-card h3,
+  .div-who-node h3,
+  .why-adv-card h3,
+  .sub-caps-approach h3,
+  .sub-apps-panel h3,
+  .sub-apps-opp h3,
+  .founder-pillar-card h3,
+  .founder-milestone-card h3,
+  .info-panel h3,
+  main h3 {
+    font-size: clamp(1.16rem, 4.6vw, 1.36rem);
+    line-height: 1.24;
+    margin-top: 10px;
+    margin-bottom: 12px;
+    font-weight: 800;
+  }
+
+  .sub-stage-card h4,
+  .viz-flow-panel-copy h4,
+  main h4 {
+    font-size: clamp(1.06rem, 4.2vw, 1.2rem);
+    line-height: 1.26;
+    margin-bottom: 10px;
+  }
+
+  .eyebrow-pill + h1,
+  .eyebrow-pill + h2,
+  .eyebrow-pill + h3,
+  .sub-story-tag + h3 {
+    margin-top: 12px;
+  }
+
+  main h1 + p,
+  main h2 + p,
+  main h3 + p,
+  main h4 + p,
+  main h1 + div,
+  main h2 + div,
+  main h3 + div,
+  main h3 + ul,
+  main h4 + div,
+  .hero-subtitle-accent + .hero-desc {
+    margin-top: 14px;
+  }
+
+  .viz-header,
+  .div-int-head {
+    margin-bottom: 16px;
+    gap: 10px;
+  }
+
+  .hero-subtitle-accent {
+    margin-top: 12px;
+    font-size: clamp(1.04rem, 4.2vw, 1.18rem);
+  }
+
+  .hero-desc,
+  .sub-hero-intro,
+  .sub-eo-lead,
+  .sub-mc-sub,
+  .cta-desc,
+  .viz-sub {
+    margin-top: 14px;
+    font-size: 0.9rem;
+    line-height: 1.56;
+  }
+
+  .hero-cta-row,
+  .sub-hero-actions,
+  .founder-home-actions {
+    margin-top: 18px;
+    gap: 8px;
+  }
+
+  .hero-cta-row .btn,
+  .sub-hero-actions .btn,
+  .founder-home-actions .btn {
+    min-height: 38px;
+    padding: 8px 12px;
+    font-size: 0.8rem;
+  }
+
+  /* Compact 2-Column Category Capabilities Grid (saves ~650px on 39 pages!) */
+  .sub-caps-ledger {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    border: none;
+    background: transparent;
+  }
+
+  .sub-cap-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 9px 10px;
+    gap: 4px;
+    border: 1px solid #dfe7ed;
+    border-radius: 11px;
+    background: #ffffff;
+  }
+
+  .sub-cap-row:last-child {
+    border-bottom: 1px solid #dfe7ed;
+  }
+
+  .sub-cap-row strong {
+    font-size: 0.8rem;
+    line-height: 1.25;
+  }
+
+  .sub-cap-row p {
+    font-size: 0.73rem;
+    line-height: 1.32;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Homepage Ecosystem Explorer & Process Stage Compact UX */
+  .exp-command-bar,
+  .exp-console-body,
+  .exp-hero-overlay-card,
+  .process-stage-shell,
+  .process-blueprint-card,
+  .founder-home-card {
+    padding: 10px;
+    border-radius: 13px;
+  }
+
+  .exp-tabs-rail {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 7px;
+    padding-bottom: 6px;
+    max-height: none;
+    scrollbar-width: thin;
+  }
+
+  .exp-tab-card {
+    flex: 0 0 185px;
+    min-width: 185px;
+    padding: 7px 8px;
+    gap: 8px;
+  }
+
+  .exp-tab-thumb {
+    width: 42px;
+    height: 42px;
+  }
+
+  .exp-hero-banner {
+    min-height: 146px;
+    max-height: 175px;
+  }
+
+  .exp-sub-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    margin-top: 8px;
+  }
+
+  .exp-sub-tile {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 7px;
+    gap: 5px;
+  }
+
+  .exp-sub-thumb {
+    width: 100%;
+    height: 62px;
+  }
+
+  .exp-sub-title {
+    font-size: 0.76rem;
+    line-height: 1.24;
+  }
+
+  .exp-sub-desc {
+    display: none;
+  }
+
+  .exp-sub-meta {
+    margin-top: 3px;
+    font-size: 0.68rem;
+  }
+
+  .process-rail {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    overflow: visible;
+  }
+
+  .process-step-btn {
+    padding: 6px 4px;
+    flex-direction: column;
+    text-align: center;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .process-step-label {
+    font-size: 0.72rem;
+  }
+
+  .process-step-mini {
+    display: none;
+  }
+
+  .process-deliverables {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .process-deliv-item {
+    padding: 7px 8px;
+    font-size: 0.75rem;
+  }
+
+  .founder-home-thumb-wrap {
+    max-width: 112px;
+  }
+
+  .founder-badge-strip.is-compact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .founder-fact-pill {
+    padding: 6px 8px;
+  }
+
+  /* Compact Single-Row Horizontal Swipe Tab Strips */
+  .div-int-tabs,
+  .viz-mini-tabs,
+  .viz-zone-tabs,
+  .viz-flow-rail {
+    display: flex !important;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 6px;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+  }
+
+  .div-int-tabs > *,
+  .viz-mini-tabs > *,
+  .viz-zone-tabs > *,
+  .viz-flow-rail > * {
+    flex: 0 0 auto;
+    max-width: 72%;
+    min-width: 0;
+  }
+
+  .div-int-tab,
+  .viz-mini-tab,
+  .viz-flow-node {
+    padding: 6px 10px;
+    gap: 5px;
+    min-height: 34px;
+    font-size: 0.74rem;
+    white-space: nowrap;
+  }
+
+  /* Compact 2-Column & 3-Column Touch Grids */
+  .founder-quad-grid,
+  .div-blueprint-spec-bar,
+  .sub-apps-list,
+  .sub-hr-caps,
+  .about-pillars-mini {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .metric-ribbon,
+  .sub-tb-specs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .metric-ribbon:has(> :nth-child(4)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .why-hub-svg {
+    max-height: 122px;
+  }
+
+  .viz-svg-chart {
+    max-height: 155px;
+  }
+
+  .viz-donut-svg {
+    max-width: 140px;
+  }
+
+  .sub-tb-specs div {
+    padding: 6px 7px;
+  }
+
+  .sub-tb-specs span {
+    font-size: 0.6rem;
+  }
+
+  .sub-tb-specs strong {
+    font-size: 0.74rem;
+    line-height: 1.22;
+  }
+
+  .founder-quad-grid > *,
+  .viz-mini-tabs > *,
+  .viz-zone-tabs > *,
+  .viz-flow-rail > *,
+  .div-int-tabs > *,
+  .div-blueprint-spec-bar > *,
+  .sub-tb-specs > *,
+  .metric-ribbon > *,
+  .sub-apps-list > *,
+  .sub-hr-caps > * {
+    min-width: 0;
+  }
+
+  .founder-quad-item,
+  .div-int-tab,
+  .viz-mini-tab,
+  .viz-flow-node {
+    padding: 7px 8px;
+    gap: 5px;
+  }
+
+  .div-int-tab,
+  .viz-mini-tab {
+    font-size: 0.75rem;
+    min-height: 36px;
+  }
+
+  /* Compact Charts, Why Hub SVG & Section Containers */
+  .viz-header {
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .viz-simple-pill {
+    padding: 7px 9px;
+  }
+
+  .viz-svg-chart {
+    max-height: 168px;
+  }
+
+  .viz-donut-svg {
+    max-width: 150px;
+  }
+
+  .why-hub-svg {
+    max-height: 118px;
+  }
+
+  .media-frame-inner,
+  .initiative-banner {
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: auto !important;
+    height: 150px;
+    max-height: 165px;
+    min-height: 130px;
+  }
+
+  .media-frame-inner img,
+  .initiative-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Compact Prev/Next Navigation Strip on 39 Category Pages */
+  .sub-prev-next-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .sub-nav-card,
+  .sub-nav-center {
+    padding: 9px 10px;
+    border-radius: 11px;
+  }
+
+  .sub-nav-center {
+    grid-column: span 2;
+    order: 3;
+  }
+
+  .faq-stack {
+    gap: 6px;
+  }
+
+  .faq-item {
+    border-radius: 10px;
+  }
+
+  .faq-question {
+    padding: 9px 11px;
+    font-size: 0.84rem;
+  }
+
+  .faq-answer {
+    padding: 0 11px 10px;
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+
+  .activity-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .activity-chip {
+    padding: 7px 9px;
+    font-size: 0.8rem;
+  }
+
+  /* Full-Width Smooth 88% Swipe Carousels across multi-card bands */
+  .why-advantage-grid,
+  .rich-photo-grid,
+  .rich-photo-grid.variant-grid4,
+  .rich-photo-grid.variant-spread,
+  .rich-photo-grid.variant-mosaic,
+  .rich-photo-grid.variant-filmstrip,
+  .industry-gallery-strip,
+  .sub-story-grid,
+  .sub-apps-grid,
+  .sub-approach-grid,
+  .founder-dual-pillars,
+  .div-gfx-pillars,
+  .div-who-matrix,
+  .synergy-grid,
+  .founder-timeline-grid,
+  .blueprint-grid,
+  .storyboard-track,
+  .editorial-ledger,
+  .alt-bands-stack,
+  .div-themed-scope .categories-grid,
+  .div-showcase-strip,
+  #initiatives .split-grid,
+  #about-mission .split-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 10px;
+    padding-bottom: 8px;
+    width: 100%;
+    max-width: 100%;
+    scrollbar-width: thin;
+  }
+
+  .why-advantage-grid > *,
+  .rich-photo-grid > *,
+  .industry-gallery-strip > *,
+  .sub-story-grid > *,
+  .sub-apps-grid > *,
+  .sub-approach-grid > *,
+  .founder-dual-pillars > *,
+  .div-gfx-pillars > *,
+  .div-who-matrix > *,
+  .synergy-grid > *,
+  .founder-timeline-grid > *,
+  .blueprint-grid > *,
+  .storyboard-track > *,
+  .editorial-ledger > *,
+  .alt-bands-stack > *,
+  .div-themed-scope .categories-grid > *,
+  .div-showcase-strip > *,
+  #initiatives .split-grid > *,
+  #about-mission .split-grid > * {
+    flex: 0 0 88%;
+    min-width: 0;
+    max-width: 88%;
+    scroll-snap-align: start;
+  }
+
+  .alt-feature-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .alt-feature-media img {
+    height: 138px;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 9px;
+  }
+
+  .editorial-ledger .ledger-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 12px;
+    border: 1px solid #dfe7ed;
+    border-radius: 12px;
+    background: #ffffff;
+  }
+
+  .rich-photo-grid.variant-mosaic .rich-photo-card.is-featured {
+    grid-row: auto;
+    grid-column: auto;
+  }
+
+  .rich-photo-grid.variant-mosaic .rich-photo-card.is-featured .rich-photo-img-wrap,
+  .rich-photo-img-wrap {
+    min-height: 132px;
+    max-height: 150px;
+  }
+
+  .rich-photo-img-wrap img {
+    max-height: 150px;
+  }
+
+  /* Ultra-Compact 2-Column Footer on Small Mobile Screens */
+  section:has(.initiative-banner) .split-grid,
+  section:has(.mission-vision-card) .split-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 9px;
+    padding-bottom: 6px;
+    width: 100%;
+    max-width: 100%;
+    scrollbar-width: thin;
+  }
+
+  section:has(.initiative-banner) .split-grid > *,
+  section:has(.mission-vision-card) .split-grid > * {
+    flex: 0 0 88%;
+    min-width: 0;
+    max-width: 88%;
+    scroll-snap-align: start;
+  }
+
+  .site-footer {
+    padding: 18px 0 12px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 8px;
+  }
+
+  .footer-grid > :first-child,
+  .footer-grid > :last-child {
+    grid-column: span 2;
+  }
+
+  .footer-grid > :first-child img {
+    width: 124px;
+    height: auto;
+  }
+
+  .footer-grid > :first-child p {
+    margin-top: 5px !important;
+    font-size: 0.76rem !important;
+    line-height: 1.4 !important;
+  }
+
+  .footer-grid > :first-child .eyebrow-pill {
+    margin-top: 7px !important;
+    font-size: 0.68rem;
+    padding: 4px 8px;
+  }
+
+  .footer-grid > :last-child .footer-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 10px !important;
+  }
+
+  .footer-grid > :last-child .footer-links > li:first-child {
+    grid-column: span 2;
+  }
+
+  .footer-links {
+    gap: 3px;
+    font-size: 0.74rem;
+    line-height: 1.35;
+  }
+
+  .footer-heading {
+    margin-bottom: 5px;
+    font-size: 0.69rem;
+  }
+
+  .footer-bottom {
+    margin-top: 10px;
+    padding-top: 8px;
+    gap: 5px;
+  }
+
+  .footer-bottom > p {
+    font-size: 0.68rem !important;
+    line-height: 1.38 !important;
+  }
+
+  .footer-legal-bar {
+    margin-top: 8px;
+    padding-top: 7px;
+    gap: 6px;
+    font-size: 0.72rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
 
   *,
