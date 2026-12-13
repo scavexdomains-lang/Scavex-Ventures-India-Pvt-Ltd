@@ -92,41 +92,27 @@ function renderCenterHead({ title, icon = "sparkles" }) {
 function renderHeader(activePath) {
   const megaCards = CATEGORIES.map(
     (cat) => `
-    <div class="mega-cat-card">
-      <a href="/businesses/${esc(cat.slug)}.html" class="mega-cat-link">
+    <a href="/businesses/${esc(cat.slug)}.html" class="mega-cat-card mega-cat-direct">
+      <div class="mega-cat-head">
         <span class="mega-cat-num">${esc(cat.number)}</span>
-        <span>${esc(cat.title)}</span>
-      </a>
-      <div class="mega-sub-links">
-        ${cat.subcategories
-        .map(
-          (sub) =>
-            `<a href="/businesses/${esc(sub.slug)}.html" class="mega-sub-pill">${esc(sub.title)}</a>`
-        )
-        .join("")}
+        <span class="mega-cat-subpill">${cat.subcategories.length} Subcategories</span>
       </div>
-    </div>`
+      <div class="mega-cat-title">${esc(cat.title)}</div>
+      <p class="mega-cat-mini">${esc(cat.summary)}</p>
+      <span class="mega-cat-go">View Subcategories →</span>
+    </a>`
   ).join("");
 
   const mobileCatAccordions = CATEGORIES.map(
-    (cat, idx) => `
-    <div class="mobile-cat-group">
-      <button type="button" class="mobile-cat-toggle" data-mobile-cat-toggle aria-expanded="${idx === 0 ? "true" : "false"}" aria-controls="mob-cat-${esc(cat.slug)}">
-        <span><strong style="color:var(--scavex-gold-deep);margin-right:6px;">${esc(cat.number)}</strong>${esc(cat.shortTitle)}</span>
-        <span aria-hidden="true">▾</span>
-      </button>
-      <div id="mob-cat-${esc(cat.slug)}" class="mobile-cat-items" ${idx === 0 ? "" : "hidden"}>
-        <a href="/businesses/${esc(cat.slug)}.html" class="mobile-sub-item" style="color:var(--scavex-green-accessible);background:var(--bg-mint);">
-          <span>Explore ${esc(cat.shortTitle)}</span><span>→</span>
-        </a>
-        ${cat.subcategories
-        .map(
-          (sub) =>
-            `<a href="/businesses/${esc(sub.slug)}.html" class="mobile-sub-item"><span>${esc(sub.title)}</span><span>›</span></a>`
-        )
-        .join("")}
-      </div>
-    </div>`
+    (cat) => `
+    <a href="/businesses/${esc(cat.slug)}.html" class="mobile-div-row">
+      <span class="mobile-div-num">${esc(cat.number)}</span>
+      <span class="mobile-div-body">
+        <strong>${esc(cat.title)}</strong>
+        <small>${cat.subcategories.length} Subcategories</small>
+      </span>
+      <span class="mobile-div-arrow" aria-hidden="true">→</span>
+    </a>`
   ).join("");
 
   return `
@@ -145,18 +131,17 @@ function renderHeader(activePath) {
         <a href="/index.html" class="nav-item-link" ${activePath === "/index.html" ? 'aria-current="page"' : ""}>Home</a>
         <a href="/about.html" class="nav-item-link" ${activePath === "/about.html" ? 'aria-current="page"' : ""}>About Us</a>
         <a href="/founder.html" class="nav-item-link" ${activePath === "/founder.html" ? 'aria-current="page"' : ""}>Founder</a>
-        <button type="button" id="mega-menu-trigger" class="nav-mega-btn" aria-expanded="false" aria-controls="mega-menu-panel">
-          <span>Our Businesses</span>
+        <button type="button" id="mega-menu-trigger" class="nav-mega-btn ${activePath.startsWith("/businesses") ? "is-current-group" : ""}" aria-expanded="false" aria-controls="mega-menu-panel" ${activePath.startsWith("/businesses") ? 'aria-current="page"' : ""}>
+          <span>Our Services</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
-        <a href="/industries.html" class="nav-item-link" ${activePath === "/industries.html" ? 'aria-current="page"' : ""}>Our Services</a>
         <a href="/initiatives.html" class="nav-item-link" ${activePath === "/initiatives.html" ? 'aria-current="page"' : ""}>Initiatives</a>
         <a href="/contact.html" class="nav-item-link" ${activePath === "/contact.html" ? 'aria-current="page"' : ""}>Contact Us</a>
       </nav>
 
       <div class="header-actions">
-        <a href="/industries.html" class="btn btn-primary btn-sm header-cta">
-          Explore Our Businesses
+        <a href="/index.html#what-we-offer" class="btn btn-primary btn-sm header-cta">
+          Explore Services
           <span class="btn-arrow" aria-hidden="true">→</span>
         </a>
         <button type="button" id="mobile-menu-open" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Open navigation menu">
@@ -168,15 +153,15 @@ function renderHeader(activePath) {
       <div id="mega-menu-panel" class="mega-menu" hidden>
         <div class="mega-menu-head">
           <div>
-            <p style="font-size:0.72rem;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:var(--scavex-green-accessible);">
-              3-Level Business Architecture · 12 Categories
+            <p style="font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--scavex-green-accessible);">
+              12 Core Business Divisions
             </p>
             <p style="font-size:0.86rem;color:var(--ink-body);margin-top:2px;">
-              Select any main category or open an individual subcategory detail page.
+              Select any main category below to view its dedicated subcategories.
             </p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a href="/industries.html" class="btn btn-dark-ink btn-sm">Our Services →</a>
+            <a href="/index.html#what-we-offer" class="btn btn-dark-ink btn-sm">All 12 Services →</a>
           </div>
         </div>
         <div class="mega-menu-grid">
@@ -199,23 +184,19 @@ function renderHeader(activePath) {
               <li><a href="/index.html" class="mobile-nav-link" ${activePath === "/index.html" ? 'aria-current="page"' : ""}>Home</a></li>
               <li><a href="/about.html" class="mobile-nav-link" ${activePath === "/about.html" ? 'aria-current="page"' : ""}>About Us</a></li>
               <li><a href="/founder.html" class="mobile-nav-link" ${activePath === "/founder.html" ? 'aria-current="page"' : ""}>Founder &amp; MD</a></li>
-              <li><a href="/industries.html" class="mobile-nav-link" ${activePath.startsWith("/businesses") || activePath === "/industries.html" ? 'aria-current="page"' : ""}>Our Services (12 Divisions)</a></li>
+              <li><a href="/index.html#what-we-offer" class="mobile-nav-link" ${activePath.startsWith("/businesses") ? 'aria-current="page"' : ""}>Our Services (12 Divisions)</a></li>
               <li><a href="/initiatives.html" class="mobile-nav-link" ${activePath === "/initiatives.html" ? 'aria-current="page"' : ""}>Initiatives</a></li>
               <li><a href="/contact.html" class="mobile-nav-link" ${activePath === "/contact.html" ? 'aria-current="page"' : ""}>Contact Us</a></li>
             </ul>
           </nav>
 
-          <div style="margin:18px 0 10px;">
-            <label for="mobile-cat-filter" class="visually-hidden">Filter categories or services</label>
-            <input id="mobile-cat-filter" type="search" class="scavex-field" style="min-height:42px;padding:8px 12px;font-size:0.9rem;" placeholder="Quick filter categories (e.g., ship, film, vastu)...">
-          </div>
-
+          <p style="margin:18px 0 8px;font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--scavex-green-accessible);">12 Main Categories</p>
           <div style="display:flex;flex-direction:column;gap:8px;">
             ${mobileCatAccordions}
           </div>
         </div>
         <div class="mobile-drawer-foot">
-          <a href="/industries.html" class="btn btn-primary">Explore Our Businesses →</a>
+          <a href="/index.html#what-we-offer" class="btn btn-primary">Explore 12 Services →</a>
           <a href="/contact.html" class="btn btn-secondary">Contact Our Team</a>
         </div>
       </div>
@@ -275,7 +256,7 @@ function renderFooter() {
           `<li><a href="/businesses/${esc(c.slug)}.html">${esc(c.number)}. ${esc(c.shortTitle)}</a></li>`
       )
       .join("")}
-            <li><a href="/industries.html" style="font-weight:700;color:var(--scavex-green-accessible);">View all 12 categories →</a></li>
+            <li><a href="/index.html#what-we-offer" style="font-weight:700;color:var(--scavex-green-accessible);">View all 12 categories →</a></li>
           </ul>
         </div>
 
@@ -285,7 +266,7 @@ function renderFooter() {
             <li><a href="/index.html">Home</a></li>
             <li><a href="/about.html">About Us</a></li>
             <li><a href="/founder.html">Founder &amp; MD</a></li>
-            <li><a href="/industries.html">Our Services</a></li>
+            <li><a href="/index.html#what-we-offer">Our Services</a></li>
             <li><a href="/initiatives.html">Initiatives &amp; Brands</a></li>
             <li><a href="/contact.html">Contact Us</a></li>
             <li style="margin-top:10px;"><a href="/businesses/scavex-uplift-india-foundation.html">Scavex Uplift India Foundation</a></li>
@@ -396,7 +377,7 @@ function renderDocument({ title, description, canonicalPath, activePath, bodyHtm
   <link rel="icon" href="${prefix}assets/images/scavex-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/styles.css">
   <script type="application/ld+json">${JSON.stringify(jsonLd || orgJsonLd)}</script>
 </head>
@@ -407,143 +388,59 @@ function renderDocument({ title, description, canonicalPath, activePath, bodyHtm
 </html>`;
 }
 
-function renderCategoriesSectionContent() {
-  const cards = CATEGORIES.map((cat) => {
+function renderHomeMainServicesSection() {
+  const cards = CATEGORIES.map((cat, idx) => {
     const group = CAT_GROUP_MAP[cat.slug] || "advisory";
-    const kw = [cat.title, cat.shortTitle, cat.summary, ...cat.subcategories.map((s) => s.title)]
+    const kw = [cat.title, cat.shortTitle, cat.summary]
       .join(" ")
       .toLowerCase();
-    const drawerId = `mob-sub-drawer-${cat.slug}`;
 
     return `
-    <article class="service-card reveal" data-cat-group="${esc(group)}" data-cat-keywords="${esc(kw)}">
-      <div class="service-card-banner">
-        <img src="${esc(cat.image)}" alt="${esc(cat.imageAlt)}" loading="lazy">
-        <span class="card-badge"><span>${esc(cat.number)}</span> Category</span>
+    <a href="/businesses/${esc(cat.slug)}.html" class="main-svc-card reveal" data-cat-group="${esc(group)}" data-cat-keywords="${esc(kw)}">
+      <div class="main-svc-media">
+        <img src="${esc(cat.image)}" alt="${esc(cat.imageAlt)}" loading="${idx < 6 ? "eager" : "lazy"}">
+        <span class="main-svc-badge">${cat.subcategories.length} Subcategories</span>
       </div>
-      <div class="service-card-body">
-        <div class="card-head-row">
-          <span class="card-icon">${ICONS[cat.icon] || ICONS.briefcase}</span>
-          <h3 class="card-title"><a href="/businesses/${esc(cat.slug)}.html">${esc(cat.title)}</a></h3>
-        </div>
-        <p class="card-desc">${esc(cat.summary)}</p>
-
-        <div class="card-sub-preview" aria-label="Subcategories in ${esc(cat.shortTitle)}">
-          ${cat.subcategories
-        .slice(0, 2)
-        .map(
-          (sub) =>
-            `<a href="/businesses/${esc(sub.slug)}.html" class="card-sub-chip">${esc(sub.title)}</a>`
-        )
-        .join("")}
-        </div>
-
-        <div class="service-card-footer">
-          <span class="card-meta">${cat.subcategories.length} Subcategor${cat.subcategories.length === 1 ? "y" : "ies"}</span>
-          <button type="button" class="mobile-sub-toggle" data-mobile-sub-btn aria-expanded="false" aria-controls="${esc(drawerId)}">
-            ${cat.subcategories.length} Services ▾
-          </button>
-          <a href="/businesses/${esc(cat.slug)}.html" class="card-link-cta">
-            Explore
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </a>
+      <div class="main-svc-body">
+        <span class="main-svc-kicker">Division ${esc(cat.number)}</span>
+        <h3 class="main-svc-title">${esc(cat.title)}</h3>
+        <p class="main-svc-desc">${esc(cat.summary)}</p>
+        <div class="main-svc-foot">
+          <span class="main-svc-cta-label">Explore Subcategories</span>
+          <span class="main-svc-arrow-circle" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
         </div>
       </div>
-      <div id="${esc(drawerId)}" class="mobile-sub-drawer" hidden>
-        ${cat.subcategories
-        .map(
-          (sub) =>
-            `<a href="/businesses/${esc(sub.slug)}.html">${esc(sub.title)} →</a>`
-        )
-        .join("")}
-      </div>
-    </article>`;
+    </a>`;
   }).join("");
 
   return `
-  <div class="cat-filter-bar reveal">
-    <div class="cat-filter-chips" role="group" aria-label="Filter categories by sector">
+  <p class="section-lead-clean reveal">Select a core business division below to explore its specialised subcategories and dedicated service solutions.</p>
+
+  <div class="main-svc-toolbar reveal">
+    <div class="cat-filter-chips" role="group" aria-label="Filter main services by sector">
       <button type="button" class="cat-filter-chip" data-cat-group-filter="all" aria-pressed="true">All (12)</button>
-      <button type="button" class="cat-filter-chip" data-cat-group-filter="advisory" aria-pressed="false">Advisory &amp; Public</button>
+      <button type="button" class="cat-filter-chip" data-cat-group-filter="advisory" aria-pressed="false">Advisory &amp; Policy</button>
       <button type="button" class="cat-filter-chip" data-cat-group-filter="industrial" aria-pressed="false">Maritime &amp; Trade</button>
       <button type="button" class="cat-filter-chip" data-cat-group-filter="media-tech" aria-pressed="false">Media &amp; Tech</button>
-      <button type="button" class="cat-filter-chip" data-cat-group-filter="agri-eco" aria-pressed="false">Agri, Infra &amp; Eco</button>
+      <button type="button" class="cat-filter-chip" data-cat-group-filter="agri-eco" aria-pressed="false">Agri &amp; Infra</button>
       <button type="button" class="cat-filter-chip" data-cat-group-filter="wellness" aria-pressed="false">Spiritual &amp; Wellness</button>
     </div>
     <div class="cat-filter-meta">
-      <span id="cat-count-status" class="cat-count-status">Showing 12 of 12</span>
-      <label for="cat-quick-search" class="visually-hidden">Filter business categories</label>
-      <input id="cat-quick-search" type="search" class="cat-quick-search" placeholder="Filter categories (e.g., Maritime, Film, Textiles)...">
+      <label for="cat-quick-search" class="visually-hidden">Filter main business categories</label>
+      <input id="cat-quick-search" type="search" class="cat-quick-search" placeholder="Search main categories...">
+      <span id="cat-count-status" class="cat-count-status">12 of 12</span>
     </div>
   </div>
 
-  <div id="main-categories-grid" class="categories-grid is-four-col">
+  <div id="main-categories-grid" class="main-svc-grid">
     ${cards}
   </div>
 
-  <div id="cat-filter-empty" hidden class="info-panel" style="margin-top:18px;text-align:center;">
-    <p style="font-weight:700;">No categories matched that filter.</p>
-    <p style="font-size:0.88rem;color:var(--ink-body);margin-top:4px;">Try switching back to "All (12)" or open the <a href="/industries.html" style="color:var(--scavex-green-accessible);font-weight:700;text-decoration:underline;">full Our Services page</a>.</p>
-  </div>`;
-}
-
-function renderExplorerSection(isEmbedded = false) {
-  const totalSubs = CATEGORIES.reduce((a, c) => a + c.subcategories.length, 0);
-  const quickTopics = ["Ship Design", "Consulting", "Film", "Astrology", "Lobbying", "Textiles", "AI", "Cattle Feed", "Waste", "Yoga"];
-
-  return `
-  <div id="industry-explorer-root">
-    <search class="exp-command-bar reveal">
-      <form onsubmit="return false;">
-        <div class="exp-search-row">
-          <label for="explorer-search-input" class="visually-hidden">Search business areas or services</label>
-          <div class="exp-search-wrap">
-            <svg class="exp-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input id="explorer-search-input" type="search" class="exp-search-input" placeholder="Search services or industries (e.g., ship design, consulting, textiles, agriculture, yoga)...">
-            <button type="button" id="explorer-search-clear" class="exp-search-clear" hidden aria-label="Clear search">Clear</button>
-          </div>
-          <span id="explorer-count-label" class="exp-status-pill">
-            12 Business Areas · ${totalSubs} Services
-          </span>
-        </div>
-      </form>
-    </search>
-
-    <div id="explorer-search-results" hidden style="margin-top:20px;" aria-live="polite"></div>
-
-    <div id="explorer-mobile-stepper" class="exp-mobile-stepper" aria-label="Select a Business Area">
-      <label for="exp-mobile-select" class="visually-hidden">Choose business area</label>
-      <select id="exp-mobile-select" class="scavex-field" style="flex:1;min-height:42px;padding:8px 12px;font-size:0.9rem;font-weight:700;">
-        ${CATEGORIES.map((c, i) => `<option value="${i}">${esc(c.number)} — ${esc(c.title)}</option>`).join("")}
-      </select>
-    </div>
-
-    <div id="explorer-browse-layout" class="exp-browse-grid">
-      <div id="explorer-tabs" class="exp-tabs-rail" aria-label="Select a Business Sector">
-        ${CATEGORIES.map(
-        (cat, i) => `
-          <button type="button" class="exp-tab-card" data-cat-slug="${esc(cat.slug)}" aria-pressed="${i === 0 ? "true" : "false"}">
-            <div class="exp-tab-thumb">
-              <img src="${esc(cat.image)}" alt="${esc(cat.shortTitle)}" loading="lazy">
-            </div>
-            <div class="exp-tab-info">
-              <span class="exp-tab-kicker">Division ${esc(cat.number)}</span>
-              <span class="exp-tab-name">${esc(cat.shortTitle)}</span>
-              <span class="exp-tab-subcount">${cat.subcategories.length} Services</span>
-            </div>
-            <span class="exp-tab-arrow" aria-hidden="true">→</span>
-          </button>`
-      ).join("")}
-      </div>
-      <div id="explorer-detail" class="exp-detail-console"></div>
-    </div>
-
-    ${isEmbedded
-      ? `<div style="margin-top:26px;text-align:center;">
-            <a href="/industries.html" class="btn btn-mint">Explore All Our Services →</a>
-          </div>`
-      : ""
-    }
+  <div id="cat-filter-empty" hidden class="info-panel" style="margin-top:20px;text-align:center;">
+    <p style="font-weight:700;">No main categories matched that filter.</p>
+    <p style="font-size:0.88rem;color:var(--ink-body);margin-top:4px;">Click &ldquo;All (12)&rdquo; above to restore all business divisions.</p>
   </div>`;
 }
 
@@ -574,8 +471,8 @@ const homeBody = `
         <p class="hero-desc">${esc(COMPANY.heroDescription)}</p>
 
         <div class="hero-cta-row">
-          <a href="/industries.html" class="btn btn-primary">
-            Explore Our Businesses <span class="btn-arrow" aria-hidden="true">→</span>
+          <a href="#what-we-offer" class="btn btn-primary">
+            Explore Our Services <span class="btn-arrow" aria-hidden="true">→</span>
           </a>
           <a href="/contact.html" class="btn btn-secondary">Contact Our Team</a>
         </div>
@@ -644,7 +541,7 @@ const homeBody = `
                 </span>
                 <span>Read More About Scavex →</span>
               </a>
-              <a href="/industries.html" class="btn btn-mint btn-sm">Our Services</a>
+              <a href="/index.html#what-we-offer" class="btn btn-mint btn-sm">Our Services</a>
             </div>
           </div>
 
@@ -662,15 +559,15 @@ const homeBody = `
     </div>
   </section>
 
-  <!-- 05. WHAT WE OFFER (Interactive Directory) -->
-  <section class="section section-surface">
+  <!-- 05. WHAT WE OFFER (Main Services Directory) -->
+  <section id="what-we-offer" class="section section-surface">
     <div class="container">
       ${renderArchHead({
   title: "What We Offer",
-  actionHref: "/industries.html",
+  actionHref: "/contact.html",
 })}
 
-      ${renderExplorerSection(true)}
+      ${renderHomeMainServicesSection()}
     </div>
   </section>
 
@@ -833,7 +730,7 @@ const homeBody = `
       title: "Twelve Sector Divisions Under One Roof",
       desc: "Instead of hiring separate uncoordinated vendors, work with one organised company covering consulting, maritime engineering, cinema, industrial trading, digital tech, and wellness.",
       linkText: "Explore 12 Divisions",
-      href: "/industries.html",
+      href: "/index.html#what-we-offer",
       icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>`,
     },
     {
@@ -1060,7 +957,7 @@ const homeBody = `
             </p>
             <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;">
               <a href="/contact.html" class="btn btn-primary">Open Enquiry Form →</a>
-              <a href="/industries.html" class="btn btn-secondary">Explore All Categories</a>
+              <a href="/index.html#what-we-offer" class="btn btn-secondary">Explore All Categories</a>
             </div>
           </div>
 
@@ -1148,7 +1045,7 @@ function renderCategoryHero(cat, theme, totalCaps) {
       <ol>
         <li><a href="/index.html">Home</a></li>
         <li aria-hidden="true">›</li>
-        <li><a href="/industries.html">Our Services</a></li>
+        <li><a href="/index.html#what-we-offer">Our Services</a></li>
         <li aria-hidden="true">›</li>
         <li aria-current="page">${esc(cat.title)}</li>
       </ol>
@@ -1160,8 +1057,8 @@ function renderCategoryHero(cat, theme, totalCaps) {
 
   const ctas = `
     <div class="hero-cta-row">
-      <a href="/contact.html?category=${encodeURIComponent(cat.slug)}" class="btn btn-primary">Enquire About ${esc(cat.shortTitle)} →</a>
-      <a href="/industries.html" class="btn btn-secondary">← All 12 Categories</a>
+      <a href="#division-subcategories" class="btn btn-primary">Explore ${cat.subcategories.length} Subcategories →</a>
+      <a href="/index.html#what-we-offer" class="btn btn-secondary">← All Main Services</a>
     </div>`;
 
   if (theme.heroVariant === "cinema-stage" || theme.heroVariant === "sanctuary") {
@@ -1174,8 +1071,8 @@ function renderCategoryHero(cat, theme, totalCaps) {
           <h1 class="hero-title" style="font-size:clamp(2rem,4vw,3.05rem);">${esc(headline)}</h1>
           <p class="hero-desc" style="margin-inline:auto;max-width:680px;">${esc(subCopy)}</p>
           <div class="hero-cta-row" style="justify-content:center;">
-            <a href="/contact.html?category=${encodeURIComponent(cat.slug)}" class="btn btn-primary">Enquire About ${esc(cat.shortTitle)} →</a>
-            <a href="/industries.html" class="btn btn-secondary">← All 12 Categories</a>
+            <a href="#division-subcategories" class="btn btn-primary">Explore ${cat.subcategories.length} Subcategories →</a>
+            <a href="/index.html#what-we-offer" class="btn btn-secondary">← All Main Services</a>
           </div>
         </div>
 
@@ -1390,38 +1287,7 @@ CATEGORIES.forEach((cat, idx) => {
   });
 });
 
-fs.writeFileSync(
-  path.join(ROOT, "industries.html"),
-  renderDocument({
-    title: `What We Offer — Our Services | ${COMPANY.shortName}`,
-    description:
-      "Search and browse all 12 main business categories and 39 services across Scavex Ventures India Private Limited.",
-    canonicalPath: "/industries.html",
-    activePath: "/industries.html",
-    includeCatalogScript: true,
-    bodyHtml: `
-    <section class="section section-surface">
-      <div class="container">
-        <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <ol>
-            <li><a href="/index.html">Home</a></li>
-            <li aria-hidden="true">›</li>
-            <li aria-current="page">What We Offer</li>
-          </ol>
-        </nav>
-        ${renderArchHead({
-      index: "01–12",
-      kicker: "Our Services",
-      title: "What We Offer",
-      desc: "Search any capability or select a business division below to inspect every service and open its detailed page.",
-      actionLabel: "Enquire Now",
-      actionHref: "/contact.html",
-    })}
-        ${renderExplorerSection(false)}
-      </div>
-    </section>`,
-  })
-);
+try { fs.rmSync(path.join(ROOT, "industries.html"), { force: true }); } catch {}
 
 fs.writeFileSync(
   path.join(ROOT, "about.html"),
@@ -1451,7 +1317,7 @@ fs.writeFileSync(
             Incorporated on <strong>${esc(COMPANY.incorporationDate)}</strong>, ${esc(COMPANY.name)} unites structured corporate consulting, maritime engineering coordination, media production, spiritual services, public affairs, industrial trade, digital solutions, agriculture, infrastructure, environment, social upliftment, and wellness.
           </p>
           <div class="hero-cta-row">
-            <a href="/industries.html" class="btn btn-primary">Explore 12 Categories →</a>
+            <a href="/index.html#what-we-offer" class="btn btn-primary">Explore 12 Categories →</a>
             <a href="/contact.html" class="btn btn-secondary">Contact Leadership Desk</a>
           </div>
         </div>
@@ -1527,7 +1393,7 @@ fs.writeFileSync(
                 How All 12 Divisions &amp; 39 Categories Are Organised
               </h3>
             </div>
-            <a href="/industries.html" class="btn btn-primary btn-sm">Open Interactive Explorer →</a>
+            <a href="/index.html#what-we-offer" class="btn btn-primary btn-sm">Explore All Divisions →</a>
           </div>
           <div class="about-cluster-bars">
             ${[
@@ -1899,7 +1765,7 @@ fs.writeFileSync(
 
           <div class="founder-home-actions">
             <a href="/businesses/vedic-astrology.html" class="btn btn-gold">Consult on Astrology &amp; Vasthu →</a>
-            <a href="/industries.html" class="btn btn-primary">Explore 12 Divisions</a>
+            <a href="/index.html#what-we-offer" class="btn btn-primary">Explore 12 Divisions</a>
             <a href="/contact.html?category=general-corporate" class="btn btn-secondary">Contact Desk</a>
           </div>
         </div>
@@ -2023,7 +1889,7 @@ fs.writeFileSync(
               <div class="div-int-side">
                 <span class="sub-side-kicker">Related Platform</span>
                 <p class="sub-side-focus">12 Sectors · 39 Service Tracks</p>
-                <a href="/industries.html" class="btn btn-primary btn-sm">Explore Our Services →</a>
+                <a href="/index.html#what-we-offer" class="btn btn-primary btn-sm">Explore Our Services →</a>
               </div>
             </div>
             <div class="div-int-body" role="tabpanel" data-panel-idx="3" hidden>
@@ -2065,7 +1931,7 @@ fs.writeFileSync(
           <p class="cta-copy">Reach our registered headquarters in Udumalpet, Tamil Nadu for strategic consulting, maritime coordination, industrial trading, cinema partnerships, or institutional enquiries.</p>
           <div style="margin-top:24px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
             <a href="/contact.html?category=general-corporate" class="btn btn-primary">Send Corporate Enquiry →</a>
-            <a href="/industries.html" class="btn btn-secondary">Browse All 12 Divisions</a>
+            <a href="/index.html#what-we-offer" class="btn btn-secondary">Browse All 12 Divisions</a>
           </div>
         </div>
       </div>
@@ -2077,7 +1943,6 @@ const urls = [
   "/index.html",
   "/about.html",
   "/founder.html",
-  "/industries.html",
   "/initiatives.html",
   "/contact.html",
   "/privacy-policy.html",

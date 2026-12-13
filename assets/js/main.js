@@ -259,7 +259,7 @@
       });
 
       if (catEmptyMsg) catEmptyMsg.hidden = visibleCount > 0;
-      if (catCountStatus) catCountStatus.textContent = `Showing ${visibleCount} of ${cards.length}`;
+      if (catCountStatus) catCountStatus.textContent = `Showing ${visibleCount} of ${cards.length} Main Services`;
     };
 
     filterChips.forEach((chip) => {
@@ -453,8 +453,8 @@
               <h4 class="exp-sub-title">${idx + 1}. ${escapeHtml(sub.title)}</h4>
               <p class="exp-sub-desc">${escapeHtml(sub.summary)}</p>
               <div class="exp-sub-meta">
-                <span>${sub.capabilities.length} Key Services</span>
-                <span>See Details →</span>
+                <span>${sub.capabilities.length} Core Capabilities</span>
+                <span>Full Details →</span>
               </div>
             </div>
           </a>`
@@ -496,37 +496,14 @@
         <div class="exp-console-body">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
             <h4 style="font-size:0.74rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-primary);">
-              Services in ${escapeHtml(cat.shortTitle)} (${cat.subcategories.length})
+              Subcategories in ${escapeHtml(cat.shortTitle)} (${cat.subcategories.length})
             </h4>
           </div>
 
           <div class="exp-sub-grid">
             ${subTiles}
           </div>
-
-          <div class="exp-activities-box">
-            <button type="button" id="exp-act-toggle" class="exp-act-toggle-btn" aria-expanded="${isDesktop ? "true" : "false"}" aria-controls="exp-act-pills">
-              <span>All Services in ${escapeHtml(cat.shortTitle)} (${allCapabilities.length})</span>
-              <span aria-hidden="true">${isDesktop ? "" : "▾"}</span>
-            </button>
-            <div id="exp-act-pills" class="exp-act-pills" ${isDesktop ? "" : "hidden"}>
-              ${capPills}
-            </div>
-          </div>
         </div>`;
-
-      const actToggleBtn = document.getElementById("exp-act-toggle");
-      const actPillsBox = document.getElementById("exp-act-pills");
-      if (actToggleBtn && actPillsBox) {
-        actToggleBtn.addEventListener("click", () => {
-          if (window.innerWidth >= 960) return;
-          const expanded = actToggleBtn.getAttribute("aria-expanded") === "true";
-          actToggleBtn.setAttribute("aria-expanded", String(!expanded));
-          actPillsBox.hidden = expanded;
-          const arrow = actToggleBtn.querySelector("span[aria-hidden]");
-          if (arrow) arrow.textContent = expanded ? "▾" : "▴";
-        });
-      }
     }
 
     function renderSearch(q) {
@@ -673,17 +650,7 @@
     renderActiveCategory(false);
   }
 
-  if (explorerRoot) {
-    if (Array.isArray(window.SCAVEX_CATEGORIES)) {
-      initExplorer(window.SCAVEX_CATEGORIES);
-    } else {
-      import("./catalog-data.js").then(() => {
-        if (Array.isArray(window.SCAVEX_CATEGORIES)) {
-          initExplorer(window.SCAVEX_CATEGORIES);
-        }
-      });
-    }
-  }
+  /* 07. Page-by-Page Digital Book Reader (Level 3 Full-Detail Subcategory Pages) */
 
   /* 08. Contact Form Validation & Submission (/contact.html) */
   const contactForm = document.getElementById("scavex-contact-form");
@@ -990,6 +957,8 @@
     ".alt-bands-stack",
     ".div-themed-scope .categories-grid",
     ".div-showcase-strip",
+    ".sub-creative-slider",
+    ".viz-visible-slider",
   ];
   const tabStripSelectors = [
     ".exp-tabs-rail",
@@ -1147,7 +1116,8 @@
 
     const ctrl = document.createElement("div");
     ctrl.className = "ux-faq-controls";
-    ctrl.innerHTML = `<span>${items.length} Questions</span><button type="button" class="ux-faq-toggle-all">Expand All</button>`;
+    const initiallyAllOpen = items.every((d) => d.open);
+    ctrl.innerHTML = `<span>${items.length} Questions</span><button type="button" class="ux-faq-toggle-all">${initiallyAllOpen ? "Collapse All" : "Expand All"}</button>`;
     stack.insertAdjacentElement("beforebegin", ctrl);
 
     const toggleAllBtn = ctrl.querySelector(".ux-faq-toggle-all");
@@ -1165,11 +1135,46 @@
     items.forEach((d) => d.addEventListener("toggle", updateLabel));
   });
 
-  /* Quick Section Jump Bar on Content-Rich Pages (Homepage, Founder, Divisions, Categories) */
+  /* 07B. Smooth Scroll-Spy Navigation for Complete Scrollable Subcategory Pages */
+  const spyLinks = Array.from(document.querySelectorAll("[data-scroll-spy]"));
+  if (spyLinks.length > 0) {
+    const spySections = spyLinks
+      .map((a) => ({ link: a, sec: document.getElementById(a.getAttribute("data-scroll-spy")) }))
+      .filter((item) => item.sec);
+
+    spyLinks.forEach((a) => {
+      a.addEventListener("click", (ev) => {
+        const targetId = a.getAttribute("data-scroll-spy");
+        const targetEl = targetId ? document.getElementById(targetId) : null;
+        if (!targetEl) return;
+        ev.preventDefault();
+        const top = targetEl.getBoundingClientRect().top + window.scrollY - 134;
+        window.scrollTo({ top: Math.max(0, top), behavior: reducedMotion ? "auto" : "smooth" });
+        spyLinks.forEach((x) => x.classList.toggle("is-active", x === a));
+      });
+    });
+
+    const syncScrollSpy = () => {
+      const marker = window.scrollY + 185;
+      let activeItem = spySections[0];
+      for (const item of spySections) {
+        if (item.sec.offsetTop <= marker) activeItem = item;
+      }
+      if (activeItem) {
+        spyLinks.forEach((x) => x.classList.toggle("is-active", x === activeItem.link));
+      }
+    };
+
+    window.addEventListener("scroll", syncScrollSpy, { passive: true });
+    syncScrollSpy();
+  }
+
+  /* Quick Section Jump Bar on Content-Rich Pages (Homepage, Founder, Initiatives — skip on division/service pages that already render .div-jump-bar) */
   const heroEl = document.querySelector(".sub-hero, .div-hero-shell, .hero-light-modern");
+  const hasDivJumpBar = Boolean(document.querySelector(".div-jump-bar"));
   const sectionHeads = Array.from(document.querySelectorAll("section .scavex-pill-title"))
     .filter((h) => h.closest("footer") === null);
-  if (heroEl && sectionHeads.length >= 4) {
+  if (heroEl && !hasDivJumpBar && sectionHeads.length >= 4) {
     const tocWrap = document.createElement("nav");
     tocWrap.className = "ux-toc-bar-wrap";
     tocWrap.setAttribute("aria-label", "Quick page sections");
@@ -1270,7 +1275,7 @@
     }
     const items = [
       { group: "Corporate Pages", type: "Our Group", title: "Home — Scavex Ventures India Pvt Ltd", desc: "Diversified Indian corporate group connecting twelve industries.", img: relUrl("assets/images/scavex-emblem.jpg"), href: relUrl("index.html"), keys: "home group overview" },
-      { group: "Corporate Pages", type: "What We Offer", title: "Our Services — Complete Directory", desc: "Browse all 12 divisions and 39 specialised services.", img: relUrl("assets/images/divisions/consulting.jpg"), href: relUrl("industries.html"), keys: "industries our services what we offer divisions categories" },
+      { group: "Corporate Pages", type: "What We Offer", title: "Our Services — 12 Main Categories", desc: "Explore all 12 core business divisions across Scavex Ventures.", img: relUrl("assets/images/divisions/consulting.jpg"), href: relUrl("index.html#what-we-offer"), keys: "industries our services what we offer divisions categories main" },
       { group: "Corporate Pages", type: "Leadership", title: "Mr. P. SenthilBalaji — Founder & Managing Director", desc: "Naval Architecture engineering lineage and Vedic Astrology platform.", img: relUrl("assets/images/founder-senthilbalaji.jpg"), href: relUrl("founder.html"), keys: "founder managing director astrologer naval architect senthilbalaji" },
       { group: "Corporate Pages", type: "Company", title: "About Scavex Ventures", desc: "Corporate background, governance philosophy, mission & vision.", img: relUrl("assets/images/about-corporate.jpg"), href: relUrl("about.html"), keys: "about company profile mission vision background" },
       { group: "Corporate Pages", type: "Ecosystem", title: "Initiatives & Brands — Scavex Uplift & Josiyar.in", desc: "Social welfare initiatives and digital spiritual platform.", img: relUrl("assets/images/divisions/social.jpg"), href: relUrl("initiatives.html"), keys: "initiatives uplift foundation josiyar" },
@@ -1382,7 +1387,7 @@
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       <span>Search</span>
     </button>
-    <a href="${escHtml(relUrl("industries.html"))}" class="ux-dock-btn">
+    <a href="${escHtml(relUrl("index.html#what-we-offer"))}" class="ux-dock-btn">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
       <span>Services</span>
     </a>
@@ -1421,9 +1426,9 @@
 
   const deskTopBtn = deskFloat.querySelector("[data-ux-scroll-top]");
   const syncFloatVisibility = () => {
-    const show = window.scrollY > 240;
-    mobDock.classList.toggle("is-visible", show);
-    if (deskTopBtn) deskTopBtn.classList.toggle("is-visible", show);
+    const showTop = window.scrollY > 240;
+    mobDock.classList.add("is-visible");
+    if (deskTopBtn) deskTopBtn.classList.toggle("is-visible", showTop);
   };
   window.addEventListener("scroll", syncFloatVisibility, { passive: true });
   syncFloatVisibility();

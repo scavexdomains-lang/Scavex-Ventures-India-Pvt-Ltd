@@ -7,18 +7,28 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/industries",
+      "destination": "/index.html#what-we-offer",
+      "permanent": true
+    },
+    {
+      "source": "/industries.html",
+      "destination": "/index.html#what-we-offer",
+      "permanent": true
+    },
+    {
       "source": "/businesses",
-      "destination": "/industries.html",
+      "destination": "/index.html#what-we-offer",
       "permanent": false
     },
     {
       "source": "/businesses/",
-      "destination": "/industries.html",
+      "destination": "/index.html#what-we-offer",
       "permanent": false
     },
     {
       "source": "/businesses/index.html",
-      "destination": "/industries.html",
+      "destination": "/index.html#what-we-offer",
       "permanent": false
     }
   ],

@@ -42,9 +42,9 @@ function scavexStaticAssetsPlugin() {
     name: "scavex-static-assets",
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
-        if (req.url === "/businesses" || req.url === "/businesses/" || req.url === "/businesses/index.html") {
+        if (req.url === "/industries" || req.url === "/industries.html" || req.url === "/businesses" || req.url === "/businesses/" || req.url === "/businesses/index.html") {
           res.statusCode = 301;
-          res.setHeader("Location", "/industries.html");
+          res.setHeader("Location", "/index.html#what-we-offer");
           res.end();
           return;
         }

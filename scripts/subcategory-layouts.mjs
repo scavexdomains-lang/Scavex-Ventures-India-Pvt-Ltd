@@ -112,7 +112,7 @@ function renderBreadcrumb(cat, sub) {
   <nav class="sub-breadcrumb" aria-label="Breadcrumb">
     <a href="/">Home</a>
     <span aria-hidden="true">/</span>
-    <a href="/industries.html">Our Services</a>
+    <a href="/index.html#what-we-offer">Our Services</a>
     <span aria-hidden="true">/</span>
     <a href="/businesses/${esc(cat.slug)}.html">${esc(cat.shortTitle)}</a>
     <span aria-hidden="true">/</span>
@@ -509,40 +509,28 @@ function renderSubInteractiveModule(cat, sub, bp) {
     ];
 
     return `
-    <div class="div-interactive-panel sub-interactive-widget reveal" data-interactive-tabs>
+    <div class="div-interactive-panel sub-interactive-widget reveal">
       <div class="div-int-head">
         <div>
-          <span class="eyebrow-pill"><span class="eyebrow-dot"></span>Execution Phase Explorer</span>
-          <h3>Step Through How ${esc(label)} Coordination Works</h3>
+          <span class="eyebrow-pill"><span class="eyebrow-dot"></span>Execution Phase Roadmap</span>
+          <h3>Step-by-Step How ${esc(label)} Coordination Works</h3>
         </div>
-        <span class="sub-widget-badge">4 Interactive Stages</span>
+        <span class="sub-widget-badge">${phases.length} Sequential Phases</span>
       </div>
-      <div class="div-int-tabs" role="tablist" aria-label="${esc(label)} stages">
+      <div class="sub-creative-slider">
         ${phases
           .map(
             (p, idx) => `
-          <button type="button" class="div-int-tab" role="tab" aria-selected="${idx === 0 ? "true" : "false"}" data-tab-idx="${idx}">
-            <span>${esc(p.title)}</span>
-          </button>`
-          )
-          .join("")}
-      </div>
-      <div class="div-int-panels" aria-live="polite">
-        ${phases
-          .map(
-            (p, idx) => `
-          <div class="div-int-body" role="tabpanel" data-panel-idx="${idx}" ${idx === 0 ? "" : "hidden"}>
-            <div class="div-int-content">
-              <span class="sub-panel-kicker">Stage 0${idx + 1} Overview</span>
-              <h4>${esc(p.title)}</h4>
-              <p>${esc(p.detail)}</p>
+          <article class="sub-slider-card">
+            <span class="sub-panel-kicker">Stage 0${idx + 1}</span>
+            <h4>${esc(p.title)}</h4>
+            <p>${esc(p.detail)}</p>
+            <div class="sub-slider-focus">
+              <small>Representative Scope</small>
+              <strong>${esc(p.focus)}</strong>
             </div>
-            <div class="div-int-side">
-              <span class="sub-side-kicker">Representative Scope</span>
-              <p class="sub-side-focus">${esc(p.focus)}</p>
-              <a href="${enquiryBase}&subject=${encodeURIComponent(p.title)}" class="btn btn-primary btn-sm">Discuss This Stage →</a>
-            </div>
-          </div>`
+            <a href="${enquiryBase}&subject=${encodeURIComponent(p.title)}" class="folio-cta-pill" style="margin-top:12px;">Discuss This Stage →</a>
+          </article>`
           )
           .join("")}
       </div>
@@ -552,42 +540,29 @@ function renderSubInteractiveModule(cat, sub, bp) {
   if (bp.interactiveMode === "scenario-matcher") {
     const scenarios = apps.length > 0 ? apps : caps.slice(0, 4);
     return `
-    <div class="div-interactive-panel sub-interactive-widget reveal" data-interactive-tabs>
+    <div class="div-interactive-panel sub-interactive-widget reveal">
       <div class="div-int-head">
         <div>
-          <span class="eyebrow-pill"><span class="eyebrow-dot"></span>Application Scenario Matcher</span>
-          <h3>Select Your Industry Context to View Relevant Support</h3>
+          <span class="eyebrow-pill"><span class="eyebrow-dot"></span>Industry Scenario Guide</span>
+          <h3>How ${esc(label)} Applies Across Industry Contexts</h3>
         </div>
         <span class="sub-widget-badge">${scenarios.length} Scenarios</span>
       </div>
-      <div class="div-int-tabs" role="tablist" aria-label="${esc(label)} application contexts">
+      <div class="sub-creative-slider">
         ${scenarios
           .map(
             (sc, idx) => `
-          <button type="button" class="div-int-tab" role="tab" aria-selected="${idx === 0 ? "true" : "false"}" data-tab-idx="${idx}">
-            <span>0${idx + 1}</span>
-            <span>${esc(sc)}</span>
-          </button>`
-          )
-          .join("")}
-      </div>
-      <div class="div-int-panels" aria-live="polite">
-        ${scenarios
-          .map(
-            (sc, idx) => `
-          <div class="div-int-body" role="tabpanel" data-panel-idx="${idx}" ${idx === 0 ? "" : "hidden"}>
-            <div class="div-int-content">
-              <span class="sub-panel-kicker">Matched Industry Application</span>
-              <h4>${esc(sc)}</h4>
-              <p>${esc(sub.whatScavexOffers)}</p>
-              <p class="sub-panel-subnote"><strong>Relevance:</strong> ${esc(bp.whyMatters)}</p>
+          <article class="sub-slider-card">
+            <span class="sub-panel-kicker">Context 0${idx + 1}</span>
+            <h4>${esc(sc)}</h4>
+            <p>${esc(sub.whatScavexOffers)}</p>
+            <p class="sub-slider-note"><strong>Business Value:</strong> ${esc(bp.whyMatters)}</p>
+            <div class="sub-slider-focus">
+              <small>Paired Capability</small>
+              <strong>${esc(caps[idx % Math.max(caps.length, 1)] || sub.title)}</strong>
             </div>
-            <div class="div-int-side">
-              <span class="sub-side-kicker">Paired Capability</span>
-              <p class="sub-side-focus">${esc(caps[idx % caps.length] || sub.title)}</p>
-              <a href="${enquiryBase}&subject=${encodeURIComponent(sc)}" class="btn btn-primary btn-sm">Enquire for ${esc(sc)} →</a>
-            </div>
-          </div>`
+            <a href="${enquiryBase}&subject=${encodeURIComponent(sc)}" class="folio-cta-pill" style="margin-top:12px;">Enquire for ${esc(sc)} →</a>
+          </article>`
           )
           .join("")}
       </div>
@@ -600,12 +575,12 @@ function renderSubInteractiveModule(cat, sub, bp) {
     <div class="div-interactive-panel sub-checklist-panel reveal" data-checklist-group data-base-href="${enquiryBase}">
       <div class="div-int-head">
         <div>
-          <span class="eyebrow-pill"><span class="eyebrow-dot"></span>Interactive Scope Selector</span>
-          <h3>Tick the Priority Items Relevant to Your Requirement</h3>
+          <span class="eyebrow-pill"><span class="eyebrow-dot"></span>Included Scope Workstreams</span>
+          <h3>Review Available Workstreams Under ${esc(label)}</h3>
         </div>
         <span class="sub-widget-badge" data-checklist-count>0 of ${checklistItems.length} selected</span>
       </div>
-      <p class="sub-checklist-lead">Select the workstreams you wish to evaluate before contacting our team for ${esc(label)} coordination.</p>
+      <p class="sub-checklist-lead">All ${checklistItems.length} core workstreams are listed below. Optionally tap any items you wish to include before clicking Enquire.</p>
       <div class="sub-checklist-grid">
         ${checklistItems
           .map(
@@ -621,51 +596,38 @@ function renderSubInteractiveModule(cat, sub, bp) {
           .join("")}
       </div>
       <div class="sub-checklist-footer">
-        <p data-checklist-summary>Select one or more items above to prepare a tailored enquiry note.</p>
+        <p data-checklist-summary>Ready to discuss any combination of these workstreams with our team.</p>
         <a href="${enquiryBase}" class="btn btn-primary btn-sm" data-checklist-cta>${esc(bp.ctaLabel)} →</a>
       </div>
     </div>`;
   }
 
-  /* Default interactiveMode: "capability-tabs" */
+  /* Default: Always-Visible Workstream Deep-Dive Cards Slider */
   const tabCaps = caps.slice(0, 6);
   return `
-  <div class="div-interactive-panel sub-interactive-widget reveal" data-interactive-tabs>
+  <div class="div-interactive-panel sub-interactive-widget reveal">
     <div class="div-int-head">
       <div>
-        <span class="eyebrow-pill"><span class="eyebrow-dot"></span>Capability Deep-Dive</span>
-        <h3>Inspect Individual Workstreams Under ${esc(label)}</h3>
+        <span class="eyebrow-pill"><span class="eyebrow-dot"></span>Workstream Deep-Dive</span>
+        <h3>Complete Scope Breakdown Under ${esc(label)}</h3>
       </div>
       <span class="sub-widget-badge">${tabCaps.length} Capabilities</span>
     </div>
-    <div class="div-int-tabs" role="tablist" aria-label="${esc(label)} capabilities">
+    <div class="sub-creative-slider">
       ${tabCaps
         .map(
           (cap, idx) => `
-        <button type="button" class="div-int-tab" role="tab" aria-selected="${idx === 0 ? "true" : "false"}" data-tab-idx="${idx}">
-          <span>0${idx + 1}</span>
-          <span>${esc(cap)}</span>
-        </button>`
-        )
-        .join("")}
-    </div>
-    <div class="div-int-panels" aria-live="polite">
-      ${tabCaps
-        .map(
-          (cap, idx) => `
-        <div class="div-int-body" role="tabpanel" data-panel-idx="${idx}" ${idx === 0 ? "" : "hidden"}>
-          <div class="div-int-content">
-            <span class="sub-panel-kicker">Capability 0${idx + 1}</span>
-            <h4>${esc(cap)}</h4>
-            <p>${esc(bp.approach)}</p>
-            <p class="sub-panel-subnote"><strong>Commercial Application:</strong> ${esc(apps[idx % Math.max(apps.length, 1)] || bp.opportunities)}</p>
+        <article class="sub-slider-card">
+          <span class="sub-panel-kicker">Capability 0${idx + 1}</span>
+          <h4>${esc(cap)}</h4>
+          <p>${esc(bp.approach)}</p>
+          <p class="sub-slider-note"><strong>Application:</strong> ${esc(apps[idx % Math.max(apps.length, 1)] || bp.opportunities)}</p>
+          <div class="sub-slider-focus">
+            <small>Designed For</small>
+            <strong>${esc(bp.targetAudience)}</strong>
           </div>
-          <div class="div-int-side">
-            <span class="sub-side-kicker">Target Stakeholders</span>
-            <p class="sub-side-focus">${esc(bp.targetAudience)}</p>
-            <a href="${enquiryBase}&subject=${encodeURIComponent(cap)}" class="btn btn-primary btn-sm">Request ${esc(cap)} Brief →</a>
-          </div>
-        </div>`
+          <a href="${enquiryBase}&subject=${encodeURIComponent(cap)}" class="folio-cta-pill" style="margin-top:12px;">Request Brief →</a>
+        </article>`
         )
         .join("")}
     </div>
@@ -769,7 +731,7 @@ function renderApplicationsSection({ cat, sub, bp, helpers }) {
     <div class="container">
       ${helpers.renderBracketHead({
         title: `Commercial Applications & Opportunities`,
-        href: `/industries.html`,
+        href: `/index.html#what-we-offer`,
         icon: cat.icon,
       })}
       <div class="sub-apps-grid">
@@ -919,7 +881,7 @@ function renderFaqSection({ cat, sub, bp, helpers }) {
         ${faqs
           .map(
             (f) => `
-          <details class="faq-item">
+          <details class="faq-item" open>
             <summary class="faq-question">
               <span>${esc(f.q)}</span>
               <span class="faq-icon" aria-hidden="true">+</span>
@@ -956,34 +918,6 @@ export function composeSubcategoryPage({ cat, sub, subIdx, theme, helpers }) {
     .filter((c) => c.slug !== cat.slug)
     .slice(subIdx % 6, (subIdx % 6) + 3);
 
-  const sectionRenderers = {
-    story: renderStorySection,
-    interactive: renderInteractiveSection,
-    capabilities: renderCapabilitiesSection,
-    applications: renderApplicationsSection,
-    approach: renderApproachSection,
-    gallery: renderGallerySection,
-    faq: renderFaqSection,
-  };
-
-  const bodySectionsList = bp.sectionOrder
-    .map((key) => {
-      const fn = sectionRenderers[key];
-      return fn ? fn({ cat, sub, bp, theme, helpers }) : "";
-    })
-    .filter(Boolean);
-
-  const visualInsertIdx = Math.min(subIdx % 2 === 0 ? 1 : 2, bodySectionsList.length);
-  bodySectionsList.splice(visualInsertIdx, 0, renderVisualInsightSection({ cat, sub }));
-
-  if (!bp.sectionOrder.includes("gallery")) {
-    const faqIdx = bp.sectionOrder.indexOf("faq");
-    const targetIdx = faqIdx >= 0 ? Math.min(bodySectionsList.length - 1, faqIdx + 1) : bodySectionsList.length;
-    bodySectionsList.splice(targetIdx, 0, renderGallerySection({ cat, sub, theme, helpers }));
-  }
-
-  const bodySections = bodySectionsList.join("");
-
   const showSpotlight =
     helpers.renderSpecialSpotlight &&
     ["vedic-astrology", "josiyar-in-platform", "scavex-uplift-india-foundation", "ship-design", "ship-construction-supervision"].includes(sub.slug);
@@ -992,93 +926,168 @@ export function composeSubcategoryPage({ cat, sub, subIdx, theme, helpers }) {
   const activeDisclaimer = sub.disclaimer || cat.disclaimer;
   const enquiryHref = `/contact.html?category=${encodeURIComponent(cat.slug)}&subcategory=${encodeURIComponent(sub.slug)}`;
 
+  const scrollSections = [
+    {
+      id: "sec-overview",
+      num: "01",
+      shortLabel: "Overview",
+      title: `Service Overview — ${subLabel(sub)}`,
+      html: renderStorySection({ cat, sub, bp, theme, helpers }) + spotlight,
+    },
+    {
+      id: "sec-capabilities",
+      num: "02",
+      shortLabel: "Capabilities",
+      title: `Full Capabilities & Delivery Workstreams`,
+      html: renderCapabilitiesSection({ cat, sub, bp, theme, helpers }) + renderInteractiveSection({ cat, sub, bp, theme, helpers }),
+    },
+    {
+      id: "sec-visuals",
+      num: "03",
+      shortLabel: "Visuals & Process",
+      title: `Industry Visuals & Execution Progression`,
+      html: renderVisualInsightSection({ cat, sub }) + renderApproachSection({ cat, sub, bp, theme, helpers }),
+    },
+    {
+      id: "sec-applications",
+      num: "04",
+      shortLabel: "Applications",
+      title: `Commercial Applications & Industry Showcase`,
+      html: renderApplicationsSection({ cat, sub, bp, theme, helpers }) + renderGallerySection({ cat, sub, theme, helpers }),
+    },
+    {
+      id: "sec-faq",
+      num: "05",
+      shortLabel: "FAQs & Related",
+      title: `Frequently Asked Questions, Related Services & Consultation`,
+      html: `
+        ${renderFaqSection({ cat, sub, bp, theme, helpers })}
+        <section class="section">
+          <div class="container">
+            <div class="cta-banner reveal">
+              <span class="eyebrow-pill" style="background:#fff;">Division ${esc(cat.number)} · ${esc(subLabel(sub))}</span>
+              <h2 class="cta-title" style="margin-top:14px;">Discuss ${esc(sub.title)} With Our Team</h2>
+              <p class="cta-copy">${esc(bp.promotionalMessage)}</p>
+              <div style="margin-top:26px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px;">
+                <a href="${enquiryHref}" class="btn btn-primary">${esc(bp.ctaLabel)} →</a>
+                <a href="/businesses/${esc(cat.slug)}.html" class="btn btn-secondary">All ${esc(cat.shortTitle)} Subcategories</a>
+              </div>
+            </div>
+          </div>
+        </section>
+        ${
+          siblings.length > 0
+            ? `<section class="section section-surface">
+                <div class="container">
+                  ${helpers.renderBracketHead({
+                    title: `More Within ${cat.shortTitle}`,
+                    href: `/businesses/${esc(cat.slug)}.html`,
+                    icon: cat.icon,
+                  })}
+                  <div class="categories-grid" style="grid-template-columns:repeat(auto-fill,minmax(265px,1fr));">
+                    ${siblings
+                      .map(
+                        (rel) => `
+                      <article class="service-card reveal">
+                        <a href="/businesses/${esc(rel.slug)}.html" class="service-card-banner">
+                          <img src="${esc(rel.image)}" alt="${esc(rel.imageAlt)}" loading="lazy" />
+                        </a>
+                        <div class="service-card-body">
+                          <span class="card-meta">${esc(cat.shortTitle)}</span>
+                          <h3 class="card-title"><a href="/businesses/${esc(rel.slug)}.html">${esc(rel.title)}</a></h3>
+                          <p class="card-desc">${esc(rel.summary)}</p>
+                          <div class="service-card-footer">
+                            <a href="/businesses/${esc(rel.slug)}.html" class="card-link-cta">View Full Details <span aria-hidden="true">→</span></a>
+                          </div>
+                        </div>
+                      </article>`
+                      )
+                      .join("")}
+                  </div>
+                </div>
+              </section>`
+            : ""
+        }
+        ${
+          crossDivisions.length > 0
+            ? `<section class="section">
+                <div class="container">
+                  ${helpers.renderBracketHead({ title: `Related Scavex Divisions`, href: `/index.html#what-we-offer`, icon: "briefcase" })}
+                  <div class="synergy-grid reveal">
+                    ${crossDivisions
+                      .map(
+                        (c) => `
+                      <a href="/businesses/${esc(c.slug)}.html" class="synergy-card">
+                        <span style="font-size:0.72rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--scavex-green-dark);">Division ${esc(c.number)}</span>
+                        <h4 style="margin-top:6px;font-family:var(--font-display);font-size:1.02rem;font-weight:700;color:var(--ink-primary);">${esc(c.title)}</h4>
+                        <p style="margin-top:6px;font-size:0.86rem;color:var(--ink-muted);line-height:1.5;">${esc(c.summary)}</p>
+                        <span style="display:inline-flex;margin-top:12px;font-size:0.8rem;font-weight:700;color:var(--scavex-green-accessible);">View Subcategories →</span>
+                      </a>`
+                      )
+                      .join("")}
+                  </div>
+                </div>
+              </section>`
+            : ""
+        }`,
+    },
+  ];
+
+  const sectionsHtml = scrollSections
+    .map(
+      (sec) => `
+      <div id="${sec.id}" class="sub-scroll-chapter" data-scroll-sec="${sec.id}">
+        <div class="container">
+          <div class="book-page-headbar">
+            <span class="book-folio-stamp">SECTION ${sec.num} OF 05 · ${esc(cat.shortTitle.toUpperCase())}</span>
+            <span class="book-folio-chapter">${esc(sec.title)}</span>
+          </div>
+        </div>
+        <div class="book-page-body">
+          ${sec.html}
+        </div>
+      </div>`
+    )
+    .join("");
+
   return `
   <div class="div-themed-scope ${esc(bp.motionStyle)} graphic-${esc(bp.graphicElement)}"
        style="--div-accent:${esc(vars.accent)};--div-soft:${esc(vars.accentSoft)};--div-accent-soft:${esc(vars.accentSoft)};--div-border:${esc(vars.accentBorder)};--div-accent-border:${esc(vars.accentBorder)};--div-tint:${esc(vars.accentTint)};--div-accent-tint:${esc(vars.accentTint)};--div-badge:${esc(vars.badgeText)};">
 
     ${renderHeroByArchetype({ cat, sub, sibling: partnerSibling, bp, theme })}
 
-    ${bodySections}
-
-    ${spotlight}
-
-    <section class="section">
-      <div class="container">
-        <div class="cta-banner reveal">
-          <span class="eyebrow-pill" style="background:#fff;">Division ${esc(cat.number)} · ${esc(subLabel(sub))}</span>
-          <h2 class="cta-title" style="margin-top:14px;">Discuss ${esc(sub.title)} With Our Team</h2>
-          <p class="cta-copy">${esc(bp.promotionalMessage)}</p>
-          <div style="margin-top:26px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px;">
-            <a href="${enquiryHref}" class="btn btn-primary">${esc(bp.ctaLabel)} →</a>
-            <a href="/businesses/${esc(cat.slug)}.html" class="btn btn-secondary">All ${esc(cat.shortTitle)} Categories</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    ${siblings.length > 0 ? `
-    <section class="section section-surface">
-      <div class="container">
-        ${helpers.renderBracketHead({
-          title: `More Within ${cat.shortTitle}`,
-          href: `/businesses/${esc(cat.slug)}.html`,
-          icon: cat.icon,
-        })}
-        <div class="categories-grid" style="grid-template-columns:repeat(auto-fill,minmax(265px,1fr));">
-          ${siblings
+    <nav class="div-jump-bar book-reader-nav" aria-label="${esc(subLabel(sub))} sections">
+      <div class="container div-jump-inner">
+        <div class="div-jump-links" role="navigation" aria-label="Jump to sections">
+          ${scrollSections
             .map(
-              (rel) => `
-            <article class="service-card reveal">
-              <a href="/businesses/${esc(rel.slug)}.html" class="service-card-banner">
-                <img src="${esc(rel.image)}" alt="${esc(rel.imageAlt)}" loading="lazy" />
-              </a>
-              <div class="service-card-body">
-                <span class="card-meta">${esc(cat.shortTitle)}</span>
-                <h3 class="card-title"><a href="/businesses/${esc(rel.slug)}.html">${esc(rel.title)}</a></h3>
-                <p class="card-desc">${esc(rel.summary)}</p>
-                <div class="service-card-footer">
-                  <a href="/businesses/${esc(rel.slug)}.html" class="card-link-cta">Explore Category <span aria-hidden="true">→</span></a>
-                </div>
-              </div>
-            </article>`
-            )
-            .join("")}
-        </div>
-      </div>
-    </section>` : ""}
-
-    ${crossDivisions.length > 0 ? `
-    <section class="section">
-      <div class="container">
-        ${helpers.renderBracketHead({ title: `Related Scavex Divisions`, href: `/industries.html`, icon: "briefcase" })}
-        <div class="synergy-grid reveal">
-          ${crossDivisions
-            .map(
-              (c) => `
-            <a href="/businesses/${esc(c.slug)}.html" class="synergy-card">
-              <span style="font-size:0.72rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--scavex-green-dark);">Division ${esc(c.number)}</span>
-              <h4 style="margin-top:6px;font-family:var(--font-display);font-size:1.02rem;font-weight:800;color:var(--ink-primary);">${esc(c.title)}</h4>
-              <p style="margin-top:6px;font-size:0.86rem;color:var(--ink-muted);line-height:1.5;">${esc(c.summary)}</p>
-              <span style="display:inline-flex;margin-top:12px;font-size:0.8rem;font-weight:700;color:var(--scavex-green-accessible);">Explore Division →</span>
+              (sec, idx) => `
+            <a href="#${sec.id}" class="div-jump-pill ${idx === 0 ? "is-active" : ""}" data-scroll-spy="${sec.id}">
+              ${sec.num}. ${esc(sec.shortLabel)}
             </a>`
             )
             .join("")}
         </div>
+        <a href="${enquiryHref}" class="div-jump-pill is-cta">Enquire →</a>
       </div>
-    </section>` : ""}
+    </nav>
 
-    <section class="section-tight" style="padding-top:10px;padding-bottom:34px;">
+    <div id="book-compendium-root" class="book-compendium">
+      ${sectionsHtml}
+    </div>
+
+    <section class="section-tight" style="padding-top:16px;padding-bottom:34px;">
       <div class="container">
-        <nav class="sub-prev-next-bar reveal" aria-label="Category sequence navigation">
+        <nav class="sub-prev-next-bar reveal" aria-label="Subcategory sequence navigation">
           ${prevSub
-            ? `<a href="/businesses/${esc(prevSub.slug)}.html" class="sub-nav-card"><span class="sub-nav-dir">← Previous</span><strong>${esc(subLabel(prevSub))}</strong></a>`
-            : `<a href="/businesses/${esc(cat.slug)}.html" class="sub-nav-card"><span class="sub-nav-dir">← Division</span><strong>${esc(cat.shortTitle)} Overview</strong></a>`}
+            ? `<a href="/businesses/${esc(prevSub.slug)}.html" class="sub-nav-card"><span class="sub-nav-dir">← Previous Subcategory</span><strong>${esc(subLabel(prevSub))}</strong></a>`
+            : `<a href="/businesses/${esc(cat.slug)}.html" class="sub-nav-card"><span class="sub-nav-dir">← Parent Division</span><strong>${esc(cat.shortTitle)} Subcategories</strong></a>`}
           <a href="/businesses/${esc(cat.slug)}.html" class="sub-nav-center">
-            <span>Parent Division ${esc(cat.number)}</span>
+            <span>Chapter ${esc(cat.number)} · Page ${subIdx + 1} of ${cat.subcategories.length}</span>
             <strong>${esc(cat.title)}</strong>
           </a>
           ${nextSub
-            ? `<a href="/businesses/${esc(nextSub.slug)}.html" class="sub-nav-card" style="text-align:right;"><span class="sub-nav-dir">Next →</span><strong>${esc(subLabel(nextSub))}</strong></a>`
+            ? `<a href="/businesses/${esc(nextSub.slug)}.html" class="sub-nav-card" style="text-align:right;"><span class="sub-nav-dir">Next Subcategory →</span><strong>${esc(subLabel(nextSub))}</strong></a>`
             : `<a href="${enquiryHref}" class="sub-nav-card" style="text-align:right;"><span class="sub-nav-dir">Next Step →</span><strong>Request Consultation</strong></a>`}
         </nav>
 

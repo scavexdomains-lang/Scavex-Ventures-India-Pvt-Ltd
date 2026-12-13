@@ -63,24 +63,17 @@ function renderBarGraphWidget({ kicker, title, subtitle, simpleExplain, bars, no
         </svg>
       </div>
 
-      <div class="viz-legend-col" data-interactive-tabs>
-        <div class="viz-mini-tabs" role="tablist" aria-label="${esc(title)} points">
+      <div class="viz-legend-col">
+        <div class="viz-visible-list">
           ${bars
             .map(
               (b, idx) => `
-            <button type="button" class="viz-mini-tab" role="tab" aria-selected="${idx === 0 ? "true" : "false"}" data-tab-idx="${idx}">
-              <span>${esc(b.label)}</span>
-              <strong>${esc(b.badge || `${b.value}%`)}</strong>
-            </button>`
-            )
-            .join("")}
-        </div>
-        <div class="viz-mini-panels">
-          ${bars
-            .map(
-              (b, idx) => `
-            <div class="viz-mini-panel" role="tabpanel" data-panel-idx="${idx}" ${idx === 0 ? "" : "hidden"}>
-              <strong>${esc(b.label)}</strong>
+            <div class="viz-visible-item">
+              <div class="viz-visible-top">
+                <span class="viz-visible-idx">0${idx + 1}</span>
+                <strong>${esc(b.label)}</strong>
+                <span class="viz-visible-badge">${esc(b.badge || `${b.value}%`)}</span>
+              </div>
               <p>${esc(b.detail)}</p>
             </div>`
             )
@@ -157,24 +150,17 @@ function renderCurveGraphWidget({ kicker, title, subtitle, simpleExplain, points
         </svg>
       </div>
 
-      <div class="viz-legend-col" data-interactive-tabs>
-        <div class="viz-mini-tabs" role="tablist" aria-label="${esc(title)} stages">
+      <div class="viz-legend-col">
+        <div class="viz-visible-list">
           ${coords
             .map(
               (c, idx) => `
-            <button type="button" class="viz-mini-tab" role="tab" aria-selected="${idx === 0 ? "true" : "false"}" data-tab-idx="${idx}">
-              <span>Stage 0${idx + 1} · ${esc(c.label)}</span>
-              <strong>${esc(c.badge || "")}</strong>
-            </button>`
-            )
-            .join("")}
-        </div>
-        <div class="viz-mini-panels">
-          ${coords
-            .map(
-              (c, idx) => `
-            <div class="viz-mini-panel" role="tabpanel" data-panel-idx="${idx}" ${idx === 0 ? "" : "hidden"}>
-              <strong>${esc(c.label)}</strong>
+            <div class="viz-visible-item">
+              <div class="viz-visible-top">
+                <span class="viz-visible-idx">0${idx + 1}</span>
+                <strong>${esc(c.label)}</strong>
+                <span class="viz-visible-badge">${esc(c.badge || "")}</span>
+              </div>
               <p>${esc(c.detail)}</p>
             </div>`
             )
@@ -227,27 +213,17 @@ function renderDonutGraphWidget({ kicker, title, subtitle, simpleExplain, segmen
         </svg>
       </div>
 
-      <div class="viz-legend-col" data-interactive-tabs>
-        <div class="viz-mini-tabs" role="tablist" aria-label="${esc(title)} segments">
+      <div class="viz-legend-col">
+        <div class="viz-visible-list">
           ${segments
             .map(
-              (seg, idx) => `
-            <button type="button" class="viz-mini-tab" role="tab" aria-selected="${idx === 0 ? "true" : "false"}" data-tab-idx="${idx}">
-              <span style="display:inline-flex;align-items:center;gap:8px;">
-                <i style="width:10px;height:10px;border-radius:3px;background:${esc(seg.color)};display:inline-block;"></i>
-                ${esc(seg.label)}
-              </span>
-              <strong>${seg.weight}%</strong>
-            </button>`
-            )
-            .join("")}
-        </div>
-        <div class="viz-mini-panels">
-          ${segments
-            .map(
-              (seg, idx) => `
-            <div class="viz-mini-panel" role="tabpanel" data-panel-idx="${idx}" ${idx === 0 ? "" : "hidden"}>
-              <strong>${esc(seg.label)} (${seg.weight}%)</strong>
+              (seg) => `
+            <div class="viz-visible-item">
+              <div class="viz-visible-top">
+                <i class="viz-swatch-dot" style="background:${esc(seg.color)};" aria-hidden="true"></i>
+                <strong>${esc(seg.label)}</strong>
+                <span class="viz-visible-badge">${seg.weight}%</span>
+              </div>
               <p>${esc(seg.detail)}</p>
             </div>`
             )
@@ -273,11 +249,11 @@ function renderMaritimeBlueprintWidget({ title, subtitle, zones, note }) {
       </div>
       <div class="viz-simple-pill">
         <strong>In Simple Words</strong>
-        <span>Click any vessel zone below to see what Scavex coordinates from concept drawings to statutory clearance.</span>
+        <span>Scroll or slide across each vessel zone below to review everything Scavex coordinates from hull drawings to statutory clearance.</span>
       </div>
     </div>
 
-    <div class="viz-blueprint-canvas" data-interactive-tabs>
+    <div class="viz-blueprint-canvas">
       <svg viewBox="0 0 680 200" class="viz-blueprint-svg" role="img" aria-label="Commercial Vessel Elevation Blueprint">
         <!-- Fine Grid Background -->
         <defs>
@@ -304,25 +280,15 @@ function renderMaritimeBlueprintWidget({ title, subtitle, zones, note }) {
         <text x="38" y="182" font-size="9" font-family="monospace" fill="#475569">L.O.A. CONCEPT REFERENCE · IRS / DNV COORDINATION · OWNER SUPERVISION</text>
       </svg>
 
-      <div class="viz-zone-tabs" role="tablist" aria-label="Vessel Technical Zones">
+      <div class="viz-visible-slider" style="margin-top:16px;">
         ${zones
           .map(
             (z, idx) => `
-          <button type="button" class="viz-mini-tab" role="tab" aria-selected="${idx === 0 ? "true" : "false"}" data-tab-idx="${idx}">
-            <span>Zone 0${idx + 1} · ${esc(z.label)}</span>
-            <strong>Inspect →</strong>
-          </button>`
-          )
-          .join("")}
-      </div>
-      <div class="viz-mini-panels" style="margin-top:12px;">
-        ${zones
-          .map(
-            (z, idx) => `
-          <div class="viz-mini-panel" role="tabpanel" data-panel-idx="${idx}" ${idx === 0 ? "" : "hidden"}>
-            <strong>${esc(z.label)}</strong>
+          <article class="viz-slide-card">
+            <span class="viz-slide-kicker">Zone 0${idx + 1}</span>
+            <h4>${esc(z.label)}</h4>
             <p>${esc(z.detail)}</p>
-          </div>`
+          </article>`
           )
           .join("")}
       </div>
@@ -350,34 +316,21 @@ function renderVisualStageFlowWidget({ kicker, title, subtitle, simpleExplain, n
       </div>
     </div>
 
-    <div class="viz-flow-board" data-interactive-tabs>
-      <div class="viz-flow-rail" role="tablist" aria-label="${esc(title)}">
-        ${nodes
-          .map(
-            (n, idx) => `
-          <button type="button" class="viz-flow-node" role="tab" aria-selected="${idx === 0 ? "true" : "false"}" data-tab-idx="${idx}">
-            <span class="viz-flow-badge">${esc(n.code)}</span>
-            <strong>${esc(n.title)}</strong>
-            <small>${esc(n.tag)}</small>
-          </button>`
-          )
-          .join("")}
-      </div>
-      <div class="viz-flow-detail" aria-live="polite">
-        ${nodes
-          .map(
-            (n, idx) => `
-          <div class="viz-flow-panel" role="tabpanel" data-panel-idx="${idx}" ${idx === 0 ? "" : "hidden"}>
-            <div class="viz-flow-panel-copy">
-              <span class="sub-panel-kicker">${esc(n.code)} · ${esc(n.tag)}</span>
-              <h4>${esc(n.title)}</h4>
-              <p>${esc(n.detail)}</p>
-            </div>
-            ${n.outcome ? `<div class="viz-flow-outcome"><span>Client Outcome</span><strong>${esc(n.outcome)}</strong></div>` : ""}
-          </div>`
-          )
-          .join("")}
-      </div>
+    <div class="viz-visible-slider" style="margin-top:16px;">
+      ${nodes
+        .map(
+          (n) => `
+        <article class="viz-slide-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span class="viz-slide-kicker">${esc(n.code)}</span>
+            <span class="viz-visible-badge">${esc(n.tag)}</span>
+          </div>
+          <h4>${esc(n.title)}</h4>
+          <p>${esc(n.detail)}</p>
+          ${n.outcome ? `<div class="viz-slide-outcome"><strong>Outcome:</strong> ${esc(n.outcome)}</div>` : ""}
+        </article>`
+        )
+        .join("")}
     </div>
     <p class="viz-footnote">${esc(note)}</p>
   </div>`;
