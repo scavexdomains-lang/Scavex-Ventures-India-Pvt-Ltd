@@ -968,3 +968,12 @@ export function renderCategoryVisualModule(cat, sub) {
       });
   }
 }
+
+export {
+  renderBarGraphWidget,
+  renderCurveGraphWidget,
+  renderDonutGraphWidget,
+  renderMaritimeBlueprintWidget,
+  renderVisualStageFlowWidget,
+};
+

@@ -2,11 +2,11 @@ export const COMPANY = {
   name: "Scavex Ventures India Private Limited",
   shortName: "Scavex Ventures",
   brandMark: "SCAVEX®",
-  tagline: "One Vision. Multiple Industries. Endless Possibilities.",
-  heroEyebrow: "DIVERSIFIED BUSINESS GROUP | INDIA",
-  heroHeadline: "Connecting Industries. Creating Opportunities. Building Tomorrow.",
+  tagline: "From Astrology to Artificial Intelligence — 26 Specialized Divisions",
+  heroEyebrow: "VERSATILE MULTI-VISION COMPANY | INDIA",
+  heroHeadline: "Premium Brand for Premiers.",
   heroDescription:
-    "Scavex Ventures India Private Limited is a diversified Indian business group delivering professional consulting, maritime engineering coordination, cinema and media production, traditional spiritual services, public affairs, industrial trade, digital systems, agriculture, infrastructure, environmental recovery, and wellness.",
+    "From Astrology to Artificial Intelligence, Scavex Ventures India Pvt Ltd offers expert solutions aimed at boosting “per capita income” and driving the economic development of our nation.",
   incorporationDate: "December 16, 2020",
   predecessorYear: "2017",
   address: "1/272 B, Vijaya Nagar, Erippalayam, Udumalpet, Tirupur dt. 642126, Tamil Nadu, India",
@@ -32,9 +32,9 @@ export const COMPANY = {
     ],
   },
   mission:
-    "To empower individuals, businesses, and communities by delivering structured, trustworthy solutions across consulting, maritime engineering, media, astrology, public affairs, industrial trade, digital technology, agriculture, infrastructure, environmental management, and wellness.",
+    "As a Versatile Multi-Vision Company, to empower individuals, businesses, and communities from Astrology to Artificial Intelligence with structured expert solutions aimed at boosting per capita income and driving national economic development.",
   vision:
-    "To serve as a principled, diversified enterprise group that connects industries, builds practical opportunities, and advances responsible long-term growth.",
+    "To serve as India’s premier Versatile Multi-Vision Enterprise uniting engineering rigour, cultural wisdom, industrial trade, and digital innovation for responsible long-term growth.",
   generalDisclaimer:
     "Scavex Ventures India Private Limited distinguishes general business consulting, coordination, and commercial trading from regulated activities requiring statutory licences, registrations, or approvals. Any regulated activity—such as tax practice, financial intermediation, virtual digital asset exchanges/custody, alcoholic beverages, pharmaceutical/medical manufacturing, mining, construction, statutory maritime certification, or hazardous waste processing—is undertaken strictly where applicable regulatory permissions and licences are obtained.",
 };

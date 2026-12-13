@@ -5,8 +5,7 @@
   "use strict";
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const siteBase = document.documentElement.getAttribute("data-base-prefix") || "";
-  const relUrl = (p) => siteBase + String(p || "").replace(/^\/+/, "");
+  const relUrl = (p) => "/" + String(p || "").replace(/^\/+/, "");
 
   /* 00. Top Scroll Progress Bar */
   const progressBar = document.getElementById("scroll-progress-bar");
@@ -259,7 +258,7 @@
       });
 
       if (catEmptyMsg) catEmptyMsg.hidden = visibleCount > 0;
-      if (catCountStatus) catCountStatus.textContent = `Showing ${visibleCount} of ${cards.length} Main Services`;
+      if (catCountStatus) catCountStatus.textContent = `${visibleCount} of ${cards.length}`;
     };
 
     filterChips.forEach((chip) => {
@@ -652,165 +651,6 @@
 
   /* 07. Page-by-Page Digital Book Reader (Level 3 Full-Detail Subcategory Pages) */
 
-  /* 08. Contact Form Validation & Submission (/contact.html) */
-  const contactForm = document.getElementById("scavex-contact-form");
-  if (contactForm) {
-    const params = new URLSearchParams(window.location.search);
-    const catSelect = document.getElementById("contact-division");
-    const subjectInput = document.getElementById("contact-subject");
-    const nameInput = document.getElementById("contact-name");
-    const emailInput = document.getElementById("contact-email");
-    const phoneInput = document.getElementById("contact-phone");
-    const msgInput = document.getElementById("contact-message");
-    const hpInput = document.getElementById("contact-website");
-    const submitBtn = document.getElementById("contact-submit-btn");
-    const statusBox = document.getElementById("contact-status-box");
-
-    const preCategory = params.get("category") || params.get("division");
-    const preSub = params.get("subcategory");
-    const preSubject = params.get("subject");
-
-    if (catSelect && preCategory) {
-      const opt = Array.from(catSelect.options).find((o) => o.value === preCategory);
-      if (opt) catSelect.value = preCategory;
-    }
-    if (subjectInput && preSubject) {
-      subjectInput.value = preSubject;
-    } else if (subjectInput && preSub) {
-      subjectInput.value = `Enquiry regarding ${preSub.replace(/-/g, " ")}`;
-    }
-
-    const validators = {
-      division: (v) => (!v.trim() ? "Please select a business category." : ""),
-      subject: (v) => (v.trim().length < 3 ? "Please enter a brief subject (at least 3 characters)." : ""),
-      name: (v) => (v.trim().length < 2 ? "Please enter your full name." : ""),
-      email: (v) =>
-        !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())
-          ? "Enter an email address in the format you@example.com."
-          : "",
-      phone: (v) =>
-        !/^[+\d\s\-()]{7,20}$/.test(v.trim())
-          ? "Enter a valid phone number (7 to 20 characters)."
-          : "",
-      message: (v) =>
-        v.trim().length < 10 ? "Please enter your enquiry details (at least 10 characters)." : "",
-    };
-
-    const inputsMap = {
-      division: catSelect,
-      subject: subjectInput,
-      name: nameInput,
-      email: emailInput,
-      phone: phoneInput,
-      message: msgInput,
-    };
-
-    function showFieldError(key, msg) {
-      const input = inputsMap[key];
-      const errEl = document.getElementById(`err-${key}`);
-      if (!input || !errEl) return;
-      if (msg) {
-        input.setAttribute("aria-invalid", "true");
-        errEl.textContent = `Error: ${msg}`;
-        errEl.hidden = false;
-      } else {
-        input.removeAttribute("aria-invalid");
-        errEl.textContent = "";
-        errEl.hidden = true;
-      }
-    }
-
-    Object.entries(inputsMap).forEach(([key, input]) => {
-      if (!input) return;
-      input.addEventListener("blur", () => {
-        if (!input.value) return;
-        showFieldError(key, validators[key](input.value));
-      });
-      input.addEventListener("input", () => {
-        if (input.getAttribute("aria-invalid") === "true") {
-          if (!validators[key](input.value)) showFieldError(key, "");
-        }
-      });
-    });
-
-    function setBanner(type, title, body) {
-      if (!statusBox) return;
-      statusBox.hidden = false;
-      if (type === "success") {
-        statusBox.style.background = "#f0fdf4";
-        statusBox.style.borderColor = "#86efac";
-        statusBox.style.color = "#14532d";
-      } else {
-        statusBox.style.background = "#fef2f2";
-        statusBox.style.borderColor = "#fecaca";
-        statusBox.style.color = "#991b1b";
-      }
-      statusBox.innerHTML = `<p style="font-weight:700;">${title}</p><p style="margin-top:4px;">${body}</p>`;
-      statusBox.focus();
-    }
-
-    contactForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      let firstInvalid = null;
-
-      Object.entries(inputsMap).forEach(([key, input]) => {
-        if (!input) return;
-        const msg = validators[key](input.value);
-        showFieldError(key, msg);
-        if (msg && !firstInvalid) firstInvalid = input;
-      });
-
-      if (firstInvalid) {
-        setBanner("error", "Please Check Highlighted Fields", "Complete all required fields accurately before submitting.");
-        firstInvalid.focus();
-        return;
-      }
-
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Submitting Enquiry...";
-      }
-
-      try {
-        const res = await fetch("/api/contact", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            division: catSelect.value,
-            subcategory: preSub || "",
-            subject: subjectInput.value.trim(),
-            name: nameInput.value.trim(),
-            email: emailInput.value.trim(),
-            phone: phoneInput.value.trim(),
-            message: msgInput.value.trim(),
-            website: hpInput ? hpInput.value : "",
-          }),
-        });
-
-        const data = await res.json();
-        if (!res.ok || !data.ok) {
-          if (data.fieldErrors) Object.entries(data.fieldErrors).forEach(([k, v]) => showFieldError(k, v));
-          setBanner("error", "Unable to Submit Enquiry", data.error || "Please verify your details or email support@scavex.in.");
-          return;
-        }
-
-        setBanner(
-          "success",
-          `Enquiry Accepted — Reference ${data.referenceId}`,
-          `Your enquiry has been routed under <strong>${data.divisionTitle}</strong>. Thank you for contacting Scavex Ventures India Private Limited.`
-        );
-        contactForm.reset();
-      } catch {
-        setBanner("error", "Network Error", "Unable to reach our enquiry service. Please contact support@scavex.in or call +91 93630 65266.");
-      } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = "Submit Business Enquiry";
-        }
-      }
-    });
-  }
-
   /* --------------------------------------------------------------
      Interactive Division & Category Tablists ([data-interactive-tabs])
      -------------------------------------------------------------- */
@@ -1135,16 +975,19 @@
     items.forEach((d) => d.addEventListener("toggle", updateLabel));
   });
 
-  /* 07B. Smooth Scroll-Spy Navigation for Complete Scrollable Subcategory Pages */
-  const spyLinks = Array.from(document.querySelectorAll("[data-scroll-spy]"));
+  /* 07B. Smooth Scroll-Spy Navigation for Complete Scrollable Service Detail Pages */
+  const spyLinks = Array.from(document.querySelectorAll(".sub-spy-link[href^=\"#\"], a[data-scroll-spy]"));
   if (spyLinks.length > 0) {
     const spySections = spyLinks
-      .map((a) => ({ link: a, sec: document.getElementById(a.getAttribute("data-scroll-spy")) }))
+      .map((a) => {
+        const id = a.getAttribute("data-scroll-spy") || (a.getAttribute("href") || "").replace(/^#/, "");
+        return { link: a, id, sec: id ? document.getElementById(id) : null };
+      })
       .filter((item) => item.sec);
 
     spyLinks.forEach((a) => {
       a.addEventListener("click", (ev) => {
-        const targetId = a.getAttribute("data-scroll-spy");
+        const targetId = a.getAttribute("data-scroll-spy") || (a.getAttribute("href") || "").replace(/^#/, "");
         const targetEl = targetId ? document.getElementById(targetId) : null;
         if (!targetEl) return;
         ev.preventDefault();
@@ -1221,30 +1064,31 @@
   }
 
   /* Universal Quick Service Search Modal + Mobile Quick-Action Dock + Desktop Float Bar */
-  const pathMatch = window.location.pathname.match(/businesses\/([^/]+)\.html$/);
-  const currentBizSlug = pathMatch ? pathMatch[1] : "";
+  const svcMatch = window.location.pathname.match(/\/services\/([^/]+)/);
+  const corpMatch = window.location.pathname.match(/\/corporate\/([^/]+)/);
+  const currentBizSlug = svcMatch ? svcMatch[1] : corpMatch ? `corporate-${corpMatch[1]}` : "";
   const enquireUrl = currentBizSlug
-    ? relUrl(`contact.html?category=${encodeURIComponent(currentBizSlug)}`)
-    : relUrl("contact.html");
+    ? relUrl(`contact?division=${encodeURIComponent(currentBizSlug)}`)
+    : relUrl("contact");
 
   const finderDialog = document.createElement("dialog");
   finderDialog.id = "ux-quick-finder";
   finderDialog.className = "ux-quick-finder";
-  finderDialog.setAttribute("aria-label", "Quick search Scavex businesses and services");
+  finderDialog.setAttribute("aria-label", "Quick search all 26 divisions, 182 services, and corporate pillars");
   finderDialog.innerHTML = `
     <div class="ux-qf-head">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#027a15" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input id="ux-qf-input" class="ux-qf-input" type="search" placeholder="Search What We Offer, divisions, services, founder…" autocomplete="off">
+      <input id="ux-qf-input" class="ux-qf-input" type="search" placeholder="Search 26 divisions, subcategories, services, corporate pillars…" autocomplete="off">
       <button type="button" id="ux-qf-close" class="ux-qf-close">Close</button>
     </div>
     <div class="ux-qf-chips" aria-label="Quick search topics">
-      <button type="button" class="ux-qf-chip" data-qf-topic="">All Highlights</button>
+      <button type="button" class="ux-qf-chip" data-qf-topic="">Highlights</button>
       <button type="button" class="ux-qf-chip" data-qf-topic="ship design">Ship Design</button>
-      <button type="button" class="ux-qf-chip" data-qf-topic="astrology">Astrology</button>
-      <button type="button" class="ux-qf-chip" data-qf-topic="consulting">Consulting</button>
-      <button type="button" class="ux-qf-chip" data-qf-topic="cinema">Cinema &amp; Media</button>
-      <button type="button" class="ux-qf-chip" data-qf-topic="textiles">Textiles</button>
-      <button type="button" class="ux-qf-chip" data-qf-topic="founder">Founder</button>
+      <button type="button" class="ux-qf-chip" data-qf-topic="vedic astrology">Astrology</button>
+      <button type="button" class="ux-qf-chip" data-qf-topic="lobbying">Public Affairs</button>
+      <button type="button" class="ux-qf-chip" data-qf-topic="metals">Metals &amp; Trade</button>
+      <button type="button" class="ux-qf-chip" data-qf-topic="blockchain">Web3 &amp; AI</button>
+      <button type="button" class="ux-qf-chip" data-qf-topic="corporate">Corporate Pillars</button>
     </div>
     <div id="ux-qf-body" class="ux-qf-body"></div>`;
   document.body.appendChild(finderDialog);
@@ -1264,44 +1108,47 @@
   });
 
   let catalogItemsCache = null;
+  function ensureCatalogScript() {
+    if (Array.isArray(window.SCAVEX_SEARCH_INDEX)) return Promise.resolve();
+    return new Promise((resolve) => {
+      const s = document.createElement("script");
+      s.src = relUrl("assets/js/catalog-data.js");
+      s.onload = () => resolve();
+      s.onerror = () => resolve();
+      document.head.appendChild(s);
+    });
+  }
+
   async function loadQuickCatalog() {
     if (catalogItemsCache) return catalogItemsCache;
-    if (!Array.isArray(window.SCAVEX_CATEGORIES)) {
-      try {
-        await import("./catalog-data.js");
-      } catch {
-        // ignore fallback
-      }
-    }
+    await ensureCatalogScript();
+
     const items = [
-      { group: "Corporate Pages", type: "Our Group", title: "Home — Scavex Ventures India Pvt Ltd", desc: "Diversified Indian corporate group connecting twelve industries.", img: relUrl("assets/images/scavex-emblem.jpg"), href: relUrl("index.html"), keys: "home group overview" },
-      { group: "Corporate Pages", type: "What We Offer", title: "Our Services — 12 Main Categories", desc: "Explore all 12 core business divisions across Scavex Ventures.", img: relUrl("assets/images/divisions/consulting.jpg"), href: relUrl("index.html#what-we-offer"), keys: "industries our services what we offer divisions categories main" },
-      { group: "Corporate Pages", type: "Leadership", title: "Mr. P. SenthilBalaji — Founder & Managing Director", desc: "Naval Architecture engineering lineage and Vedic Astrology platform.", img: relUrl("assets/images/founder-senthilbalaji.jpg"), href: relUrl("founder.html"), keys: "founder managing director astrologer naval architect senthilbalaji" },
-      { group: "Corporate Pages", type: "Company", title: "About Scavex Ventures", desc: "Corporate background, governance philosophy, mission & vision.", img: relUrl("assets/images/about-corporate.jpg"), href: relUrl("about.html"), keys: "about company profile mission vision background" },
-      { group: "Corporate Pages", type: "Ecosystem", title: "Initiatives & Brands — Scavex Uplift & Josiyar.in", desc: "Social welfare initiatives and digital spiritual platform.", img: relUrl("assets/images/divisions/social.jpg"), href: relUrl("initiatives.html"), keys: "initiatives uplift foundation josiyar" },
-      { group: "Corporate Pages", type: "Enquiries", title: "Contact Desk & Enquiry Form", desc: "Direct office contact in Udumalpet, Tamil Nadu (+91 93630 65266).", img: relUrl("assets/images/hero/infrastructure.jpg"), href: relUrl("contact.html"), keys: "contact enquiry phone email udumalpet" },
+      { group: "Core Pages", type: "Home", title: "Home — Scavex Ventures India Pvt Ltd", desc: "26 customer business divisions connecting consulting, maritime, cinema, industry, and wellness.", img: relUrl("assets/images/scavex-emblem.jpg"), href: "/", keys: "home group overview 26 divisions" },
+      { group: "Core Pages", type: "Services Directory", title: "All Services — 26 Divisions & 313 Services", desc: "Dedicated services directory page listing all 26 commercial divisions & 313 services.", img: relUrl("assets/images/divisions/consulting.jpg"), href: "/services", keys: "services all divisions directory 313 categories" },
+      { group: "Core Pages", type: "Governance", title: "Corporate Information & Governance (Pillars 27–37)", desc: "Institutional charters, JVs, treasury, M&A, IP, compliance & global branches.", img: relUrl("assets/images/about-corporate.jpg"), href: "/corporate", keys: "corporate governance 27 37 branches compliance" },
+      { group: "Core Pages", type: "Leadership", title: "Mr. P. SenthilBalaji — Founder & Managing Director", desc: "Naval Architecture lineage and Vedic Astrology platform.", img: relUrl("assets/images/founder-senthilbalaji.jpg"), href: "/founder", keys: "founder managing director astrologer naval architect senthilbalaji" },
+      { group: "Core Pages", type: "Company", title: "About Scavex Ventures", desc: "Corporate background, governance philosophy, mission & vision.", img: relUrl("assets/images/about-corporate.jpg"), href: "/about", keys: "about company profile mission vision" },
+      { group: "Core Pages", type: "Contact", title: "Contact Desk & Direct Channels", desc: "Direct office phone and official emails in Udumalpet, Tamil Nadu (+91 93630 65266).", img: relUrl("assets/images/hero/infrastructure.jpg"), href: "/contact", keys: "contact phone email udumalpet" },
     ];
-    if (Array.isArray(window.SCAVEX_CATEGORIES)) {
-      window.SCAVEX_CATEGORIES.forEach((cat) => {
+
+    if (Array.isArray(window.SCAVEX_SEARCH_INDEX)) {
+      const groupMap = {
+        Division: "26 Main Divisions",
+        Subcategory: "Subcategories",
+        Service: "Individual Services",
+        Corporate: "Corporate Governance (27–37)",
+        Mandate: "Corporate Governance (27–37)",
+      };
+      window.SCAVEX_SEARCH_INDEX.forEach((entry) => {
         items.push({
-          group: "Business Divisions",
-          type: `Division ${cat.number}`,
-          title: cat.title,
-          desc: cat.summary,
-          img: relUrl(cat.image),
-          href: relUrl(`businesses/${encodeURIComponent(cat.slug)}.html`),
-          keys: `${cat.title} ${cat.intro} division`.toLowerCase(),
-        });
-        cat.subcategories.forEach((sub) => {
-          items.push({
-            group: "Services",
-            type: `${cat.number} · ${cat.shortTitle}`,
-            title: sub.title,
-            desc: sub.summary,
-            img: relUrl(sub.image),
-            href: relUrl(`businesses/${encodeURIComponent(sub.slug)}.html`),
-            keys: `${sub.title} ${sub.summary} ${sub.capabilities.join(" ")}`.toLowerCase(),
-          });
+          group: groupMap[entry.kind] || "Other",
+          type: entry.badge,
+          title: entry.title,
+          desc: entry.subtitle,
+          img: relUrl(entry.image),
+          href: relUrl(entry.href),
+          keys: entry.keywords || "",
         });
       });
     }
@@ -1314,15 +1161,21 @@
     const all = await loadQuickCatalog();
     const q = String(query || "").trim().toLowerCase();
     const list = q
-      ? all.filter((it) => `${it.title} ${it.type} ${it.desc} ${it.keys}`.toLowerCase().includes(q)).slice(0, 24)
-      : all.slice(0, 18);
+      ? all.filter((it) => `${it.title} ${it.type} ${it.desc} ${it.keys}`.toLowerCase().includes(q)).slice(0, 30)
+      : all.filter((it) => it.group === "Core Pages" || it.group === "26 Main Divisions").slice(0, 20);
 
     if (!list.length) {
-      qfBody.innerHTML = `<p style="padding:20px;text-align:center;color:var(--ink-muted);font-size:0.88rem;">No matching pages, divisions, or services found for "${escHtml(query)}".</p>`;
+      qfBody.innerHTML = `<p style="padding:20px;text-align:center;color:var(--ink-muted);font-size:0.88rem;">No matching divisions, services, or corporate pages found for "${escHtml(query)}".</p>`;
       return;
     }
 
-    const order = ["Business Divisions", "Services", "Corporate Pages"];
+    const order = [
+      "Core Pages",
+      "26 Main Divisions",
+      "Subcategories",
+      "Individual Services",
+      "Corporate Governance (27–37)",
+    ];
     const groupedHtml = order
       .map((grp) => {
         const subset = list.filter((it) => it.group === grp);
@@ -1387,7 +1240,7 @@
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       <span>Search</span>
     </button>
-    <a href="${escHtml(relUrl("index.html#what-we-offer"))}" class="ux-dock-btn">
+    <a href="/services" class="ux-dock-btn">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
       <span>Services</span>
     </a>
