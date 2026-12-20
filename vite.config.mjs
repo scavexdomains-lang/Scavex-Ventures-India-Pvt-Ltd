@@ -199,7 +199,7 @@ function scavexStaticAssetsPlugin() {
       copyHtmlFolderWithHashedAssets("services", distDir, compiledTags);
       copyHtmlFolderWithHashedAssets("corporate", distDir, compiledTags);
 
-      for (const staticFile of ["robots.txt", "sitemap.xml", ".nojekyll"]) {
+      for (const staticFile of ["favicon.ico", "robots.txt", "sitemap.xml", ".nojekyll"]) {
         const src = path.resolve(ROOT, staticFile);
         if (fs.existsSync(src)) {
           fs.copyFileSync(src, path.join(distDir, staticFile));
