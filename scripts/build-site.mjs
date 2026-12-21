@@ -437,7 +437,6 @@ function renderDocument({ title, description, canonicalPath, activePath, bodyHtm
   };
 
   const renderedShell = rewriteBodyPaths(`
-  <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
   <a href="#main-content" class="skip-link">Skip to main content</a>
   ${
     includeIntro

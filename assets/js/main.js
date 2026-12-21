@@ -7,29 +7,6 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const relUrl = (p) => "/" + String(p || "").replace(/^\/+/, "");
 
-  /* 00. Top Scroll Progress Bar */
-  const progressBar = document.getElementById("scroll-progress-bar");
-  if (progressBar && !reducedMotion) {
-    let ticking = false;
-    const updateProgress = () => {
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-      progressBar.style.transform = `scaleX(${ratio})`;
-      ticking = false;
-    };
-    window.addEventListener(
-      "scroll",
-      () => {
-        if (!ticking) {
-          ticking = true;
-          window.requestAnimationFrame(updateProgress);
-        }
-      },
-      { passive: true }
-    );
-    updateProgress();
-  }
-
   /* 01. Logo Intro Splash */
   const introEl = document.getElementById("scavex-logo-intro");
   const introSkipBtn = document.getElementById("scavex-intro-skip");

@@ -226,19 +226,6 @@ ol {
   white-space: nowrap !important;
 }
 
-.scroll-progress-bar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  z-index: 1200;
-  transform-origin: left center;
-  transform: scaleX(0);
-  background: linear-gradient(90deg, var(--scavex-gold-bright), var(--scavex-green), var(--scavex-teal));
-  pointer-events: none;
-}
-
 /* Containers & Rhythm */
 .container {
   width: 100%;
