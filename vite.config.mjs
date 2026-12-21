@@ -199,11 +199,16 @@ function scavexStaticAssetsPlugin() {
       copyHtmlFolderWithHashedAssets("services", distDir, compiledTags);
       copyHtmlFolderWithHashedAssets("corporate", distDir, compiledTags);
 
-      for (const staticFile of ["favicon.ico", "robots.txt", "sitemap.xml", ".nojekyll"]) {
+      for (const staticFile of ["favicon.ico", "robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt", "site.webmanifest", ".nojekyll"]) {
         const src = path.resolve(ROOT, staticFile);
         if (fs.existsSync(src)) {
           fs.copyFileSync(src, path.join(distDir, staticFile));
         }
+      }
+      const secSrc = path.resolve(ROOT, ".well-known/security.txt");
+      if (fs.existsSync(secSrc)) {
+        fs.mkdirSync(path.join(distDir, ".well-known"), { recursive: true });
+        fs.copyFileSync(secSrc, path.join(distDir, ".well-known/security.txt"));
       }
     },
   };

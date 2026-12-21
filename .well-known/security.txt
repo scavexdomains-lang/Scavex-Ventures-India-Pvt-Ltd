@@ -1,0 +1,4 @@
+Contact: mailto:support@scavex.in
+Contact: mailto:contact@scavex.in
+Canonical: https://scavex.in/.well-known/security.txt
+Preferred-Languages: en

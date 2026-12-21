@@ -140,7 +140,7 @@ export function renderDivisionPage(div, allDivs) {
 
         <div class="lvl2-hero-visual">
           <div class="lvl2-image-frame">
-            <img src="${esc(div.image)}" alt="${esc(div.imageAlt)}" width="640" height="440" />
+            <img src="${esc(div.image)}" alt="${esc(div.imageAlt)}" width="640" height="440" fetchpriority="high" />
             <div class="lvl2-image-caption">
               <span class="cap-tag">How Scavex Delivers</span>
               <p>${esc(div.approachNote)}</p>
@@ -253,7 +253,7 @@ export function renderSubcategoryPage(div, sub) {
         </div>
         <div class="lvl3-hero-right">
           <div class="lvl3-media-card">
-            <img src="${esc(sub.image)}" alt="${esc(sub.imageAlt)}" width="600" height="400" />
+            <img src="${esc(sub.image)}" alt="${esc(sub.imageAlt)}" width="600" height="400" fetchpriority="high" />
             <div class="lvl3-media-strip">
               <div><span>Parent Division</span><strong>${esc(div.shortTitle)}</strong></div>
               <div><span>Services</span><strong>${sub.items.length} Dedicated</strong></div>
@@ -405,7 +405,7 @@ export function renderServiceDetailPage(div, sub, item, itemIdx = 0) {
         </div>
         <div class="lvl4-hero-media">
           <div class="lvl4-img-wrap">
-            <img src="${esc(item.image)}" alt="${esc(item.imageAlt)}" width="620" height="410" />
+            <img src="${esc(item.image)}" alt="${esc(item.imageAlt)}" width="620" height="410" fetchpriority="high" />
             <div class="lvl4-img-badge">${esc(div.shortTitle)} · ${esc(item.number)}</div>
           </div>
         </div>
@@ -731,7 +731,7 @@ export function renderCorporateCategoryPage(cap, corporateCategories) {
         </div>
         <div class="lvl3-hero-right">
           <div class="lvl3-media-card">
-            <img src="${esc(cap.image)}" alt="${esc(cap.title)}" width="580" height="380" />
+            <img src="${esc(cap.image)}" alt="${esc(cap.title)}" width="580" height="380" fetchpriority="high" />
           </div>
         </div>
       </div>

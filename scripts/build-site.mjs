@@ -372,7 +372,32 @@ function renderPageNavStrip(cleanCanon) {
   </div>`;
 }
 
-function renderDocument({ title, description, canonicalPath, activePath, bodyHtml, includeIntro = false, jsonLd = null, keywords = "", ogImage = "/assets/images/scavex-logo.png" }) {
+const BUILD_DATE = new Date().toISOString().slice(0, 10);
+
+const HOME_FAQS = [
+  {
+    q: "What is Scavex Ventures India Private Limited (scavex.in)?",
+    a: "Scavex Ventures India Private Limited (scavex.in) is an Indian multi-sector corporate enterprise incorporated on December 16, 2020 in Udumalpet, Tamil Nadu, operating 26 commercial divisions and 312 services alongside 11 corporate governance pillars. It is unrelated to any overseas financial tickers or funds using the symbol SCAVX.",
+  },
+  {
+    q: "Who is the Founder & CEO of Scavex Ventures India Private Limited?",
+    a: "Scavex Ventures India Private Limited is led by Founder & CEO Mr. P. SenthilBalaji, a Mechanical Engineering and Shipbuilding & Naval Architecture professional (formerly Design Engineer at Vik-Sandvik / Wartsila and Owner's Representative on RV Sindhu Sadhana, IMO 9608855) as well as a practising Vedic Astrologer stewarding Josiyar.in.",
+  },
+  {
+    q: "How many business divisions and services does Scavex Ventures operate?",
+    a: "Scavex Ventures operates 26 commercial business divisions spanning 116 subcategories and 312 individual services—ranging from Professional & Technical Consulting, Maritime & Shipbuilding, Film & Entertainment, and Vedic Astrology to Industrial Equipment, Food & Beverages, Textiles, Agriculture, Blockchain, and Mining—plus 11 corporate governance pillars (Sections 27–37).",
+  },
+  {
+    q: "Where is Scavex Ventures headquartered and how can businesses contact the company?",
+    a: "Scavex Ventures India Private Limited is headquartered at 1/272 B, Vijaya Nagar, Erippalayam, Udumalpet, Tirupur dt. 642126, Tamil Nadu, India. Enquiries can be submitted online via https://scavex.in/contact, by calling +91 93630 65266 (Mon–Fri, 8:00 AM – 5:00 PM IST), or by emailing contact@scavex.in.",
+  },
+  {
+    q: "What are Josiyar.in and Scavex Uplift India Foundation?",
+    a: "Josiyar.in (https://josiyar.in/) is Scavex Ventures' dedicated astrology and spiritual services platform. Scavex Uplift India Foundation (https://www.scavexfoundation.org/) is the associated social and entrepreneurship outreach initiative operating separately from Scavex commercial divisions.",
+  },
+];
+
+function renderDocument({ title, description, canonicalPath, activePath, bodyHtml, includeIntro = false, jsonLd = null, keywords = "", ogImage = "/assets/images/scavex-logo.png", noindex = false }) {
   const cleanCanon = toCleanUrl(canonicalPath).split(/[?#]/)[0];
   const fullCanonicalUrl = `https://scavex.in${cleanCanon === "/" ? "/" : cleanCanon}`;
   const fullOgImage = ogImage.startsWith("http") ? ogImage : `https://scavex.in/${ogImage.replace(/^\/+/, "")}`;
@@ -384,14 +409,52 @@ function renderDocument({ title, description, canonicalPath, activePath, bodyHtm
       .replace(/\b(href|data-base-href)="(\/[^"#?]+)\/index\.html([?#][^"]*)?"/g, (_, attr, base, tail) => `${attr}="${base}${tail || ""}"`)
       .replace(/\b(href|data-base-href)="(\/[^"#?]+)\.html([?#][^"]*)?"/g, (_, attr, base, tail) => `${attr}="${base}${tail || ""}"`);
 
+  const founderPersonJsonLd = {
+    "@type": "Person",
+    "@id": "https://scavex.in/#founder",
+    name: COMPANY.founder.name,
+    jobTitle: "Founder & CEO",
+    worksFor: { "@id": "https://scavex.in/#organization" },
+    url: "https://scavex.in/founder",
+    image: "https://scavex.in/assets/images/founder-senthilbalaji.jpg",
+    knowsAbout: [
+      "Mechanical Engineering",
+      "Shipbuilding and Naval Architecture",
+      "Vedic Astrology",
+      "Multi-Sector Corporate Management",
+    ],
+  };
+
   const orgJsonLd = {
     "@type": "Organization",
     "@id": "https://scavex.in/#organization",
     name: COMPANY.name,
+    legalName: COMPANY.name,
+    alternateName: ["Scavex", "Scavex Ventures", "Scavex Ventures India", "Scavex India"],
     url: "https://scavex.in/",
-    logo: "https://scavex.in/assets/images/scavex-logo.png",
+    logo: {
+      "@type": "ImageObject",
+      url: "https://scavex.in/assets/images/scavex-logo.png",
+      width: 512,
+      height: 160,
+    },
+    image: "https://scavex.in/assets/images/scavex-logo.png",
+    description: COMPANY.heroDescription,
+    disambiguatingDescription:
+      "Scavex Ventures India Private Limited (scavex.in) is a multi-sector Indian private limited company incorporated on December 16, 2020 in Udumalpet, Tamil Nadu—distinct from unrelated financial tickers or investment funds using the symbol SCAVX.",
     foundingDate: "2020-12-16",
-    founder: { "@type": "Person", name: COMPANY.founder.name },
+    founder: { "@id": "https://scavex.in/#founder" },
+    sameAs: [
+      "https://josiyar.in/",
+      "https://www.scavexfoundation.org/",
+      "https://github.com/scavexdomains-lang",
+    ],
+    knowsAbout: DIVISIONS.map((d) => d.title),
+    areaServed: [
+      { "@type": "Country", name: "India" },
+      { "@type": "State", name: "Tamil Nadu" },
+      "Worldwide",
+    ],
     address: {
       "@type": "PostalAddress",
       streetAddress: "1/272 B, Vijaya Nagar, Erippalayam",
@@ -400,7 +463,41 @@ function renderDocument({ title, description, canonicalPath, activePath, bodyHtm
       postalCode: "642126",
       addressCountry: "IN",
     },
-    contactPoint: [{ "@type": "ContactPoint", telephone: COMPANY.phone, email: "contact@scavex.in", contactType: "corporate enquiries" }],
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        telephone: COMPANY.phone,
+        email: "contact@scavex.in",
+        contactType: "corporate enquiries",
+        areaServed: "IN",
+        availableLanguage: ["English", "Tamil"],
+      },
+      {
+        "@type": "ContactPoint",
+        email: "support@scavex.in",
+        contactType: "customer support",
+        areaServed: "IN",
+        availableLanguage: ["English", "Tamil"],
+      },
+    ],
+  };
+
+  const websiteJsonLd = {
+    "@type": "WebSite",
+    "@id": "https://scavex.in/#website",
+    url: "https://scavex.in/",
+    name: COMPANY.name,
+    alternateName: "Scavex Ventures India",
+    publisher: { "@id": "https://scavex.in/#organization" },
+    inLanguage: "en-IN",
+    potentialAction: {
+      "@type": "SearchAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: "https://scavex.in/services?q={search_term_string}",
+      },
+      "query-input": "required name=search_term_string",
+    },
   };
 
   // Auto-generate clean BreadcrumbList schema (Home = https://scavex.in/, segments without .html)
@@ -415,24 +512,39 @@ function renderDocument({ title, description, canonicalPath, activePath, bodyHtm
     })),
   ];
 
+  const extraNodes = Array.isArray(jsonLd)
+    ? jsonLd.filter(Boolean).map((n) => ({ ...n, "@context": undefined }))
+    : jsonLd
+    ? [{ ...jsonLd, "@context": undefined }]
+    : [];
+
   const pageSchemaGraph = {
     "@context": "https://schema.org",
     "@graph": [
       orgJsonLd,
+      founderPersonJsonLd,
+      websiteJsonLd,
       {
         "@type": "WebPage",
         "@id": `${fullCanonicalUrl}#webpage`,
         url: fullCanonicalUrl,
         name: title,
         description,
-        isPartOf: { "@id": "https://scavex.in/#organization" },
+        isPartOf: { "@id": "https://scavex.in/#website" },
+        about: { "@id": "https://scavex.in/#organization" },
+        primaryImageOfPage: { "@type": "ImageObject", url: fullOgImage },
+        dateModified: BUILD_DATE,
         inLanguage: "en-IN",
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", ".hero-desc", ".lvl2-hero-intro", ".lvl3-lead", ".lvl4-lead"],
+        },
       },
       {
         "@type": "BreadcrumbList",
         itemListElement: breadcrumbItems,
       },
-      ...(jsonLd ? [{ ...jsonLd, "@context": undefined }] : []),
+      ...extraNodes,
     ],
   };
 
@@ -471,8 +583,10 @@ function renderDocument({ title, description, canonicalPath, activePath, bodyHtm
   <meta name="description" content="${esc(description)}">
   <meta name="keywords" content="${esc(metaKeywords)}">
   <meta name="author" content="Scavex Ventures India Private Limited">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <link rel="canonical" href="${esc(fullCanonicalUrl)}">
+  <meta name="robots" content="${noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"}">
+  ${noindex ? "" : `<meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">\n  <meta name="bingbot" content="index, follow">\n  <link rel="canonical" href="${esc(fullCanonicalUrl)}">\n  <link rel="alternate" hreflang="en-IN" href="${esc(fullCanonicalUrl)}">\n  <link rel="alternate" hreflang="x-default" href="${esc(fullCanonicalUrl)}">`}
+  <meta name="theme-color" content="#123c32">
+  <link rel="manifest" href="/site.webmanifest">
   <meta property="og:site_name" content="Scavex Ventures India Private Limited">
   <meta property="og:locale" content="en_IN">
   <meta property="og:type" content="website">
@@ -1146,6 +1260,61 @@ const homeBody = `
 /* ============================================================
    WRITE STATIC ROOT PAGES
    ============================================================ */
+const localBusinessJsonLd = {
+  "@type": ["LocalBusiness", "ProfessionalService"],
+  "@id": "https://scavex.in/#localbusiness",
+  name: COMPANY.name,
+  image: "https://scavex.in/assets/images/scavex-logo.png",
+  url: "https://scavex.in/",
+  telephone: COMPANY.phone,
+  email: "contact@scavex.in",
+  priceRange: "$$",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "1/272 B, Vijaya Nagar, Erippalayam",
+    addressLocality: "Udumalpet",
+    addressRegion: "Tamil Nadu",
+    postalCode: "642126",
+    addressCountry: "IN",
+  },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "08:00",
+      closes: "17:00",
+    },
+  ],
+  areaServed: ["Udumalpet", "Tiruppur", "Tamil Nadu", "India", "Worldwide"],
+  parentOrganization: { "@id": "https://scavex.in/#organization" },
+};
+
+const homeFaqJsonLd = {
+  "@type": "FAQPage",
+  "@id": "https://scavex.in/#faq",
+  mainEntity: HOME_FAQS.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: f.a,
+    },
+  })),
+};
+
+const homeOfferCatalogJsonLd = {
+  "@type": "OfferCatalog",
+  name: "Scavex Ventures 26 Business Divisions",
+  url: "https://scavex.in/services",
+  numberOfItems: TOTAL_SERVICE_PAGES,
+  itemListElement: DIVISIONS.map((d, idx) => ({
+    "@type": "ListItem",
+    position: idx + 1,
+    name: d.title,
+    url: `https://scavex.in/services/${d.slug}`,
+  })),
+};
+
 fs.writeFileSync(
   path.join(ROOT, "index.html"),
   renderDocument({
@@ -1153,6 +1322,8 @@ fs.writeFileSync(
     description: COMPANY.heroDescription,
     canonicalPath: "/index.html",
     activePath: "/index.html",
+    ogImage: "/assets/images/scavex-emblem.jpg",
+    jsonLd: [localBusinessJsonLd, homeOfferCatalogJsonLd, homeFaqJsonLd],
     bodyHtml: homeBody,
     includeIntro: true,
   })
@@ -1165,6 +1336,8 @@ fs.writeFileSync(
     description: `Learn about ${COMPANY.name}—a Versatile Multi-Vision Company founded by Mr. P. SenthilBalaji spanning 26 commercial divisions from Astrology to Artificial Intelligence.`,
     canonicalPath: "/about.html",
     activePath: "/about.html",
+    ogImage: "/assets/images/about-corporate.jpg",
+    jsonLd: [{ "@type": "AboutPage", name: `About ${COMPANY.name}`, url: "https://scavex.in/about" }, homeFaqJsonLd],
     bodyHtml: `
     <section class="section" style="background:#ffffff;">
       <div class="container">
@@ -1226,6 +1399,19 @@ fs.writeFileSync(
           </div>
           <a href="/corporate/index.html" class="btn btn-primary">Open Corporate Governance Hub →</a>
         </div>
+
+        <section style="margin-top:46px;" aria-labelledby="about-faq-heading">
+          ${renderArchHead({ title: "Key Corporate Facts & FAQs", icon: "sparkles" })}
+          <div id="about-faq-heading" class="faq-open-grid faq-stack reveal">
+            ${HOME_FAQS.map(
+              (faq, idx) => `
+              <details class="faq-item-box faq-item" ${idx === 0 ? "open" : ""}>
+                <summary>${esc(faq.q)}</summary>
+                <div class="faq-answer"><p>${esc(faq.a)}</p></div>
+              </details>`
+            ).join("")}
+          </div>
+        </section>
       </div>
     </section>`,
   })
@@ -1296,6 +1482,8 @@ fs.writeFileSync(
       "Contact Scavex Ventures India Private Limited at Udumalpet, Tamil Nadu or submit an enquiry categorised across all 26 business divisions and corporate governance pillars.",
     canonicalPath: "/contact.html",
     activePath: "/contact.html",
+    ogImage: "/assets/images/hero/infrastructure.jpg",
+    jsonLd: [{ "@type": "ContactPage", name: `Contact ${COMPANY.name}`, url: "https://scavex.in/contact" }, localBusinessJsonLd],
     bodyHtml: `
     <section class="section section-surface">
       <div class="container">
@@ -1549,13 +1737,10 @@ fs.writeFileSync(
 );
 
 const founderJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: COMPANY.founder.name,
-  jobTitle: COMPANY.founder.role,
-  worksFor: { "@type": "Organization", name: COMPANY.name, url: "https://scavex.in" },
-  url: "https://scavex.in/founder.html",
-  image: "https://scavex.in/assets/images/founder-senthilbalaji.jpg",
+  "@type": "ProfilePage",
+  name: `${COMPANY.founder.name} — Founder & CEO`,
+  url: "https://scavex.in/founder",
+  mainEntity: { "@id": "https://scavex.in/#founder" },
 };
 
 fs.writeFileSync(
@@ -1566,6 +1751,7 @@ fs.writeFileSync(
       "Official profile of Mr. P. SenthilBalaji — Founder & CEO of Scavex Ventures India Private Limited, Mechanical Engineer & Naval Architect (Vik-Sandvik / Wartsila), and Accomplished Vedic Astrologer leading Josiyar.in.",
     canonicalPath: "/founder.html",
     activePath: "/founder.html",
+    ogImage: "/assets/images/founder-senthilbalaji.jpg",
     jsonLd: founderJsonLd,
     bodyHtml: `
     <section class="hero-light-modern founder-page-hero">
@@ -1677,17 +1863,17 @@ fs.writeFileSync(
 /* ============================================================
    EMIT ALL 26 DIVISIONS + 65 SUBCATEGORIES + 182 SERVICE PAGES
    ============================================================ */
-const urls = [
-  "/index.html",
-  "/services/index.html",
-  "/about.html",
-  "/founder.html",
-  "/initiatives.html",
-  "/contact.html",
-  "/privacy-policy.html",
-  "/terms.html",
-  "/disclaimer.html",
-  "/corporate/index.html",
+const sitemapEntries = [
+  { path: "/index.html", image: "/assets/images/scavex-emblem.jpg", title: COMPANY.name, priority: "1.0", changefreq: "weekly" },
+  { path: "/services/index.html", image: "/assets/images/divisions/consulting.jpg", title: "All 26 Scavex Business Divisions & 312 Services", priority: "0.95", changefreq: "weekly" },
+  { path: "/about.html", image: "/assets/images/about-corporate.jpg", title: `About ${COMPANY.name}`, priority: "0.85", changefreq: "monthly" },
+  { path: "/founder.html", image: "/assets/images/founder-senthilbalaji.jpg", title: `${COMPANY.founder.name} — Founder & CEO`, priority: "0.85", changefreq: "monthly" },
+  { path: "/initiatives.html", image: "/assets/images/divisions/social.jpg", title: "Scavex Uplift India Foundation & Josiyar.in", priority: "0.80", changefreq: "monthly" },
+  { path: "/contact.html", image: "/assets/images/hero/infrastructure.jpg", title: `Contact ${COMPANY.shortName}`, priority: "0.85", changefreq: "monthly" },
+  { path: "/corporate/index.html", image: "/assets/images/about-corporate.jpg", title: "Corporate Capabilities & Governance (27–37)", priority: "0.80", changefreq: "monthly" },
+  { path: "/privacy-policy.html", image: "/assets/images/scavex-logo.png", title: "Privacy Policy", priority: "0.40", changefreq: "yearly" },
+  { path: "/terms.html", image: "/assets/images/scavex-logo.png", title: "Terms & Conditions", priority: "0.40", changefreq: "yearly" },
+  { path: "/disclaimer.html", image: "/assets/images/scavex-logo.png", title: "Legal Disclaimer", priority: "0.50", changefreq: "yearly" },
 ];
 
 fs.writeFileSync(
@@ -1718,7 +1904,7 @@ for (const div of DIVISIONS) {
   const divDir = path.join(SERVICES_DIR, div.slug);
   fs.mkdirSync(divDir, { recursive: true });
   const divCanonical = `/services/${div.slug}/index.html`;
-  urls.push(divCanonical);
+  sitemapEntries.push({ path: divCanonical, image: div.image, title: div.title, priority: "0.90", changefreq: "weekly" });
 
   fs.writeFileSync(
     path.join(divDir, "index.html"),
@@ -1746,7 +1932,7 @@ for (const div of DIVISIONS) {
     const subDir = path.join(divDir, sub.slug);
     fs.mkdirSync(subDir, { recursive: true });
     const subCanonical = `/services/${div.slug}/${sub.slug}/index.html`;
-    urls.push(subCanonical);
+    sitemapEntries.push({ path: subCanonical, image: sub.image, title: `${sub.title} — ${div.shortTitle}`, priority: "0.80", changefreq: "weekly" });
 
     fs.writeFileSync(
       path.join(subDir, "index.html"),
@@ -1772,7 +1958,18 @@ for (const div of DIVISIONS) {
 
     sub.items.forEach((item, idx) => {
       const itemCanonical = `/services/${div.slug}/${sub.slug}/${item.slug}.html`;
-      urls.push(itemCanonical);
+      sitemapEntries.push({ path: itemCanonical, image: item.image, title: `${item.title} | ${div.shortTitle}`, priority: "0.75", changefreq: "monthly" });
+      const itemFaqJsonLd =
+        Array.isArray(item.faqs) && item.faqs.length > 0
+          ? {
+              "@type": "FAQPage",
+              mainEntity: item.faqs.map((fq) => ({
+                "@type": "Question",
+                name: fq.q,
+                acceptedAnswer: { "@type": "Answer", text: fq.a },
+              })),
+            }
+          : null;
       fs.writeFileSync(
         path.join(subDir, `${item.slug}.html`),
         renderDocument({
@@ -1783,16 +1980,19 @@ for (const div of DIVISIONS) {
           canonicalPath: itemCanonical,
           activePath: itemCanonical,
           bodyHtml: renderServiceDetailPage(div, sub, item, idx),
-          jsonLd: {
-            "@type": "Service",
-            name: item.title,
-            serviceType: sub.title,
-            category: div.title,
-            description: item.whatItMeans,
-            url: `https://scavex.in/services/${div.slug}/${sub.slug}/${item.slug}`,
-            provider: { "@id": "https://scavex.in/#organization" },
-            areaServed: "IN",
-          },
+          jsonLd: [
+            {
+              "@type": "Service",
+              name: item.title,
+              serviceType: sub.title,
+              category: div.title,
+              description: item.whatItMeans,
+              url: `https://scavex.in/services/${div.slug}/${sub.slug}/${item.slug}`,
+              provider: { "@id": "https://scavex.in/#organization" },
+              areaServed: "IN",
+            },
+            itemFaqJsonLd,
+          ],
         })
       );
     });
@@ -1820,7 +2020,7 @@ for (const cat of CORPORATE_CATEGORIES) {
   const catDir = path.join(CORPORATE_DIR, cat.slug);
   fs.mkdirSync(catDir, { recursive: true });
   const catCanonical = `/corporate/${cat.slug}/index.html`;
-  urls.push(catCanonical);
+  sitemapEntries.push({ path: catCanonical, image: cat.image, title: cat.title, priority: "0.70", changefreq: "monthly" });
 
   fs.writeFileSync(
     path.join(catDir, "index.html"),
@@ -1837,7 +2037,7 @@ for (const cat of CORPORATE_CATEGORIES) {
 
   for (const item of cat.items) {
     const itemCanonical = `/corporate/${cat.slug}/${item.slug}.html`;
-    urls.push(itemCanonical);
+    sitemapEntries.push({ path: itemCanonical, image: item.image, title: `${item.title} | ${cat.shortTitle}`, priority: "0.65", changefreq: "monthly" });
     fs.writeFileSync(
       path.join(catDir, `${item.slug}.html`),
       renderDocument({
@@ -1854,24 +2054,189 @@ for (const cat of CORPORATE_CATEGORIES) {
 }
 
 /* ============================================================
-   SITEMAP & ROBOTS
+   404 PAGE, IMAGE SITEMAP, ROBOTS.TXT, LLMS.TXT, MANIFEST & SECURITY.TXT
    ============================================================ */
-const today = new Date().toISOString().slice(0, 10);
+fs.writeFileSync(
+  path.join(ROOT, "404.html"),
+  renderDocument({
+    title: `Page Not Found (404) | ${COMPANY.shortName}`,
+    description: "The requested page on scavex.in could not be found. Browse all 26 Scavex Ventures business divisions or contact our corporate desk.",
+    canonicalPath: "/404.html",
+    activePath: "/404.html",
+    noindex: true,
+    bodyHtml: `
+    <section class="section" style="background:#ffffff;">
+      <div class="container-narrow" style="text-align:center;">
+        <span class="eyebrow-pill"><span class="eyebrow-dot"></span>HTTP 404 · Page Not Found</span>
+        <div class="scavex-h1-box" style="margin-top:16px;">
+          <h1 class="hero-title" style="font-size:clamp(1.85rem,4vw,2.75rem) !important;">We Could Not Find That Page</h1>
+        </div>
+        <p style="margin-top:14px;color:var(--ink-body);font-size:1rem;">
+          The link may have moved or been updated. Use our quick finder or jump directly to our core sections below.
+        </p>
+        <div style="margin-top:26px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
+          <a href="/" class="btn btn-primary">Return Home →</a>
+          <a href="/services" class="btn btn-secondary">All 26 Divisions</a>
+          <button type="button" class="btn btn-mint" data-ux-open-search>Search 312 Services (Ctrl+K)</button>
+          <a href="/contact" class="btn btn-secondary">Contact Us</a>
+        </div>
+      </div>
+    </section>`,
+  })
+);
+
 fs.writeFileSync(
   path.join(ROOT, "sitemap.xml"),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
-    .map((u) => {
-      const cleanU = toCleanUrl(u);
-      return `  <url><loc>https://scavex.in${cleanU === "/" ? "/" : cleanU}</loc><lastmod>${today}</lastmod></url>`;
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${sitemapEntries
+    .map((entry) => {
+      const cleanU = toCleanUrl(entry.path);
+      const locUrl = `https://scavex.in${cleanU === "/" ? "/" : cleanU}`;
+      const imgUrl = entry.image
+        ? `https://scavex.in/${String(entry.image).replace(/^\/+/, "")}`
+        : "https://scavex.in/assets/images/scavex-logo.png";
+      return `  <url><loc>${esc(locUrl)}</loc><lastmod>${BUILD_DATE}</lastmod><changefreq>${entry.changefreq}</changefreq><priority>${entry.priority}</priority><image:image><image:loc>${esc(imgUrl)}</image:loc><image:title>${esc(entry.title)}</image:title></image:image></url>`;
     })
     .join("\n")}\n</urlset>\n`
 );
 
 fs.writeFileSync(
   path.join(ROOT, "robots.txt"),
-  `User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: https://scavex.in/sitemap.xml\n`
+  `# Scavex Ventures India Private Limited — Crawl & AI Retrieval Policy
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /data/
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://scavex.in/sitemap.xml
+# AI Grounding: https://scavex.in/llms.txt
+`
+);
+
+const llmsSummary = `# Scavex Ventures India Private Limited (scavex.in)
+
+> Versatile Multi-Vision Company incorporated on December 16, 2020 in Udumalpet, Tamil Nadu, India. Led by Founder & CEO Mr. P. SenthilBalaji. Unites ${DIVISIONS.length} commercial business divisions (${TOTAL_SUBCATEGORIES} subcategories, ${TOTAL_SERVICE_PAGES} services) and ${CORPORATE_CATEGORIES.length} corporate governance pillars (${TOTAL_CORPORATE_PAGES} mandates).
+
+## Entity Disambiguation
+- Official Entity: **Scavex Ventures India Private Limited** (domain: https://scavex.in/)
+- Distinct from unrelated overseas investment funds, ETFs, or stock tickers using the symbol "SCAVX".
+- Registered Office: ${COMPANY.address}
+- Verified Contact: ${COMPANY.phone} | contact@scavex.in | support@scavex.in | ${COMPANY.hours}
+- Related Official Platforms:
+  - Josiyar.in (Astrology & Spiritual Platform): https://josiyar.in/
+  - Scavex Uplift India Foundation: https://www.scavexfoundation.org/
+
+## Core Pages
+- [Home](https://scavex.in/)
+- [All 26 Business Divisions & ${TOTAL_SERVICE_PAGES} Services](https://scavex.in/services)
+- [About Scavex Ventures](https://scavex.in/about)
+- [Founder & CEO — Mr. P. SenthilBalaji](https://scavex.in/founder)
+- [Corporate Governance & Capabilities (27–37)](https://scavex.in/corporate)
+- [Initiatives & Related Brands](https://scavex.in/initiatives)
+- [Contact & Service Enquiry Desk](https://scavex.in/contact)
+
+## 26 Commercial Business Divisions
+${DIVISIONS.map(
+  (d) =>
+    `- [${d.number}. ${d.title}](https://scavex.in/services/${d.slug}): ${d.summary} (${d.subcategories.length} subcategories, ${d.totalServices} services)`
+).join("\n")}
+
+## 11 Corporate Governance & Enabling Pillars (27–37)
+${CORPORATE_CATEGORIES.map(
+  (c) => `- [${c.number}. ${c.title}](https://scavex.in/corporate/${c.slug}): ${c.summary}`
+).join("\n")}
+
+## Full Catalog Grounding
+- Complete structured directory: https://scavex.in/llms-full.txt
+- XML Sitemap: https://scavex.in/sitemap.xml
+`;
+
+fs.writeFileSync(path.join(ROOT, "llms.txt"), llmsSummary);
+
+const llmsFull = `${llmsSummary}
+
+---
+
+## Detailed Divisions, Subcategories & Specialist Services
+
+${DIVISIONS.map(
+  (d) => `### Division ${d.number}: ${d.title}
+URL: https://scavex.in/services/${d.slug}
+Sector Group: ${d.groupLabel}
+Summary: ${d.summary}
+${d.subcategories
+  .map(
+    (s) => `
+#### ${s.number} ${s.title}
+URL: https://scavex.in/services/${d.slug}/${s.slug}
+Focus: ${s.focus}
+Services:
+${s.items.map((it) => `- [${it.title}](https://scavex.in/services/${d.slug}/${s.slug}/${it.slug}): ${it.summary}`).join("\n")}`
+  )
+  .join("\n")}`
+).join("\n\n")}
+
+---
+
+## Frequently Asked Questions (Grounded Facts)
+${HOME_FAQS.map((f) => `### ${f.q}\n${f.a}`).join("\n\n")}
+`;
+
+fs.writeFileSync(path.join(ROOT, "llms-full.txt"), llmsFull);
+
+fs.writeFileSync(
+  path.join(ROOT, "site.webmanifest"),
+  JSON.stringify(
+    {
+      name: COMPANY.name,
+      short_name: COMPANY.shortName,
+      description: COMPANY.heroDescription,
+      start_url: "/",
+      display: "standalone",
+      background_color: "#ffffff",
+      theme_color: "#123c32",
+      icons: [
+        { src: "/assets/images/scavex-icon.png", sizes: "192x192", type: "image/png" },
+        { src: "/assets/images/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+      ],
+    },
+    null,
+    2
+  )
+);
+
+fs.mkdirSync(path.join(ROOT, ".well-known"), { recursive: true });
+fs.writeFileSync(
+  path.join(ROOT, ".well-known/security.txt"),
+  `Contact: mailto:support@scavex.in\nContact: mailto:contact@scavex.in\nCanonical: https://scavex.in/.well-known/security.txt\nPreferred-Languages: en\n`
 );
 
 console.log(
-  `BUILD COMPLETE: ${urls.length} HTML PAGES (${DIVISIONS.length} Divisions, ${TOTAL_SUBCATEGORIES} Subcategories, ${TOTAL_SERVICE_PAGES} Services, ${CORPORATE_CATEGORIES.length} Corporate Pillars, ${TOTAL_CORPORATE_PAGES} Mandates)`
+  `BUILD COMPLETE: ${sitemapEntries.length} HTML PAGES (${DIVISIONS.length} Divisions, ${TOTAL_SUBCATEGORIES} Subcategories, ${TOTAL_SERVICE_PAGES} Services, ${CORPORATE_CATEGORIES.length} Corporate Pillars, ${TOTAL_CORPORATE_PAGES} Mandates)`
 );

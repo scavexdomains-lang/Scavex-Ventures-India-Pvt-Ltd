@@ -336,6 +336,13 @@
         searchTerm = catSearchInput.value.trim().toLowerCase();
         applyCategoryFilters();
       });
+
+      const initialQ = new URLSearchParams(window.location.search).get("q");
+      if (initialQ && initialQ.trim()) {
+        catSearchInput.value = initialQ.trim();
+        searchTerm = initialQ.trim().toLowerCase();
+        applyCategoryFilters();
+      }
     }
 
     if (catResetBtn) catResetBtn.addEventListener("click", resetCategoryFilters);

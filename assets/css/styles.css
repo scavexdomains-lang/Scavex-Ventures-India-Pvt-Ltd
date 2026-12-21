@@ -262,6 +262,8 @@ ol {
     linear-gradient(180deg, #f3faf4 0%, #ffffff 100%);
   border-top: 1px solid var(--border-subtle);
   border-bottom: 1px solid var(--border-subtle);
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 650px;
 }
 
 .section-slate {
@@ -269,6 +271,8 @@ ol {
     linear-gradient(180deg, #f7faf9 0%, #ffffff 100%);
   border-top: 1px solid var(--border-slate);
   border-bottom: 1px solid var(--border-slate);
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 650px;
 }
 
 .section-gold {
