@@ -106,7 +106,9 @@ export function renderDivisionPage(div, allDivs) {
             </span>
             <span class="lvl-badge-neutral">${esc(div.groupLabel)}</span>
           </div>
-          <h1 class="lvl2-hero-title">${esc(div.title)}</h1>
+          <div class="scavex-h1-box">
+            <h1 class="lvl2-hero-title">${esc(div.title)}</h1>
+          </div>
           <p class="lvl2-hero-concept" style="color:${esc(theme.accent)};">${esc(div.heroConcept)}</p>
           <p class="lvl2-hero-intro">${esc(div.intro)}</p>
 
@@ -236,7 +238,9 @@ export function renderSubcategoryPage(div, sub) {
             </span>
             <a href="${esc(div.url)}" class="lvl-badge-neutral">Parent: ${esc(div.shortTitle)}</a>
           </div>
-          <h1>${esc(sub.title)}</h1>
+          <div class="scavex-h1-box">
+            <h1>${esc(sub.title)}</h1>
+          </div>
           <p class="lvl3-lead">${esc(sub.overview)}</p>
           <div class="lvl3-why-box">
             <strong>Why It Matters</strong>
@@ -385,7 +389,9 @@ export function renderServiceDetailPage(div, sub, item, itemIdx = 0) {
             </span>
             <a href="${esc(sub.url)}" class="lvl-badge-neutral">${esc(sub.title)}</a>
           </div>
-          <h1>${esc(item.title)}</h1>
+          <div class="scavex-h1-box">
+            <h1>${esc(item.title)}</h1>
+          </div>
           <p class="lvl4-lead">${esc(item.summary)}</p>
           <div class="lvl-action-row">
             <a href="/contact.html?division=${esc(div.slug)}&service=${encodeURIComponent(item.title)}" class="btn btn-primary">Enquire About ${esc(item.title)} →</a>
@@ -649,7 +655,9 @@ export function renderCorporateHubPage(corporateCategories) {
 
       <div class="corp-hero-box">
         <span class="eyebrow-tag">Part 2 · Corporate Structure &amp; Governance (Sections 27–37)</span>
-        <h1>Corporate Information &amp; Institutional Capabilities</h1>
+        <div class="scavex-h1-box">
+          <h1>Corporate Information &amp; Institutional Capabilities</h1>
+        </div>
         <p>Separate from Scavex Ventures' 26 commercial service divisions, our registered Memorandum of Association and corporate structure encompass ${corporateCategories.length} institutional capability areas covering ${totalCorpItems} governance topics—from joint ventures and IP rights to treasury, employee welfare, and global branch administration.</p>
         <div class="lvl-action-row">
           <a href="#corp-grid" class="btn btn-primary">Browse 11 Corporate Sections ↓</a>
@@ -712,7 +720,9 @@ export function renderCorporateCategoryPage(cap, corporateCategories) {
       <div class="lvl3-hero-split">
         <div class="lvl3-hero-left">
           <span class="eyebrow-tag">Corporate Section ${esc(cap.number)} of 37</span>
-          <h1>${esc(cap.title)}</h1>
+          <div class="scavex-h1-box">
+            <h1>${esc(cap.title)}</h1>
+          </div>
           <p class="lvl3-lead">${esc(cap.intro)}</p>
           <div class="lvl-action-row">
             <a href="#corp-items-list" class="btn btn-primary">Explore ${cap.totalItems} Capabilities ↓</a>
@@ -791,7 +801,9 @@ export function renderServicesDirectoryPage(allDivisions, mainGridHtml) {
 
       <div class="corp-hero-box">
         <span class="eyebrow-tag">Complete Service Catalog · ${allDivisions.length} Divisions · ${totalSvcs} Services</span>
-        <h1>All Scavex Business Divisions &amp; Services</h1>
+        <div class="scavex-h1-box">
+          <h1>All Scavex Business Divisions &amp; Services</h1>
+        </div>
         <p>From Vedic Astrology to Artificial Intelligence—select any of Scavex Ventures' ${allDivisions.length} commercial business divisions below to explore its ${totalSubs} focused subcategories and ${totalSvcs} specialist services.</p>
         <div class="lvl-kpi-strip">
           <div class="lvl-kpi-box">
@@ -848,7 +860,9 @@ export function renderCorporateItemPage(cap, item) {
 
       <div class="corp-item-hero-box">
         <span class="eyebrow-tag">Corporate Governance ${esc(item.number)} · ${esc(cap.title)}</span>
-        <h1>${esc(item.title)}</h1>
+        <div class="scavex-h1-box">
+          <h1>${esc(item.title)}</h1>
+        </div>
         <p class="lvl4-lead">${esc(item.whatItIs)}</p>
         <div class="lvl-action-row">
           <a href="/contact.html?division=general-corporate&subject=${encodeURIComponent(item.title)}" class="btn btn-primary">Institutional Enquiry →</a>

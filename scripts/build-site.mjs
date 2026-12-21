@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { COMPANY } from "./catalog.mjs";
-import { DIVISIONS, getDivisionGroups } from "./divisions-data.mjs";
+import { DIVISIONS, DIVISION_GROUPS } from "./divisions-data.mjs";
 import { CORPORATE_CATEGORIES } from "./corporate-data.mjs";
 import {
   renderPillHeading,
@@ -90,9 +90,20 @@ function toCleanUrl(rawPath) {
 
 function renderHeader(activePath) {
   const cleanActive = toCleanUrl(activePath).split(/[?#]/)[0];
-  const megaCards = DIVISIONS.map(
-    (div) => `
-    <a href="/services/${esc(div.slug)}" class="mega-cat-card mega-cat-direct">
+  const megaCards = DIVISIONS.map((div) => {
+    const groupSlug = div.group;
+    const megaKw = [
+      div.number,
+      div.title,
+      div.shortTitle,
+      div.group,
+      div.summary,
+      ...div.subcategories.flatMap((s) => [s.title, ...s.items.map((it) => it.title)]),
+    ]
+      .join(" ")
+      .toLowerCase();
+    return `
+    <a href="/services/${esc(div.slug)}" class="mega-cat-card mega-cat-direct" data-mega-group="${esc(groupSlug)}" data-mega-keywords="${esc(megaKw)}">
       <div class="mega-cat-head">
         <span class="mega-cat-num">${esc(div.number)}</span>
         <span class="mega-cat-subpill">${div.subcategories.length} Sub · ${div.totalServices} Pages</span>
@@ -100,24 +111,32 @@ function renderHeader(activePath) {
       <div class="mega-cat-title">${esc(div.shortTitle)}</div>
       <p class="mega-cat-mini">${esc(div.summary)}</p>
       <span class="mega-cat-go">Explore Division →</span>
-    </a>`
-  ).join("");
+    </a>`;
+  }).join("");
 
-  const mobileDivRows = DIVISIONS.map(
-    (div) => `
-    <a href="/services/${esc(div.slug)}/index.html" class="mobile-div-row">
+  const mobileDivRows = DIVISIONS.map((div) => {
+    const mobKw = [
+      div.number,
+      div.title,
+      div.shortTitle,
+      div.group,
+      ...div.subcategories.flatMap((s) => [s.title, ...s.items.map((it) => it.title)]),
+    ]
+      .join(" ")
+      .toLowerCase();
+    return `
+    <a href="/services/${esc(div.slug)}/index.html" class="mobile-div-row" data-mobile-keywords="${esc(mobKw)}">
       <span class="mobile-div-num">${esc(div.number)}</span>
       <span class="mobile-div-body">
         <strong>${esc(div.title)}</strong>
         <small>${div.subcategories.length} Subcategories · ${div.totalServices} Services</small>
       </span>
       <span class="mobile-div-arrow" aria-hidden="true">→</span>
-    </a>`
-  ).join("");
+    </a>`;
+  }).join("");
 
   return `
   <header class="site-header">
-    <div class="header-brand-stripe"></div>
     <div id="header-nav-shell" class="container header-inner">
       <a href="/index.html" class="brand-link" aria-label="Scavex Ventures India Private Limited Home">
         <img src="/assets/images/scavex-logo.png" alt="Scavex Ventures India Private Limited Logo" width="160" height="50">
@@ -158,7 +177,7 @@ function renderHeader(activePath) {
               26 Commercial Business Divisions (${TOTAL_SUBCATEGORIES} Subcategories · ${TOTAL_SERVICE_PAGES} Services)
             </p>
             <p style="font-size:0.86rem;color:var(--ink-body);margin-top:2px;">
-              Select any Main Division below or open the dedicated Services Directory page.
+              Filter by sector or keyword below, or open the guided Services Directory.
             </p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -166,9 +185,25 @@ function renderHeader(activePath) {
             <a href="/corporate/index.html" class="btn btn-mint btn-sm">Corporate Capabilities</a>
           </div>
         </div>
+        <div class="mega-filter-bar">
+          <div class="mega-filter-chips" role="group" aria-label="Filter divisions by sector">
+            <button type="button" class="mega-filter-chip" data-mega-filter="all" aria-pressed="true">All (${DIVISIONS.length})</button>
+            ${DIVISION_GROUPS
+              .map(
+                (g) =>
+                  `<button type="button" class="mega-filter-chip" data-mega-filter="${esc(g.id)}" aria-pressed="false">${esc(g.label)}</button>`
+              )
+              .join("")}
+          </div>
+          <div>
+            <label for="mega-menu-search" class="visually-hidden">Filter divisions or services</label>
+            <input id="mega-menu-search" type="search" class="mega-search-input" placeholder="Filter 26 divisions or services...">
+          </div>
+        </div>
         <div class="mega-menu-grid mega-menu-grid-26">
           ${megaCards}
         </div>
+        <p id="mega-menu-empty" hidden style="padding:18px;text-align:center;font-size:0.88rem;color:var(--ink-muted);">No matching business divisions found. Try another keyword or click &ldquo;All (${DIVISIONS.length})&rdquo;.</p>
       </div>
     </div>
 
@@ -185,7 +220,7 @@ function renderHeader(activePath) {
             <ul class="mobile-nav-list">
               <li><a href="/" class="mobile-nav-link" ${cleanActive === "/" ? 'aria-current="page"' : ""}>Home</a></li>
               <li><a href="/about" class="mobile-nav-link" ${cleanActive === "/about" ? 'aria-current="page"' : ""}>About Us</a></li>
-              <li><a href="/founder" class="mobile-nav-link" ${cleanActive === "/founder" ? 'aria-current="page"' : ""}>Founder &amp; MD</a></li>
+              <li><a href="/founder" class="mobile-nav-link" ${cleanActive === "/founder" ? 'aria-current="page"' : ""}>Founder &amp; CEO</a></li>
               <li><a href="/services" class="mobile-nav-link" ${cleanActive.startsWith("/services") ? 'aria-current="page"' : ""}>Our Services (26 Divisions)</a></li>
               <li><a href="/corporate" class="mobile-nav-link" ${cleanActive.startsWith("/corporate") ? 'aria-current="page"' : ""}>Corporate Governance (11 Pillars)</a></li>
               <li><a href="/initiatives" class="mobile-nav-link" ${cleanActive === "/initiatives" ? 'aria-current="page"' : ""}>Initiatives</a></li>
@@ -193,10 +228,18 @@ function renderHeader(activePath) {
             </ul>
           </nav>
 
-          <p style="margin:18px 0 8px;font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--scavex-green-accessible);">26 Commercial Divisions</p>
-          <div style="display:flex;flex-direction:column;gap:8px;">
+          <div class="mobile-filter-wrap">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <p style="font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--scavex-green-accessible);">26 Commercial Divisions</p>
+              <span id="mobile-cat-count" class="cat-count-status">${DIVISIONS.length} of ${DIVISIONS.length}</span>
+            </div>
+            <label for="mobile-cat-filter" class="visually-hidden">Search 26 commercial divisions</label>
+            <input id="mobile-cat-filter" type="search" class="cat-quick-search" placeholder="Search 26 divisions or services...">
+          </div>
+          <div id="mobile-div-list" style="display:flex;flex-direction:column;gap:8px;">
             ${mobileDivRows}
           </div>
+          <p id="mobile-cat-empty" hidden style="padding:14px 4px;font-size:0.84rem;color:var(--ink-muted);text-align:center;">No matching divisions found.</p>
         </div>
         <div class="mobile-drawer-foot">
           <a href="/index.html#what-we-offer" class="btn btn-primary">Explore 26 Divisions →</a>
@@ -243,7 +286,7 @@ function renderFooter() {
           <ul class="footer-links">
             <li><a href="/index.html">Home</a></li>
             <li><a href="/about.html">About Us</a></li>
-            <li><a href="/founder.html">Founder &amp; MD</a></li>
+            <li><a href="/founder.html">Founder &amp; CEO</a></li>
             <li><a href="/corporate/index.html" style="font-weight:700;color:var(--scavex-green-accessible);">Corporate Capabilities (27–37)</a></li>
             <li><a href="/initiatives.html">Initiatives &amp; Brands</a></li>
             <li><a href="/contact.html">Contact Us</a></li>
@@ -271,6 +314,7 @@ function renderFooter() {
         </p>
         <div class="footer-legal-bar">
           <p>© 2020–2026 ${esc(COMPANY.name)}. All Rights Reserved.</p>
+          <p class="footer-watermark">site by Coralgenz Global</p>
           <div class="footer-legal-links">
             <a href="/privacy-policy.html">Privacy Policy</a>
             <a href="/terms.html">Terms &amp; Conditions</a>
@@ -280,6 +324,52 @@ function renderFooter() {
       </div>
     </div>
   </footer>`;
+}
+
+function getParentContext(cleanCanon) {
+  if (!cleanCanon || cleanCanon === "/") return null;
+  const parts = cleanCanon.replace(/^\/+/, "").split("/").filter(Boolean);
+  if (parts[0] === "services") {
+    if (parts.length === 1) return { href: "/", label: "Home", enquireHref: "/contact" };
+    if (parts.length === 2) return { href: "/services", label: "All 26 Divisions", enquireHref: `/contact?division=${encodeURIComponent(parts[1])}` };
+    if (parts.length === 3) return { href: `/services/${parts[1]}`, label: "Parent Division", enquireHref: `/contact?division=${encodeURIComponent(parts[1])}&subcategory=${encodeURIComponent(parts[2])}` };
+    return { href: `/services/${parts[1]}/${parts[2]}`, label: "Parent Subcategory", enquireHref: `/contact?division=${encodeURIComponent(parts[1])}&subcategory=${encodeURIComponent(parts[2])}&service=${encodeURIComponent(parts[3])}` };
+  }
+  if (parts[0] === "corporate") {
+    if (parts.length === 1) return { href: "/", label: "Home", enquireHref: "/contact?scope=corporate" };
+    if (parts.length === 2) return { href: "/corporate", label: "Corporate Hub", enquireHref: `/contact?scope=corporate&division=${encodeURIComponent(parts[1])}` };
+    return { href: `/corporate/${parts[1]}`, label: "Corporate Pillar", enquireHref: `/contact?scope=corporate&division=${encodeURIComponent(parts[1])}&service=${encodeURIComponent(parts[2])}` };
+  }
+  return { href: "/", label: "Home", enquireHref: "/contact" };
+}
+
+function renderPageNavStrip(cleanCanon) {
+  const ctx = getParentContext(cleanCanon);
+  if (!ctx) return "";
+  const isContact = cleanCanon === "/contact";
+  return `
+  <div class="page-nav-strip">
+    <div class="container page-nav-inner">
+      <div class="page-nav-left">
+        <button type="button" class="page-back-btn" data-smart-back data-fallback-href="${esc(ctx.href)}">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <span>Go Back</span>
+        </button>
+        <a href="${esc(ctx.href)}" class="page-parent-pill">↑ ${esc(ctx.label)}</a>
+      </div>
+      <div class="page-nav-actions">
+        <button type="button" class="page-util-btn" data-ux-open-search>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>Find Service</span>
+        </button>
+        <button type="button" class="page-util-btn" data-copy-link>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Share Link</span>
+        </button>
+        ${!isContact ? `<a href="${esc(ctx.enquireHref)}" class="page-util-btn" style="border-color:var(--scavex-green-accessible);color:var(--scavex-green-accessible);">Enquire →</a>` : ""}
+      </div>
+    </div>
+  </div>`;
 }
 
 function renderDocument({ title, description, canonicalPath, activePath, bodyHtml, includeIntro = false, jsonLd = null, keywords = "", ogImage = "/assets/images/scavex-logo.png" }) {
@@ -366,6 +456,7 @@ function renderDocument({ title, description, canonicalPath, activePath, bodyHtm
   }
   ${renderHeader(activePath)}
   <main id="main-content">
+    ${renderPageNavStrip(cleanCanon)}
     ${bodyHtml}
   </main>
   ${renderFooter()}`);
@@ -401,7 +492,7 @@ function renderDocument({ title, description, canonicalPath, activePath, bodyHtm
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png?v=3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/styles.css">
   <script type="application/ld+json">${JSON.stringify(pageSchemaGraph)}</script>
 </head>
@@ -471,22 +562,66 @@ const searchEntries = [
   ),
 ];
 
+const catalogTree = {
+  divisions: DIVISIONS.map((d) => ({
+    number: d.number,
+    slug: d.slug,
+    title: d.title,
+    shortTitle: d.shortTitle,
+    group: d.group,
+    groupLabel: d.groupLabel,
+    url: `/services/${d.slug}`,
+    subcategories: d.subcategories.map((s) => ({
+      number: s.number,
+      slug: s.slug,
+      title: s.title,
+      url: `/services/${d.slug}/${s.slug}`,
+      items: s.items.map((it) => ({
+        number: it.number,
+        slug: it.slug,
+        title: it.title,
+        url: `/services/${d.slug}/${s.slug}/${it.slug}`,
+      })),
+    })),
+  })),
+  corporate: CORPORATE_CATEGORIES.map((c) => ({
+    number: c.number,
+    slug: c.slug,
+    title: c.title,
+    shortTitle: c.shortTitle,
+    url: `/corporate/${c.slug}`,
+    items: c.items.map((it) => ({
+      number: it.number,
+      slug: it.slug,
+      title: it.title,
+      url: `/corporate/${c.slug}/${it.slug}`,
+    })),
+  })),
+};
+
 fs.writeFileSync(
   path.join(ROOT, "assets/js/catalog-data.js"),
-  `window.SCAVEX_SEARCH_INDEX = ${JSON.stringify(searchEntries)};\n`
+  `window.SCAVEX_SEARCH_INDEX = ${JSON.stringify(searchEntries)};\nwindow.SCAVEX_CATALOG_TREE = ${JSON.stringify(catalogTree)};\n`
 );
 
 /* ============================================================
    HOMEPAGE #what-we-offer: ONLY 26 MAIN CUSTOMER DIVISIONS
    ============================================================ */
 function renderHomeMainServicesSection() {
-  const groups = getDivisionGroups();
-
   const cards = DIVISIONS.map((div, idx) => {
-    const groupSlug = slugifyGroup(div.group);
-    const kw = [div.number, div.title, div.shortTitle, div.group, div.summary, ...div.subcategories.map((s) => s.title)]
+    const groupSlug = div.group;
+    const kw = [
+      div.number,
+      div.title,
+      div.shortTitle,
+      div.group,
+      div.summary,
+      ...div.subcategories.flatMap((s) => [s.title, ...s.items.map((it) => it.title)]),
+    ]
       .join(" ")
       .toLowerCase();
+    const previewSubs = div.subcategories.slice(0, 3);
+    const extraCount = Math.max(0, div.subcategories.length - previewSubs.length);
 
     return `
     <a href="/services/${esc(div.slug)}/index.html" class="main-svc-card reveal" data-cat-group="${esc(groupSlug)}" data-cat-keywords="${esc(kw)}">
@@ -498,6 +633,10 @@ function renderHomeMainServicesSection() {
         <span class="main-svc-kicker">Division ${esc(div.number)} · ${esc(div.group)}</span>
         <h3 class="main-svc-title">${esc(div.title)}</h3>
         <p class="main-svc-desc">${esc(div.summary)}</p>
+        <div class="main-svc-subpills" aria-label="Featured subcategories">
+          ${previewSubs.map((s) => `<span class="main-svc-subpill">${esc(s.title)}</span>`).join("")}
+          ${extraCount > 0 ? `<span class="main-svc-subpill">+${extraCount} more</span>` : ""}
+        </div>
         <div class="main-svc-foot">
           <span class="main-svc-cta-label">View Subcategories</span>
           <span class="main-svc-arrow-circle" aria-hidden="true">
@@ -511,22 +650,25 @@ function renderHomeMainServicesSection() {
   return `
   <p class="section-lead-clean reveal">Select any of our 26 main business divisions below to open its subcategories and individual specialist service pages.</p>
 
-  <div class="main-svc-toolbar reveal">
+  <search class="main-svc-toolbar reveal" aria-label="Filter 26 business divisions">
     <div class="cat-filter-chips" role="group" aria-label="Filter 26 business divisions by sector">
       <button type="button" class="cat-filter-chip" data-cat-group-filter="all" aria-pressed="true">All (${DIVISIONS.length})</button>
-      ${groups
+      ${DIVISION_GROUPS
         .map(
           (g) =>
-            `<button type="button" class="cat-filter-chip" data-cat-group-filter="${esc(slugifyGroup(g))}" aria-pressed="false">${esc(g)}</button>`
+            `<button type="button" class="cat-filter-chip" data-cat-group-filter="${esc(g.id)}" aria-pressed="false">${esc(g.label)}</button>`
         )
         .join("")}
     </div>
     <div class="cat-filter-meta">
-      <label for="cat-quick-search" class="visually-hidden">Search 26 business divisions</label>
-      <input id="cat-quick-search" type="search" class="cat-quick-search" placeholder="Search 26 divisions...">
+      <label for="cat-quick-search" class="visually-hidden">Search 26 divisions, subcategories, or services</label>
+      <input id="cat-quick-search" type="search" class="cat-quick-search" placeholder="Search divisions or 313 services...">
       <span id="cat-count-status" class="cat-count-status">${DIVISIONS.length} of ${DIVISIONS.length}</span>
+      <button type="button" id="cat-filter-reset" class="btn btn-secondary btn-sm" hidden>Reset</button>
     </div>
-  </div>
+  </search>
+
+  <div id="cat-deep-matches" class="cat-deep-matches" hidden></div>
 
   <div id="main-categories-grid" class="main-svc-grid">
     ${cards}
@@ -534,7 +676,8 @@ function renderHomeMainServicesSection() {
 
   <div id="cat-filter-empty" hidden class="info-panel" style="margin-top:20px;text-align:center;">
     <p style="font-weight:700;">No business divisions matched that search or sector filter.</p>
-    <p style="font-size:0.88rem;color:var(--ink-body);margin-top:4px;">Click &ldquo;All (${DIVISIONS.length})&rdquo; above to show every business division.</p>
+    <p style="font-size:0.88rem;color:var(--ink-body);margin-top:4px;">Reset the filter below to show all ${DIVISIONS.length} business divisions.</p>
+    <button type="button" id="cat-empty-reset-btn" class="btn btn-primary btn-sm" style="margin-top:12px;">Show All ${DIVISIONS.length} Divisions</button>
   </div>`;
 }
 
@@ -551,9 +694,11 @@ const homeBody = `
           <span class="badge-dot-pulse"></span>
           <span>${esc(COMPANY.heroEyebrow)}</span>
         </div>
-        <h1 class="hero-title">
-          Premium Brand for <span class="text-brand-gradient">Premiers.</span>
-        </h1>
+        <div class="scavex-h1-box">
+          <h1 class="hero-title">
+            Premium Brand for <span class="text-brand-gradient">Premiers.</span>
+          </h1>
+        </div>
         <p class="hero-subtitle-accent">${esc(COMPANY.tagline)}</p>
         <p class="hero-desc">${esc(COMPANY.heroDescription)}</p>
 
@@ -614,7 +759,7 @@ const homeBody = `
               SCAVEX VENTURES <span class="text-brand-gradient">INDIA PVT LTD</span>
             </h3>
             <p style="margin-top:14px;font-size:0.96rem;color:var(--ink-body);line-height:1.7;">
-              Operating as a true <strong>Versatile Multi-Vision Company</strong>, ${esc(COMPANY.name)} provides <strong>All Kind of comprehensive solutions across every major sector</strong>—spanning Vedic Astrology, Cinema, Maritime Engineering, Politics &amp; Public Affairs, Corporate Advisory, Agriculture, Industrial Manufacturing, Infrastructure, Healthcare, Textiles, Environmental Recovery, and Artificial Intelligence across ${DIVISIONS.length} business divisions. Guided by Founder &amp; Managing Director <strong>${esc(COMPANY.founder.name)}</strong> (Mechanical Engineering, Naval Architecture &amp; Owner's Representative on <em>Sindhu Sadhana</em>, IMO 9608855), we connect specialised expertise to boost per capita income and advance national economic development.
+              Operating as a true <strong>Versatile Multi-Vision Company</strong>, ${esc(COMPANY.name)} provides <strong>All Kind of comprehensive solutions across every major sector</strong>—spanning Vedic Astrology, Cinema, Maritime Engineering, Politics &amp; Public Affairs, Corporate Advisory, Agriculture, Industrial Manufacturing, Infrastructure, Healthcare, Textiles, Environmental Recovery, and Artificial Intelligence across ${DIVISIONS.length} business divisions. Guided by Founder &amp; CEO <strong>${esc(COMPANY.founder.name)}</strong> (Mechanical Engineering, Naval Architecture &amp; Owner's Representative on <em>Sindhu Sadhana</em>, IMO 9608855), we connect specialised expertise to boost per capita income and advance national economic development.
             </p>
             <div class="about-pillars-mini">
               <span class="about-mini-chip"><span class="eyebrow-dot"></span>A-to-Z All-Sector Solutions</span>
@@ -835,7 +980,7 @@ const homeBody = `
   <section class="section" style="background:#ffffff;">
     <div class="container">
       ${renderArchHead({
-        title: "Founder & Managing Director",
+        title: "Founder & CEO",
         actionHref: "/founder.html",
         icon: "briefcase",
       })}
@@ -844,11 +989,11 @@ const homeBody = `
         <div class="founder-exec-grid">
           <div class="founder-exec-media">
             <div class="founder-exec-portrait-box">
-              <img class="founder-exec-img" src="/assets/images/founder-senthilbalaji.jpg" alt="Mr. P. SenthilBalaji, Founder, Managing Director and Vedic Astrologer of Scavex Ventures India Private Limited" loading="lazy">
+              <img class="founder-exec-img" src="/assets/images/founder-senthilbalaji.jpg" alt="Mr. P. SenthilBalaji, Founder, CEO and Vedic Astrologer of Scavex Ventures India Private Limited" loading="lazy">
             </div>
             <div class="founder-exec-nameplate">
               <strong>${esc(COMPANY.founder.name)}</strong>
-              <span>Founder &amp; Managing Director</span>
+              <span>Founder &amp; CEO</span>
               <small>Naval Architect · Renowned Vedic Astrologer</small>
             </div>
           </div>
@@ -931,7 +1076,7 @@ const homeBody = `
             </div>
           </div>
           <div style="margin-top:22px;">
-            <a href="/services/government-schemes-and-development-support/social-welfare/social-welfare-schemes.html" class="btn btn-primary btn-sm">Explore Foundation Details →</a>
+            <a href="https://www.scavexfoundation.org/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Explore Foundation Details ↗</a>
           </div>
         </article>
 
@@ -1031,7 +1176,7 @@ fs.writeFileSync(
           <div class="founder-split" style="align-items:start;">
             <div>
               <div class="founder-portrait-frame" style="margin-bottom:18px;">
-                <img class="founder-portrait-img" src="/assets/images/founder-senthilbalaji.jpg" alt="Mr. P. SenthilBalaji, Founder and Managing Director" loading="lazy">
+                <img class="founder-portrait-img" src="/assets/images/founder-senthilbalaji.jpg" alt="Mr. P. SenthilBalaji, Founder & CEO" loading="lazy">
                 <div class="founder-portrait-caption">
                   <strong>${esc(COMPANY.founder.name)}</strong>
                   <span>${esc(COMPANY.founder.role)}</span>
@@ -1116,7 +1261,7 @@ fs.writeFileSync(
                 Operates distinctly from Scavex commercial divisions. Not a government agency and does not guarantee grant or scheme approval.
               </div>
               <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;">
-                <a href="/services/government-schemes-and-development-support/social-welfare/social-welfare-schemes.html" class="btn btn-primary btn-sm">View Initiative Page →</a>
+                <a href="https://www.scavexfoundation.org/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Visit Scavex Foundation ↗</a>
                 <a href="/contact.html?division=government-schemes-and-development-support" class="btn btn-secondary btn-sm">Connect With Desk</a>
               </div>
             </div>
@@ -1175,42 +1320,153 @@ fs.writeFileSync(
             </div>
           </div>
 
-          <div class="info-panel" style="padding:clamp(22px,4vw,32px);display:flex;flex-direction:column;gap:18px;">
+          <div class="info-panel" style="padding:clamp(22px,4vw,34px);display:flex;flex-direction:column;gap:20px;">
             <div>
-              <span class="eyebrow-pill"><span class="eyebrow-dot"></span>Direct Communication</span>
-              <h3 style="margin-top:10px;font-family:var(--font-display);font-size:1.45rem;font-weight:700;">Connect Directly With Our Corporate Desk</h3>
+              <span class="eyebrow-pill"><span class="eyebrow-dot"></span>Guided Service Enquiry</span>
+              <h3 style="margin-top:10px;font-size:clamp(1.02rem,1.6vw,1.26rem);">Select Your Required Service &amp; Submit Enquiry</h3>
               <p style="margin-top:8px;font-size:0.93rem;line-height:1.65;color:var(--ink-body);">
-                Whether you require services from our 26 commercial divisions (from Astrology and Cinema to Maritime Engineering and Artificial Intelligence) or institutional discussions under Pillars 27–37, reach our team directly through verified channels below:
+                Choose the exact business division, subcategory, and specialist service below so your enquiry reaches the right desk immediately.
               </p>
             </div>
 
-            <div class="contact-capsule">
-              <div>
-                <p style="font-size:0.72rem;font-weight:800;text-transform:uppercase;color:var(--ink-muted);">Direct Corporate Telephone</p>
-                <p style="font-weight:700;color:var(--ink-primary);margin-top:2px;">${esc(COMPANY.phone)}</p>
-              </div>
-              <a href="${esc(COMPANY.phoneHref)}" class="btn btn-primary btn-sm">Call Desk →</a>
-            </div>
+            <form id="scavex-contact-form" novalidate>
+              <fieldset style="border:1px solid #d8e7dc;border-radius:16px;padding:16px;background:#fafdfb;margin-bottom:18px;">
+                <legend style="padding:0 8px;font-size:0.78rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--scavex-green-accessible);">1. Service / Division Selection</legend>
 
-            <div class="contact-capsule">
-              <div>
-                <p style="font-size:0.72rem;font-weight:800;text-transform:uppercase;color:var(--ink-muted);">Official Business Email</p>
-                <p style="font-weight:700;color:var(--ink-primary);margin-top:2px;">contact@scavex.in</p>
-              </div>
-              <a href="mailto:contact@scavex.in?subject=Business%20Enquiry%20-%20Scavex%20Ventures" class="btn btn-secondary btn-sm">Send Email →</a>
-            </div>
+                <div class="contact-scope-tabs" role="radiogroup" aria-label="Enquiry Category Scope">
+                  <label class="contact-scope-label">
+                    <input type="radio" name="enquiryScope" value="service" checked>
+                    <span>Commercial Services (01–26)</span>
+                  </label>
+                  <label class="contact-scope-label">
+                    <input type="radio" name="enquiryScope" value="corporate">
+                    <span>Corporate Pillars (27–37)</span>
+                  </label>
+                  <label class="contact-scope-label">
+                    <input type="radio" name="enquiryScope" value="general">
+                    <span>General Corporate</span>
+                  </label>
+                </div>
 
-            <div class="contact-capsule">
-              <div>
-                <p style="font-size:0.72rem;font-weight:800;text-transform:uppercase;color:var(--ink-muted);">Support &amp; Documentation</p>
-                <p style="font-weight:700;color:var(--ink-primary);margin-top:2px;">support@scavex.in</p>
-              </div>
-              <a href="mailto:support@scavex.in?subject=Support%20Request%20-%20Scavex%20Ventures" class="btn btn-mint btn-sm">Email Support →</a>
-            </div>
+                <div id="contact-service-pickers">
+                  <div class="scavex-form-group">
+                    <label for="contact-division" class="scavex-label">Business Division <span aria-hidden="true">*</span></label>
+                    <select id="contact-division" name="division" class="scavex-select" required>
+                      <option value="">Choose a business division (01–26)...</option>
+                      ${DIVISIONS.map((d) => `<option value="${esc(d.slug)}">${esc(d.number)}. ${esc(d.title)}</option>`).join("")}
+                    </select>
+                    <span id="err-division" class="field-error" hidden></span>
+                  </div>
 
-            <div style="padding-top:12px;border-top:1px solid #e4eee6;display:flex;flex-wrap:wrap;gap:10px;">
-              <a href="/services" class="btn btn-secondary btn-sm">Browse All 26 Divisions</a>
-              <a href="/corporate" class="btn btn-mint btn-sm">Corporate Governance (27–37)</a>
+                  <div class="contact-form-grid-2">
+                    <div class="scavex-form-group">
+                      <label for="contact-subcategory" class="scavex-label">Subcategory</label>
+                      <select id="contact-subcategory" name="subcategory" class="scavex-select">
+                        <option value="">All / Entire Division</option>
+                      </select>
+                    </div>
+                    <div class="scavex-form-group">
+                      <label for="contact-service-item" class="scavex-label">Specific Service</label>
+                      <select id="contact-service-item" name="service" class="scavex-select">
+                        <option value="">General Enquiry in Selection</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="contact-corporate-pickers" hidden>
+                  <div class="contact-form-grid-2">
+                    <div class="scavex-form-group">
+                      <label for="contact-corp-pillar" class="scavex-label">Corporate Governance Pillar (27–37) <span aria-hidden="true">*</span></label>
+                      <select id="contact-corp-pillar" class="scavex-select">
+                        <option value="">Choose a corporate pillar (27–37)...</option>
+                        ${CORPORATE_CATEGORIES.map((c) => `<option value="${esc(c.slug)}">${esc(c.number)}. ${esc(c.title)}</option>`).join("")}
+                      </select>
+                    </div>
+                    <div class="scavex-form-group">
+                      <label for="contact-corp-mandate" class="scavex-label">Governance Mandate</label>
+                      <select id="contact-corp-mandate" class="scavex-select">
+                        <option value="">General Pillar Discussion</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="contact-selected-banner" class="selected-svc-banner" hidden>
+                  <div>
+                    <span style="font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:var(--scavex-green-accessible);">Selected Routing</span>
+                    <p id="contact-selected-summary" style="font-weight:700;color:var(--ink-primary);font-size:0.9rem;margin-top:2px;"></p>
+                  </div>
+                  <a id="contact-selected-link" href="/services" class="btn btn-mint btn-sm">Review Page →</a>
+                </div>
+              </fieldset>
+
+              <fieldset style="border:1px solid #d8e7dc;border-radius:16px;padding:16px;background:#ffffff;margin-bottom:18px;">
+                <legend style="padding:0 8px;font-size:0.78rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--scavex-green-accessible);">2. Your Contact Details</legend>
+
+                <div class="contact-form-grid-2">
+                  <div class="scavex-form-group">
+                    <label for="contact-name" class="scavex-label">Full Name <span aria-hidden="true">*</span></label>
+                    <input id="contact-name" name="name" type="text" class="scavex-field" autocomplete="name" required minlength="2" maxlength="120" aria-describedby="err-name" placeholder="Your full name">
+                    <span id="err-name" class="field-error" hidden></span>
+                  </div>
+                  <div class="scavex-form-group">
+                    <label for="contact-phone" class="scavex-label">Phone / WhatsApp <span aria-hidden="true">*</span></label>
+                    <input id="contact-phone" name="phone" type="tel" class="scavex-field" autocomplete="tel" required minlength="7" maxlength="20" aria-describedby="err-phone" placeholder="+91 98765 43210">
+                    <span id="err-phone" class="field-error" hidden></span>
+                  </div>
+                </div>
+
+                <div class="contact-form-grid-2">
+                  <div class="scavex-form-group">
+                    <label for="contact-email" class="scavex-label">Email Address <span aria-hidden="true">*</span></label>
+                    <input id="contact-email" name="email" type="email" class="scavex-field" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" required maxlength="180" aria-describedby="err-email" placeholder="you@company.com">
+                    <span id="err-email" class="field-error" hidden></span>
+                  </div>
+                  <div class="scavex-form-group">
+                    <label for="contact-subject" class="scavex-label">Enquiry Subject <span aria-hidden="true">*</span></label>
+                    <input id="contact-subject" name="subject" type="text" class="scavex-field" required minlength="3" maxlength="200" aria-describedby="err-subject" placeholder="Brief topic of enquiry">
+                    <span id="err-subject" class="field-error" hidden></span>
+                  </div>
+                </div>
+
+                <div class="scavex-form-group" style="margin-bottom:0;">
+                  <label for="contact-message" class="scavex-label">Requirement / Project Brief <span aria-hidden="true">*</span></label>
+                  <textarea id="contact-message" name="message" class="scavex-field" rows="4" required minlength="10" maxlength="3000" aria-describedby="err-message" placeholder="Share your goals, timeline, location, or specific requirements..."></textarea>
+                  <span id="err-message" class="field-error" hidden></span>
+                </div>
+
+                <div class="visually-hidden" aria-hidden="true">
+                  <label for="contact-website">Leave blank</label>
+                  <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+              </fieldset>
+
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+                <button id="contact-submit-btn" type="submit" class="btn btn-primary">
+                  Submit Service Enquiry <span class="btn-arrow" aria-hidden="true">→</span>
+                </button>
+                <span style="font-size:0.78rem;color:var(--ink-muted);">Or call <a href="${esc(COMPANY.phoneHref)}" style="font-weight:700;color:var(--scavex-green-accessible);">${esc(COMPANY.phone)}</a></span>
+              </div>
+
+              <div id="contact-form-status" class="form-status-card" role="status" aria-live="polite" hidden></div>
+            </form>
+
+            <div style="padding-top:16px;border-top:1px solid #e4eee6;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
+              <div class="contact-capsule">
+                <div>
+                  <p style="font-size:0.7rem;font-weight:800;text-transform:uppercase;color:var(--ink-muted);">Direct Telephone</p>
+                  <p style="font-weight:700;color:var(--ink-primary);margin-top:2px;">${esc(COMPANY.phone)}</p>
+                </div>
+                <a href="${esc(COMPANY.phoneHref)}" class="btn btn-mint btn-sm">Call →</a>
+              </div>
+              <div class="contact-capsule">
+                <div>
+                  <p style="font-size:0.7rem;font-weight:800;text-transform:uppercase;color:var(--ink-muted);">Business Email</p>
+                  <p style="font-weight:700;color:var(--ink-primary);margin-top:2px;">contact@scavex.in</p>
+                </div>
+                <a href="mailto:contact@scavex.in?subject=Business%20Enquiry%20-%20Scavex%20Ventures" class="btn btn-secondary btn-sm">Email →</a>
+              </div>
             </div>
           </div>
         </div>
@@ -1306,9 +1562,9 @@ const founderJsonLd = {
 fs.writeFileSync(
   path.join(ROOT, "founder.html"),
   renderDocument({
-    title: `${COMPANY.founder.name} | Founder, Managing Director & Vedic Astrologer | ${COMPANY.shortName}`,
+    title: `${COMPANY.founder.name} | Founder & CEO & Vedic Astrologer | ${COMPANY.shortName}`,
     description:
-      "Official profile of Mr. P. SenthilBalaji — Founder & Managing Director of Scavex Ventures India Private Limited, Mechanical Engineer & Naval Architect (Vik-Sandvik / Wartsila), and Accomplished Vedic Astrologer leading Josiyar.in.",
+      "Official profile of Mr. P. SenthilBalaji — Founder & CEO of Scavex Ventures India Private Limited, Mechanical Engineer & Naval Architect (Vik-Sandvik / Wartsila), and Accomplished Vedic Astrologer leading Josiyar.in.",
     canonicalPath: "/founder.html",
     activePath: "/founder.html",
     jsonLd: founderJsonLd,
@@ -1320,22 +1576,24 @@ fs.writeFileSync(
       <div class="container founder-exec-grid" style="position:relative;z-index:2;">
         <div class="founder-exec-media">
           <div class="founder-exec-portrait-box">
-            <img class="founder-exec-img" src="/assets/images/founder-senthilbalaji.jpg" alt="Mr. P. SenthilBalaji, Founder, Managing Director and Vedic Astrologer of Scavex Ventures India Private Limited" fetchpriority="high">
+            <img class="founder-exec-img" src="/assets/images/founder-senthilbalaji.jpg" alt="Mr. P. SenthilBalaji, Founder, CEO and Vedic Astrologer of Scavex Ventures India Private Limited" fetchpriority="high">
           </div>
           <div class="founder-exec-nameplate">
             <strong>${esc(COMPANY.founder.name)}</strong>
-            <span>Founder &amp; Managing Director</span>
+            <span>Founder &amp; CEO</span>
             <small>Naval Architect · Accomplished Vedic Astrologer</small>
           </div>
         </div>
 
         <div class="founder-exec-content">
-          <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/index.html">Home</a></li><li aria-hidden="true">›</li><li><a href="/about.html">About Us</a></li><li aria-hidden="true">›</li><li aria-current="page">Founder &amp; Managing Director</li></ol></nav>
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/index.html">Home</a></li><li aria-hidden="true">›</li><li><a href="/about.html">About Us</a></li><li aria-hidden="true">›</li><li aria-current="page">Founder &amp; CEO</li></ol></nav>
           <div class="founder-role-pills">
             <span class="eyebrow-pill"><span class="eyebrow-dot"></span>Executive Profile</span>
             <span class="eyebrow-pill is-gold">Practising Vedic Astrologer · Josiyar.in</span>
           </div>
-          <h1 class="hero-title">${esc(COMPANY.founder.name)}</h1>
+          <div class="scavex-h1-box">
+            <h1 class="hero-title">${esc(COMPANY.founder.name)}</h1>
+          </div>
           <p class="hero-subtitle-accent">${esc(COMPANY.founder.role)} — ${esc(COMPANY.name)}</p>
           <p class="hero-desc">
             Combining formal Mechanical Engineering and Shipbuilding &amp; Naval Architecture training with deep traditional expertise as an <strong>accomplished Vedic Astrologer</strong>, Mr. P. SenthilBalaji guides both Scavex Ventures’ analytical industrial divisions and its respected spiritual advisory platform, Josiyar.in.

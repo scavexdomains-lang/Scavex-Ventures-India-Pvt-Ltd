@@ -1,7 +1,14 @@
 import crypto from "node:crypto";
 import { CATEGORIES } from "../scripts/catalog.mjs";
+import { DIVISIONS } from "../scripts/divisions-data.mjs";
+import { CORPORATE_CATEGORIES } from "../scripts/corporate-data.mjs";
 
-const CATEGORY_MAP = new Map(CATEGORIES.map((c) => [c.slug, c]));
+const CATEGORY_MAP = new Map([
+  ...CATEGORIES.map((c) => [c.slug, c]),
+  ...DIVISIONS.map((d) => [d.slug, d]),
+  ...CORPORATE_CATEGORIES.map((c) => [c.slug, c]),
+  ...CORPORATE_CATEGORIES.map((c) => [`corporate-${c.slug}`, c]),
+]);
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_RE = /^[+\d\s\-()]{7,20}$/;
 

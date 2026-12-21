@@ -121,6 +121,40 @@
         setMegaOpen(false);
       }
     });
+
+    const megaSearchInput = document.getElementById("mega-menu-search");
+    const megaFilterChips = megaPanel.querySelectorAll("[data-mega-filter]");
+    const megaCards = megaPanel.querySelectorAll(".mega-cat-card[data-mega-group]");
+    const megaEmpty = document.getElementById("mega-menu-empty");
+    let megaActiveGroup = "all";
+    let megaQuery = "";
+
+    const applyMegaFilter = () => {
+      let shown = 0;
+      megaCards.forEach((card) => {
+        const grp = card.getAttribute("data-mega-group") || "";
+        const kw = card.getAttribute("data-mega-keywords") || card.textContent || "";
+        const match = (megaActiveGroup === "all" || grp === megaActiveGroup) && (!megaQuery || kw.toLowerCase().includes(megaQuery));
+        card.hidden = !match;
+        if (match) shown += 1;
+      });
+      if (megaEmpty) megaEmpty.hidden = shown > 0;
+    };
+
+    megaFilterChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        megaActiveGroup = chip.getAttribute("data-mega-filter") || "all";
+        megaFilterChips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+        applyMegaFilter();
+      });
+    });
+
+    if (megaSearchInput) {
+      megaSearchInput.addEventListener("input", () => {
+        megaQuery = megaSearchInput.value.trim().toLowerCase();
+        applyMegaFilter();
+      });
+    }
   }
 
   /* 03. Mobile Drawer & Filter */
@@ -128,6 +162,8 @@
   const mobileCloseBtn = document.getElementById("mobile-menu-close");
   const mobileDrawer = document.getElementById("mobile-nav-drawer");
   const mobileFilterInput = document.getElementById("mobile-cat-filter");
+  const mobileCatCount = document.getElementById("mobile-cat-count");
+  const mobileCatEmpty = document.getElementById("mobile-cat-empty");
 
   if (mobileOpenBtn && mobileDrawer) {
     mobileOpenBtn.addEventListener("click", () => {
@@ -148,30 +184,19 @@
     });
     mobileDrawer.addEventListener("close", () => mobileOpenBtn.setAttribute("aria-expanded", "false"));
 
-    mobileDrawer.querySelectorAll("[data-mobile-cat-toggle]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const targetId = btn.getAttribute("aria-controls");
-        const panel = targetId ? document.getElementById(targetId) : null;
-        if (!panel) return;
-        const expanded = btn.getAttribute("aria-expanded") === "true";
-        btn.setAttribute("aria-expanded", String(!expanded));
-        panel.hidden = expanded;
-      });
-    });
-
     if (mobileFilterInput) {
+      const mobileRows = mobileDrawer.querySelectorAll(".mobile-div-row");
       mobileFilterInput.addEventListener("input", () => {
         const q = mobileFilterInput.value.trim().toLowerCase();
-        mobileDrawer.querySelectorAll(".mobile-cat-group").forEach((group) => {
-          const match = !q || group.textContent.toLowerCase().includes(q);
-          group.hidden = !match;
-          if (q && match) {
-            const btn = group.querySelector("[data-mobile-cat-toggle]");
-            const items = group.querySelector(".mobile-cat-items");
-            if (btn) btn.setAttribute("aria-expanded", "true");
-            if (items) items.hidden = false;
-          }
+        let shown = 0;
+        mobileRows.forEach((row) => {
+          const hay = (row.getAttribute("data-mobile-keywords") || row.textContent || "").toLowerCase();
+          const match = !q || hay.includes(q);
+          row.hidden = !match;
+          if (match) shown += 1;
         });
+        if (mobileCatCount) mobileCatCount.textContent = `${shown} of ${mobileRows.length}`;
+        if (mobileCatEmpty) mobileCatEmpty.hidden = shown > 0;
       });
     }
   }
@@ -231,16 +256,66 @@
     });
   }
 
-  /* 05. User-Friendly Category Filter, Counter & Mobile Inline Subcategory Toggles */
+  /* 05. User-Friendly Category Filter, Deep Matches & Guided 3-Step Service Selector */
   const categoryGrid = document.getElementById("main-categories-grid");
   const filterChips = document.querySelectorAll("[data-cat-group-filter]");
   const catSearchInput = document.getElementById("cat-quick-search");
   const catEmptyMsg = document.getElementById("cat-filter-empty");
   const catCountStatus = document.getElementById("cat-count-status");
+  const catResetBtn = document.getElementById("cat-filter-reset");
+  const catEmptyResetBtn = document.getElementById("cat-empty-reset-btn");
+  const catDeepMatches = document.getElementById("cat-deep-matches");
+
+  function escapeCatHtml(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
 
   if (categoryGrid) {
     let activeGroup = "all";
     let searchTerm = "";
+
+    const renderDeepServiceMatches = async (needle) => {
+      if (!catDeepMatches) return;
+      if (!needle || needle.length < 2) {
+        catDeepMatches.hidden = true;
+        catDeepMatches.innerHTML = "";
+        return;
+      }
+      await ensureCatalogScript();
+      const idxList = Array.isArray(window.SCAVEX_SEARCH_INDEX) ? window.SCAVEX_SEARCH_INDEX : [];
+      const matches = idxList
+        .filter((it) => (it.kind === "Subcategory" || it.kind === "Service") && `${it.title} ${it.badge} ${it.keywords}`.toLowerCase().includes(needle))
+        .slice(0, 8);
+
+      if (matches.length === 0) {
+        catDeepMatches.hidden = true;
+        catDeepMatches.innerHTML = "";
+        return;
+      }
+
+      catDeepMatches.hidden = false;
+      catDeepMatches.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <span class="eyebrow-pill"><span class="eyebrow-dot"></span>Direct Matching Subcategories &amp; Services (${matches.length}${matches.length === 8 ? "+" : ""})</span>
+          <span style="font-size:0.76rem;color:var(--ink-muted);">Click any card to jump directly</span>
+        </div>
+        <div class="cat-deep-grid">
+          ${matches
+            .map(
+              (m) => `
+            <a href="${escapeCatHtml(m.href)}" class="deep-match-card">
+              <span class="deep-match-meta">${escapeCatHtml(m.kind)} · ${escapeCatHtml(m.badge)}</span>
+              <strong>${escapeCatHtml(m.title)}</strong>
+              <small>Open ${escapeCatHtml(m.kind)} Page →</small>
+            </a>`
+            )
+            .join("")}
+        </div>`;
+    };
 
     const applyCategoryFilters = () => {
       const cards = categoryGrid.querySelectorAll("[data-cat-group]");
@@ -259,6 +334,16 @@
 
       if (catEmptyMsg) catEmptyMsg.hidden = visibleCount > 0;
       if (catCountStatus) catCountStatus.textContent = `${visibleCount} of ${cards.length}`;
+      if (catResetBtn) catResetBtn.hidden = activeGroup === "all" && !searchTerm;
+      renderDeepServiceMatches(searchTerm);
+    };
+
+    const resetCategoryFilters = () => {
+      activeGroup = "all";
+      searchTerm = "";
+      if (catSearchInput) catSearchInput.value = "";
+      filterChips.forEach((c) => c.setAttribute("aria-pressed", String(c.getAttribute("data-cat-group-filter") === "all")));
+      applyCategoryFilters();
     };
 
     filterChips.forEach((chip) => {
@@ -275,6 +360,9 @@
         applyCategoryFilters();
       });
     }
+
+    if (catResetBtn) catResetBtn.addEventListener("click", resetCategoryFilters);
+    if (catEmptyResetBtn) catEmptyResetBtn.addEventListener("click", resetCategoryFilters);
 
     categoryGrid.querySelectorAll("[data-mobile-sub-btn]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1127,7 +1215,7 @@
       { group: "Core Pages", type: "Home", title: "Home — Scavex Ventures India Pvt Ltd", desc: "26 customer business divisions connecting consulting, maritime, cinema, industry, and wellness.", img: relUrl("assets/images/scavex-emblem.jpg"), href: "/", keys: "home group overview 26 divisions" },
       { group: "Core Pages", type: "Services Directory", title: "All Services — 26 Divisions & 313 Services", desc: "Dedicated services directory page listing all 26 commercial divisions & 313 services.", img: relUrl("assets/images/divisions/consulting.jpg"), href: "/services", keys: "services all divisions directory 313 categories" },
       { group: "Core Pages", type: "Governance", title: "Corporate Information & Governance (Pillars 27–37)", desc: "Institutional charters, JVs, treasury, M&A, IP, compliance & global branches.", img: relUrl("assets/images/about-corporate.jpg"), href: "/corporate", keys: "corporate governance 27 37 branches compliance" },
-      { group: "Core Pages", type: "Leadership", title: "Mr. P. SenthilBalaji — Founder & Managing Director", desc: "Naval Architecture lineage and Vedic Astrology platform.", img: relUrl("assets/images/founder-senthilbalaji.jpg"), href: "/founder", keys: "founder managing director astrologer naval architect senthilbalaji" },
+      { group: "Core Pages", type: "Leadership", title: "Mr. P. SenthilBalaji — Founder & CEO", desc: "Naval Architecture lineage and Vedic Astrology platform.", img: relUrl("assets/images/founder-senthilbalaji.jpg"), href: "/founder", keys: "founder ceo chief executive officer astrologer naval architect senthilbalaji" },
       { group: "Core Pages", type: "Company", title: "About Scavex Ventures", desc: "Corporate background, governance philosophy, mission & vision.", img: relUrl("assets/images/about-corporate.jpg"), href: "/about", keys: "about company profile mission vision" },
       { group: "Core Pages", type: "Contact", title: "Contact Desk & Direct Channels", desc: "Direct office phone and official emails in Udumalpet, Tamil Nadu (+91 93630 65266).", img: relUrl("assets/images/hero/infrastructure.jpg"), href: "/contact", keys: "contact phone email udumalpet" },
     ];
@@ -1156,10 +1244,513 @@
     return items;
   }
 
+  /* 10. Toast Feedback, Smart Back Buttons, Share Link, Print, Recently Viewed & Contact Form */
+  let toastEl = null;
+  let toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) {
+      toastEl = document.createElement("div");
+      toastEl.className = "ux-toast";
+      toastEl.setAttribute("role", "status");
+      toastEl.setAttribute("aria-live", "polite");
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = msg;
+    toastEl.classList.add("is-shown");
+    if (toastTimer) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toastEl.classList.remove("is-shown"), 2400);
+  }
+
+  function handleSmartBack(fallbackHref) {
+    let sameOriginReferrer = false;
+    if (document.referrer) {
+      try {
+        sameOriginReferrer = new URL(document.referrer).origin === window.location.origin;
+      } catch {
+        sameOriginReferrer = false;
+      }
+    }
+    if (sameOriginReferrer && window.history.length > 1) {
+      window.history.back();
+    } else {
+      window.location.href = fallbackHref || "/";
+    }
+  }
+
+  document.querySelectorAll("[data-smart-back]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      handleSmartBack(btn.getAttribute("data-fallback-href") || "/");
+    });
+  });
+
+  document.querySelectorAll("[data-copy-link]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const url = window.location.href;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(url);
+        } else {
+          const tmp = document.createElement("input");
+          tmp.value = url;
+          document.body.appendChild(tmp);
+          tmp.select();
+          document.execCommand("copy");
+          tmp.remove();
+        }
+        btn.classList.add("is-copied");
+        showToast("Page link copied to clipboard");
+        window.setTimeout(() => btn.classList.remove("is-copied"), 1600);
+      } catch {
+        showToast("Copy link from your browser address bar");
+      }
+    });
+  });
+
+  /* Track Recently Viewed Service & Corporate Pages */
+  const RECENT_KEY = "scavex_recent_services_v1";
+  const curPath = window.location.pathname.replace(/\/+$/, "") || "/";
+  if (curPath.startsWith("/services/") || curPath.startsWith("/corporate/")) {
+    try {
+      const pageTitle = document.querySelector("main h1")?.textContent?.trim() || document.title.split("|")[0].trim();
+      const prev = JSON.parse(window.sessionStorage.getItem(RECENT_KEY) || "[]");
+      const next = [{ href: curPath, title: pageTitle }, ...prev.filter((x) => x.href !== curPath)].slice(0, 5);
+      window.sessionStorage.setItem(RECENT_KEY, JSON.stringify(next));
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  /* Interactive Contact Page Guided Service Selector & Form */
+  const contactForm = document.getElementById("scavex-contact-form");
+  if (contactForm) {
+    const scopeRadios = contactForm.querySelectorAll('input[name="enquiryScope"]');
+    const servicePickers = document.getElementById("contact-service-pickers");
+    const corpPickers = document.getElementById("contact-corporate-pickers");
+    const divSel = document.getElementById("contact-division");
+    const subSel = document.getElementById("contact-subcategory");
+    const itemSel = document.getElementById("contact-service-item");
+    const corpPillarSel = document.getElementById("contact-corp-pillar");
+    const corpMandateSel = document.getElementById("contact-corp-mandate");
+    const selBanner = document.getElementById("contact-selected-banner");
+    const selSummary = document.getElementById("contact-selected-summary");
+    const selLink = document.getElementById("contact-selected-link");
+    const nameInput = document.getElementById("contact-name");
+    const phoneInput = document.getElementById("contact-phone");
+    const emailInput = document.getElementById("contact-email");
+    const subjectInput = document.getElementById("contact-subject");
+    const msgInput = document.getElementById("contact-message");
+    const websiteInput = document.getElementById("contact-website");
+    const submitBtn = document.getElementById("contact-submit-btn");
+    const statusCard = document.getElementById("contact-form-status");
+
+    let subjectManuallyEdited = false;
+    if (subjectInput) {
+      subjectInput.addEventListener("input", () => {
+        subjectManuallyEdited = subjectInput.value.trim().length > 0;
+      });
+    }
+
+    const getScope = () => contactForm.querySelector('input[name="enquiryScope"]:checked')?.value || "service";
+
+    const setFieldError = (input, errId, msg) => {
+      const errEl = document.getElementById(errId);
+      if (msg) {
+        if (input) input.setAttribute("aria-invalid", "true");
+        if (errEl) {
+          errEl.textContent = msg;
+          errEl.hidden = false;
+        }
+      } else {
+        if (input) input.removeAttribute("aria-invalid");
+        if (errEl) {
+          errEl.textContent = "";
+          errEl.hidden = true;
+        }
+      }
+    };
+
+    ensureCatalogScript().then(() => {
+      const tree = window.SCAVEX_CATALOG_TREE;
+      if (!tree) return;
+
+      const updateSelectedBanner = () => {
+        const scope = getScope();
+        if (!selBanner || !selSummary || !selLink) return;
+
+        if (scope === "general") {
+          selBanner.hidden = false;
+          selSummary.textContent = "General Corporate Desk — Scavex Ventures India Pvt Ltd";
+          selLink.setAttribute("href", "/about");
+          if (subjectInput && !subjectManuallyEdited) subjectInput.value = "General Corporate Enquiry";
+          return;
+        }
+
+        if (scope === "corporate") {
+          const pillar = tree.corporate.find((c) => c.slug === corpPillarSel?.value);
+          if (!pillar) {
+            selBanner.hidden = true;
+            return;
+          }
+          const mandate = pillar.items.find((it) => it.slug === corpMandateSel?.value);
+          selBanner.hidden = false;
+          selSummary.textContent = mandate
+            ? `Pillar ${pillar.number} · ${pillar.shortTitle} → ${mandate.title}`
+            : `Pillar ${pillar.number} · ${pillar.title}`;
+          selLink.setAttribute("href", mandate ? mandate.url : pillar.url);
+          if (subjectInput && !subjectManuallyEdited) {
+            subjectInput.value = mandate ? `Corporate Enquiry: ${mandate.title}` : `Corporate Enquiry: ${pillar.shortTitle}`;
+          }
+          return;
+        }
+
+        const div = tree.divisions.find((d) => d.slug === divSel?.value);
+        if (!div) {
+          selBanner.hidden = true;
+          return;
+        }
+        const sub = div.subcategories.find((s) => s.slug === subSel?.value);
+        const item = sub?.items.find((it) => it.slug === itemSel?.value || it.title === itemSel?.value);
+        const parts = [`Division ${div.number} · ${div.shortTitle}`];
+        if (sub) parts.push(sub.title);
+        if (item) parts.push(item.title);
+        selBanner.hidden = false;
+        selSummary.textContent = parts.join(" → ");
+        selLink.setAttribute("href", item ? item.url : sub ? sub.url : div.url);
+        if (subjectInput && !subjectManuallyEdited) {
+          subjectInput.value = item
+            ? `Service Enquiry: ${item.title}`
+            : sub
+            ? `Service Enquiry: ${sub.title}`
+            : `Division Enquiry: ${div.shortTitle}`;
+        }
+      };
+
+      const populateContactItems = () => {
+        if (!divSel || !subSel || !itemSel) return;
+        const div = tree.divisions.find((d) => d.slug === divSel.value);
+        const sub = div?.subcategories.find((s) => s.slug === subSel.value);
+        const opts = ['<option value="">General Enquiry in Selection</option>'];
+        if (sub) {
+          sub.items.forEach((it) => {
+            opts.push(`<option value="${escHtml(it.slug)}">${escHtml(it.title)}</option>`);
+          });
+        }
+        itemSel.innerHTML = opts.join("");
+        updateSelectedBanner();
+      };
+
+      const populateContactSubs = () => {
+        if (!divSel || !subSel) return;
+        const div = tree.divisions.find((d) => d.slug === divSel.value);
+        const opts = ['<option value="">All / Entire Division</option>'];
+        if (div) {
+          div.subcategories.forEach((s) => {
+            opts.push(`<option value="${escHtml(s.slug)}">${escHtml(s.title)} (${s.items.length})</option>`);
+          });
+        }
+        subSel.innerHTML = opts.join("");
+        populateContactItems();
+      };
+
+      const populateCorpMandates = () => {
+        if (!corpPillarSel || !corpMandateSel) return;
+        const pillar = tree.corporate.find((c) => c.slug === corpPillarSel.value);
+        const opts = ['<option value="">General Pillar Discussion</option>'];
+        if (pillar) {
+          pillar.items.forEach((it) => {
+            opts.push(`<option value="${escHtml(it.slug)}">${escHtml(it.title)}</option>`);
+          });
+        }
+        corpMandateSel.innerHTML = opts.join("");
+        updateSelectedBanner();
+      };
+
+      const syncScopeUI = () => {
+        const scope = getScope();
+        if (servicePickers) servicePickers.hidden = scope !== "service";
+        if (corpPickers) corpPickers.hidden = scope !== "corporate";
+        if (divSel) divSel.required = scope === "service";
+        if (corpPillarSel) corpPillarSel.required = scope === "corporate";
+        setFieldError(divSel, "err-division", "");
+        updateSelectedBanner();
+      };
+
+      scopeRadios.forEach((r) => r.addEventListener("change", syncScopeUI));
+      if (divSel) divSel.addEventListener("change", populateContactSubs);
+      if (subSel) subSel.addEventListener("change", populateContactItems);
+      if (itemSel) itemSel.addEventListener("change", updateSelectedBanner);
+      if (corpPillarSel) corpPillarSel.addEventListener("change", populateCorpMandates);
+      if (corpMandateSel) corpMandateSel.addEventListener("change", updateSelectedBanner);
+
+      /* Auto-preselect from URL parameters (?division=...&subcategory=...&service=...&subject=...) */
+      const params = new URLSearchParams(window.location.search);
+      const qScope = params.get("scope") || "";
+      const qDiv = params.get("division") || params.get("category") || "";
+      const qSub = params.get("subcategory") || "";
+      const qSvc = params.get("service") || "";
+      const qSubj = params.get("subject") || "";
+
+      if (qScope === "corporate" || qDiv.startsWith("corporate-")) {
+        const corpRadio = contactForm.querySelector('input[name="enquiryScope"][value="corporate"]');
+        if (corpRadio) corpRadio.checked = true;
+        const cleanSlug = qDiv.replace(/^corporate-/, "");
+        if (corpPillarSel && tree.corporate.some((c) => c.slug === cleanSlug)) {
+          corpPillarSel.value = cleanSlug;
+          populateCorpMandates();
+          if (qSvc && corpMandateSel) {
+            const matchMandate = Array.from(corpMandateSel.options).find(
+              (o) => o.value === qSvc || o.textContent.toLowerCase() === qSvc.toLowerCase()
+            );
+            if (matchMandate) corpMandateSel.value = matchMandate.value;
+          }
+        }
+      } else if (qDiv === "general-corporate") {
+        const genRadio = contactForm.querySelector('input[name="enquiryScope"][value="general"]');
+        if (genRadio) genRadio.checked = true;
+      } else if (qDiv && divSel) {
+        const matchedDiv = tree.divisions.find((d) => d.slug === qDiv);
+        if (matchedDiv) {
+          divSel.value = matchedDiv.slug;
+          populateContactSubs();
+          if (qSub && subSel) {
+            const matchedSub = matchedDiv.subcategories.find((s) => s.slug === qSub);
+            if (matchedSub) {
+              subSel.value = matchedSub.slug;
+              populateContactItems();
+            }
+          }
+          if (qSvc && itemSel) {
+            // Try matching within selected sub, or search across all subs in this division
+            let foundOpt = Array.from(itemSel.options).find(
+              (o) => o.value === qSvc || o.textContent.toLowerCase() === qSvc.toLowerCase()
+            );
+            if (!foundOpt) {
+              for (const s of matchedDiv.subcategories) {
+                const it = s.items.find((x) => x.slug === qSvc || x.title.toLowerCase() === qSvc.toLowerCase());
+                if (it && subSel) {
+                  subSel.value = s.slug;
+                  populateContactItems();
+                  foundOpt = Array.from(itemSel.options).find((o) => o.value === it.slug);
+                  break;
+                }
+              }
+            }
+            if (foundOpt) itemSel.value = foundOpt.value;
+          }
+        }
+      }
+
+      syncScopeUI();
+      if (qSubj && subjectInput) {
+        subjectInput.value = qSubj;
+        subjectManuallyEdited = true;
+      }
+      updateSelectedBanner();
+    });
+
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    const PHONE_RE = /^[+\d\s\-()]{7,20}$/;
+
+    const validateField = (field) => {
+      if (!field) return true;
+      const val = field.value.trim();
+      if (field === nameInput) {
+        if (val.length < 2) {
+          setFieldError(nameInput, "err-name", "Please enter your full name (at least 2 characters).");
+          return false;
+        }
+        setFieldError(nameInput, "err-name", "");
+      } else if (field === phoneInput) {
+        if (!PHONE_RE.test(val)) {
+          setFieldError(phoneInput, "err-phone", "Enter a valid phone number (7–20 digits/symbols).");
+          return false;
+        }
+        setFieldError(phoneInput, "err-phone", "");
+      } else if (field === emailInput) {
+        if (!EMAIL_RE.test(val)) {
+          setFieldError(emailInput, "err-email", "Enter a valid email address like you@company.com.");
+          return false;
+        }
+        setFieldError(emailInput, "err-email", "");
+      } else if (field === subjectInput) {
+        if (val.length < 3) {
+          setFieldError(subjectInput, "err-subject", "Please enter a brief subject (at least 3 characters).");
+          return false;
+        }
+        setFieldError(subjectInput, "err-subject", "");
+      } else if (field === msgInput) {
+        if (val.length < 10) {
+          setFieldError(msgInput, "err-message", "Please share at least 10 characters about your requirement.");
+          return false;
+        }
+        setFieldError(msgInput, "err-message", "");
+      } else if (field === divSel && getScope() === "service") {
+        if (!val) {
+          setFieldError(divSel, "err-division", "Please choose a business division for your enquiry.");
+          return false;
+        }
+        setFieldError(divSel, "err-division", "");
+      }
+      return true;
+    };
+
+    [nameInput, phoneInput, emailInput, subjectInput, msgInput, divSel].forEach((el) => {
+      if (!el) return;
+      let touched = false;
+      el.addEventListener("blur", () => {
+        touched = true;
+        validateField(el);
+      });
+      el.addEventListener("input", () => {
+        if (touched || el.getAttribute("aria-invalid") === "true") validateField(el);
+      });
+      if (el.tagName === "SELECT") {
+        el.addEventListener("change", () => validateField(el));
+      }
+    });
+
+    contactForm.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const scope = getScope();
+      const checks = [
+        { el: divSel, ok: scope !== "service" || validateField(divSel) },
+        { el: nameInput, ok: validateField(nameInput) },
+        { el: phoneInput, ok: validateField(phoneInput) },
+        { el: emailInput, ok: validateField(emailInput) },
+        { el: subjectInput, ok: validateField(subjectInput) },
+        { el: msgInput, ok: validateField(msgInput) },
+      ];
+
+      const firstBad = checks.find((c) => !c.ok);
+      if (firstBad) {
+        firstBad.el?.focus();
+        return;
+      }
+
+      const divisionSlug =
+        scope === "general"
+          ? "general-corporate"
+          : scope === "corporate"
+          ? corpPillarSel?.value || "general-corporate"
+          : divSel?.value || "";
+
+      const selectedRoute = document.getElementById("contact-selected-summary")?.textContent || divisionSlug;
+      const payload = {
+        name: nameInput.value.trim(),
+        phone: phoneInput.value.trim(),
+        email: emailInput.value.trim(),
+        division: divisionSlug,
+        subcategory: scope === "service" ? subSel?.value || "" : corpMandateSel?.value || "",
+        subject: subjectInput.value.trim(),
+        message: `[Selected Service: ${selectedRoute}]\n\n${msgInput.value.trim()}`,
+        website: websiteInput?.value || "",
+      };
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Submitting Enquiry...";
+      }
+
+      try {
+        const resp = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await resp.json().catch(() => null);
+
+        if (resp.ok && data && data.ok) {
+          if (statusCard) {
+            statusCard.classList.remove("is-error");
+            statusCard.hidden = false;
+            statusCard.innerHTML = `
+              <p style="font-weight:800;font-size:1rem;color:var(--scavex-green-accessible);">✓ Enquiry Recorded Successfully</p>
+              <p style="margin-top:6px;font-size:0.9rem;">Reference ID: <strong>${escHtml(data.referenceId)}</strong> · Routed to <strong>${escHtml(data.divisionTitle || selectedRoute)}</strong>.</p>
+              <p style="margin-top:6px;font-size:0.84rem;color:var(--ink-body);">Our Udumalpet corporate desk will respond during business hours (Mon–Fri, 8:00 AM – 5:00 PM IST).</p>`;
+          }
+          contactForm.reset();
+          subjectManuallyEdited = false;
+          showToast(`Enquiry ${data.referenceId} submitted`);
+        } else if (resp.status === 422 && data && data.fieldErrors) {
+          const map = {
+            division: [divSel, "err-division"],
+            name: [nameInput, "err-name"],
+            phone: [phoneInput, "err-phone"],
+            email: [emailInput, "err-email"],
+            subject: [subjectInput, "err-subject"],
+            message: [msgInput, "err-message"],
+          };
+          Object.entries(data.fieldErrors).forEach(([k, msg]) => {
+            if (map[k]) setFieldError(map[k][0], map[k][1], msg);
+          });
+        } else {
+          throw new Error("Fallback to direct email handoff");
+        }
+      } catch {
+        const fallbackRef = `SCV-${new Date().toISOString().slice(0, 10).replace(/-/g, "")}`;
+        const mailBody = `Reference: ${fallbackRef}\nName: ${payload.name}\nPhone: ${payload.phone}\nEmail: ${payload.email}\nSelected Service: ${selectedRoute}\n\n${msgInput.value.trim()}`;
+        const mailHref = `mailto:contact@scavex.in?subject=${encodeURIComponent(`[${fallbackRef}] ${payload.subject}`)}&body=${encodeURIComponent(mailBody)}`;
+        if (statusCard) {
+          statusCard.classList.remove("is-error");
+          statusCard.hidden = false;
+          statusCard.innerHTML = `
+            <p style="font-weight:800;font-size:0.98rem;color:var(--scavex-green-accessible);">Enquiry Brief Prepared (${escHtml(fallbackRef)})</p>
+            <p style="margin-top:6px;font-size:0.88rem;">Send your prepared brief directly to <strong>contact@scavex.in</strong> in one click below, or copy it to your clipboard:</p>
+            <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;">
+              <a href="${escHtml(mailHref)}" class="btn btn-primary btn-sm">Open in Email App →</a>
+              <button type="button" id="copy-enquiry-summary-btn" class="btn btn-secondary btn-sm">Copy Brief</button>
+            </div>`;
+          document.getElementById("copy-enquiry-summary-btn")?.addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(mailBody);
+              showToast("Enquiry brief copied");
+            } catch {
+              showToast("Unable to copy automatically");
+            }
+          });
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = 'Submit Service Enquiry <span class="btn-arrow" aria-hidden="true">→</span>';
+        }
+      }
+    });
+  }
+
+  /* Quick Finder Recently Viewed Section */
   async function renderFinderResults(query) {
     if (!qfBody) return;
     const all = await loadQuickCatalog();
     const q = String(query || "").trim().toLowerCase();
+    let recentHtml = "";
+    if (!q) {
+      try {
+        const recent = JSON.parse(window.sessionStorage.getItem(RECENT_KEY) || "[]");
+        if (Array.isArray(recent) && recent.length > 0) {
+          recentHtml = `
+            <div class="ux-qf-group-head">
+              <h3>Recently Viewed</h3>
+              <span>${recent.length} page${recent.length === 1 ? "" : "s"}</span>
+            </div>
+            ${recent
+              .map(
+                (r) => `
+              <a href="${escHtml(r.href)}" class="ux-qf-item">
+                <div class="ux-qf-info">
+                  <div class="ux-qf-meta">Recent History</div>
+                  <div class="ux-qf-title">${escHtml(r.title)}</div>
+                </div>
+                <span aria-hidden="true" style="font-weight:800;color:var(--scavex-green-accessible);flex-shrink:0;">→</span>
+              </a>`
+              )
+              .join("")}`;
+        }
+      } catch {
+        // ignore
+      }
+    }
+
     const list = q
       ? all.filter((it) => `${it.title} ${it.type} ${it.desc} ${it.keys}`.toLowerCase().includes(q)).slice(0, 30)
       : all.filter((it) => it.group === "Core Pages" || it.group === "26 Main Divisions").slice(0, 20);
@@ -1202,7 +1793,7 @@
       })
       .join("");
 
-    qfBody.innerHTML = groupedHtml;
+    qfBody.innerHTML = recentHtml + groupedHtml;
   }
 
   function openQuickFinder() {
@@ -1231,11 +1822,21 @@
     }
   });
 
-  /* Mobile Bottom Action Dock */
+  /* Mobile Bottom Action Dock (includes Back button on inner pages) */
+  const pageBackSource = document.querySelector("[data-smart-back]");
+  const isHomePage = curPath === "/" || curPath === "/index.html";
   const mobDock = document.createElement("nav");
-  mobDock.className = "ux-mobile-dock";
+  mobDock.className = `ux-mobile-dock${!isHomePage && pageBackSource ? " has-five" : ""}`;
   mobDock.setAttribute("aria-label", "Quick mobile actions");
   mobDock.innerHTML = `
+    ${
+      !isHomePage && pageBackSource
+        ? `<button type="button" class="ux-dock-btn" data-dock-back aria-label="Go Back">
+             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+             <span>Back</span>
+           </button>`
+        : ""
+    }
     <button type="button" class="ux-dock-btn" data-ux-open-search>
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       <span>Search</span>
@@ -1253,11 +1854,21 @@
       <span>Top</span>
     </button>`;
   document.body.appendChild(mobDock);
+  mobDock.querySelector("[data-dock-back]")?.addEventListener("click", () => {
+    handleSmartBack(pageBackSource?.getAttribute("data-fallback-href") || "/");
+  });
 
-  /* Desktop Floating Utility Pills (Search Ctrl+K + Back to Top) */
+  /* Desktop Floating Utility Pills (Back + Search Ctrl+K + Back to Top) */
   const deskFloat = document.createElement("div");
   deskFloat.className = "ux-desktop-float";
   deskFloat.innerHTML = `
+    ${
+      !isHomePage && pageBackSource
+        ? `<button type="button" class="ux-float-pill" data-desk-back aria-label="Go Back">
+             <span>← Back</span>
+           </button>`
+        : ""
+    }
     <button type="button" class="ux-float-pill" data-ux-open-search aria-label="Search services">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       <span>Search</span>
@@ -1267,6 +1878,9 @@
       <span>Top ↑</span>
     </button>`;
   document.body.appendChild(deskFloat);
+  deskFloat.querySelector("[data-desk-back]")?.addEventListener("click", () => {
+    handleSmartBack(pageBackSource?.getAttribute("data-fallback-href") || "/");
+  });
 
   document.querySelectorAll("[data-ux-open-search]").forEach((b) => {
     b.addEventListener("click", openQuickFinder);

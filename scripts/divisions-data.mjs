@@ -1313,7 +1313,7 @@ const RAW_DIVISIONS = [
         title: "Social Welfare",
         focus: "Citizen welfare eligibility awareness and grassroots social empowerment facilitation.",
         image: "/assets/images/subcategories/sub-scheme-facilitation.jpg",
-        items: ["Social Welfare Schemes", "Social Development Support"],
+        items: ["Social Development Support"],
       },
       {
         title: "Government Support Services",

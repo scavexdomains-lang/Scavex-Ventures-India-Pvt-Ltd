@@ -17,7 +17,7 @@ export const COMPANY = {
   hours: "Weekdays: 8:00 AM – 5:00 PM IST · Weekends: Closed",
   founder: {
     name: "Mr. P. SenthilBalaji",
-    role: "Founder, Managing Director & Accomplished Vedic Astrologer",
+    role: "Founder & CEO · Accomplished Vedic Astrologer",
     education: [
       "Graduation in Mechanical Engineering",
       "Shipbuilding & Naval Architecture coursework",

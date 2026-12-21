@@ -7,45 +7,70 @@
   color-scheme: light;
 
   /* Official Scavex Brand Colours */
+  --scavex-forest: #123c32;
   --scavex-green: #03a61c;
   --scavex-green-accessible: #027a15;
   --scavex-green-dark: #026311;
   --scavex-teal: #1b9c85;
   --scavex-teal-dark: #147a68;
-  --scavex-gold: #e5b70b;
-  --scavex-gold-bright: #f1cd1c;
-  --scavex-gold-deep: #9a7102;
+  --scavex-gold: #c6a052;
+  --scavex-gold-bright: #e5b70b;
+  --scavex-gold-deep: #8b6821;
 
   /* Light Surfaces */
   --bg-canvas: #ffffff;
-  --bg-soft: #f7fbf8;
-  --bg-mint: #edf6ee;
-  --bg-mint-strong: #d4f3d7;
-  --bg-gold-soft: #fef9e7;
-  --bg-slate-soft: #f8fafc;
+  --bg-soft: #f8faf9;
+  --bg-mint: #eef6f1;
+  --bg-mint-strong: #d8eee0;
+  --bg-gold-soft: #fcf9ef;
+  --bg-slate-soft: #f7f9fa;
 
   /* Typography Ink */
-  --ink-primary: #0f172a;
-  --ink-secondary: #334155;
-  --ink-body: #475569;
-  --ink-muted: #64748b;
+  --ink-primary: #123c32;
+  --ink-secondary: #264139;
+  --ink-body: #42544e;
+  --ink-muted: #5f706a;
 
   /* Borders & Rich Layered Depth */
-  --border-subtle: #dde9e0;
-  --border-slate: #e2e8f0;
-  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-sm: 0 8px 22px -8px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.03);
-  --shadow-card: 0 18px 42px -16px rgba(15, 23, 42, 0.1), 0 2px 8px rgba(15, 23, 42, 0.03);
-  --shadow-card-hover: 0 28px 58px -16px rgba(3, 166, 28, 0.2), 0 6px 18px rgba(15, 23, 42, 0.05);
-  --shadow-mega: 0 32px 72px -18px rgba(15, 23, 42, 0.18);
+  --border-subtle: #dbe6df;
+  --border-slate: #e2e8e5;
+  --shadow-xs: 0 2px 6px -2px rgba(18, 60, 50, 0.06), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --shadow-sm: 0 12px 28px -14px rgba(18, 60, 50, 0.1), 0 2px 6px rgba(15, 23, 42, 0.03);
+  --shadow-card: 0 22px 48px -20px rgba(18, 60, 50, 0.14), 0 4px 12px rgba(15, 23, 42, 0.04);
+  --shadow-card-hover: 0 28px 60px -18px rgba(2, 122, 21, 0.2), 0 8px 20px rgba(18, 60, 50, 0.06);
+  --shadow-mega: 0 36px 80px -18px rgba(18, 60, 50, 0.22);
 
-  --container-max: 1240px;
-  --container-pad: clamp(16px, 3vw, 32px);
+  --container-max: 1280px;
+  --container-pad: clamp(18px, 3.5vw, 40px);
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Manrope", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Manrope", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading-pill: "Outfit", "Plus Jakarta Sans", "Manrope", sans-serif;
+  --font-scavex: "Plus Jakarta Sans", "Manrope", "Inter", sans-serif;
   --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@property --scavex-beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes scavexBeamSpin {
+  to {
+    --scavex-beam-angle: 360deg;
+  }
+}
+
+@keyframes scavexSheenSweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  55%,
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -99,10 +124,12 @@ h3,
 h4,
 .scavex-pill-title,
 .section-title,
-.hero-title {
+.hero-title,
+.footer-heading {
   font-family: var(--font-display);
   font-feature-settings: "ss01";
   text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
 .metric-val,
@@ -235,12 +262,12 @@ ol {
 }
 
 .section {
-  padding-block: clamp(58px, 6.5vw, 98px);
+  padding-block: clamp(68px, 7.5vw, 112px);
   position: relative;
 }
 
 .section-tight {
-  padding-block: clamp(38px, 4.5vw, 64px);
+  padding-block: clamp(46px, 5.2vw, 76px);
 }
 
 .section-surface {
@@ -264,36 +291,74 @@ ol {
 }
 
 /* ==========================================================================
-   CORALGENZ-STYLE PURE GUI SEPARATED PILL HEADINGS (ZERO CONTENT CLUTTER)
+   SCAVEX LOGO-FONT HEADINGS WITH ANIMATED HIGHLIGHTED OUTER BOX
    ========================================================================== */
+/* ==========================================================================
+   FORMAL SEPARATED HEADING OUTLINE BOXES WITH STANDARD CORPORATE TRANSITIONS
+   ========================================================================== */
+@keyframes scavexHeadingEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .scavex-pill-header {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  max-width: 820px;
-  margin: 0 auto 38px;
-  padding: 13px 15px 13px 24px;
-  border-radius: 12px;
-  background: linear-gradient(180deg, #ffffff 0%, #f9fdf9 100%);
-  border: 1.5px solid color-mix(in srgb, var(--div-accent, var(--scavex-green)) 38%, #d5e5d9);
+  gap: 18px;
+  max-width: 960px;
+  margin: 0 auto clamp(34px, 4.2vw, 50px);
+  padding: 16px 20px 16px 24px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fbf9 70%, #fcfaf3 100%);
+  border: 1.5px solid #c5ddd0;
   box-shadow:
-    0 0 0 4px color-mix(in srgb, var(--div-accent, var(--scavex-green)) 5.5%, transparent),
-    0 12px 30px -12px color-mix(in srgb, var(--div-accent, var(--scavex-green)) 22%, rgba(15, 23, 42, 0.12)),
+    0 0 0 6px rgba(18, 60, 50, 0.045),
+    0 18px 38px -16px rgba(18, 60, 50, 0.16),
     inset 0 1px 0 #ffffff;
-  transition: transform 0.28s var(--ease-out), border-color 0.25s ease, box-shadow 0.28s var(--ease-out);
+  overflow: hidden;
+  transition: transform 0.25s var(--ease-out), border-color 0.25s ease, box-shadow 0.25s var(--ease-out);
+}
+
+.scavex-pill-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #123c32 0%, #087d58 50%, #c6a052 100%);
+}
+
+.scavex-pill-header::after {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scavex-pill-header {
+    animation: scavexHeadingEnter 0.45s var(--ease-out) both;
+  }
 }
 
 .scavex-pill-header:hover {
-  border-color: var(--div-accent, var(--scavex-green));
   transform: translateY(-2px);
+  border-color: #087d58;
   box-shadow:
-    0 0 0 6px color-mix(in srgb, var(--div-accent, var(--scavex-green)) 9%, transparent),
-    0 18px 40px -14px color-mix(in srgb, var(--div-accent, var(--scavex-green)) 28%, rgba(15, 23, 42, 0.15)),
+    0 0 0 7px rgba(8, 125, 88, 0.08),
+    0 22px 46px -16px rgba(18, 60, 50, 0.22),
     inset 0 1px 0 #ffffff;
 }
 
 .scavex-pill-left {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -301,39 +366,43 @@ ol {
 }
 
 .scavex-pill-bar {
-  width: 5px;
-  height: 26px;
-  border-radius: 3px;
-  background: linear-gradient(180deg, var(--scavex-gold-bright) 0%, var(--div-accent, var(--scavex-green-accessible)) 100%);
+  display: block;
+  width: 4px;
+  height: 28px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #c6a052 0%, #087d58 100%);
   flex-shrink: 0;
 }
 
 .scavex-pill-title {
-  font-family: var(--font-display);
-  font-size: clamp(1.06rem, 2.2vw, 1.54rem);
+  font-family: var(--font-heading-pill);
+  font-size: clamp(1.32rem, 2.45vw, 1.92rem);
   font-weight: 700;
-  line-height: 1.18;
-  letter-spacing: -0.024em;
-  color: var(--ink-primary);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: #123c32;
 }
 
 .scavex-pill-badge {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 10px 16px;
-  border-radius: 9px;
-  background: linear-gradient(135deg, var(--div-accent, #027a15) 0%, #03a61c 56%, #1b9c85 100%);
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #123c32 0%, #087d58 100%);
+  border: 1px solid rgba(198, 160, 82, 0.4);
   color: #ffffff;
   flex-shrink: 0;
-  box-shadow: 0 6px 18px -4px color-mix(in srgb, var(--div-accent, var(--scavex-green)) 44%, transparent);
+  box-shadow: 0 8px 18px -6px rgba(18, 60, 50, 0.35);
   transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease;
 }
 
 .scavex-pill-header:hover .scavex-pill-badge {
   transform: scale(1.04);
-  box-shadow: 0 10px 22px -4px color-mix(in srgb, var(--div-accent, var(--scavex-green)) 56%, transparent);
+  box-shadow: 0 12px 24px -6px rgba(18, 60, 50, 0.45);
 }
 
 .scavex-pill-badge svg {
@@ -341,10 +410,151 @@ ol {
   display: block;
 }
 
+/* Separated Formal Outline Box for Hero H1 & Major Section H2 */
+.scavex-h1-box,
+.lvl4-sec-header {
+  position: relative;
+  display: block;
+  padding: clamp(18px, 2.5vw, 26px) clamp(20px, 3vw, 30px);
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ffffff 0%, #f7fbf8 100%);
+  border: 1px solid #cfe2d5;
+  outline: 1.5px solid #e2eee6;
+  outline-offset: 4px;
+  box-shadow: 0 12px 28px -16px rgba(15, 23, 42, 0.12);
+  margin-top: 16px;
+  margin-bottom: 22px;
+  transition: border-color 0.22s ease, outline-color 0.22s ease, box-shadow 0.22s var(--ease-out);
+}
+
+.scavex-h1-box::before,
+.lvl4-sec-header::before,
+.scavex-h1-box::after,
+.lvl4-sec-header::after {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scavex-h1-box,
+  .lvl4-sec-header {
+    animation: scavexHeadingEnter 0.45s var(--ease-out) both;
+  }
+}
+
+.scavex-h1-box h1,
+.scavex-h1-box .hero-title,
+.scavex-h1-box .lvl2-hero-title {
+  position: relative;
+  z-index: 2;
+  margin: 0 !important;
+}
+
+/* Separated Highlighted Outline Box for Sub-Section & Card Headings */
+.lvl4-info-card h2,
+.sec-sub-h2,
+.diagram-head h3,
+.graph-visual-box h3,
+.spec-matrix-head h3,
+.lvl4-cta-banner h2,
+.founder-pillar-card h3,
+.about-showcase-card h3,
+.founder-exec-content h3,
+.siblings-head h2,
+.siblings-head h3,
+.related-services-strip h3,
+.main-svc-title,
+.lvl2-sub-content h3,
+.lvl3-item-body h3,
+.corp-cat-body h3,
+.corp-item-card h3,
+.info-panel h3,
+.why-adv-card h3 {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ffffff 0%, #f5fbf7 75%, #fffef6 100%);
+  border: 1px solid rgba(3, 166, 28, 0.22);
+  outline: 1.5px solid rgba(229, 183, 11, 0.28);
+  outline-offset: 2px;
+  box-shadow: 0 6px 18px -12px rgba(2, 122, 21, 0.22);
+  color: #123c32;
+  transition: outline-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.main-svc-card:hover .main-svc-title,
+.lvl2-sub-card:hover .lvl2-sub-content h3,
+.lvl3-item-card:hover .lvl3-item-body h3,
+.corp-cat-card:hover .corp-cat-body h3,
+.why-adv-card:hover h3 {
+  border-color: rgba(3, 166, 28, 0.45);
+  outline-color: rgba(3, 166, 28, 0.4);
+  box-shadow: 0 10px 24px -12px rgba(2, 122, 21, 0.3);
+}
+
+.hero-title {
+  font-size: clamp(2.35rem, 5.6vw, 3.85rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.03em !important;
+  color: #123c32 !important;
+}
+
+.hero-title .text-brand-gradient {
+  background: linear-gradient(120deg, #087d58 0%, #03a61c 55%, #b88c06 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lvl2-hero-title,
+.lvl3-hero-left h1,
+.lvl4-hero-copy h1,
+.corp-hero-box h1,
+.corp-item-hero-box h1 {
+  font-size: clamp(2.1rem, 4.2vw, 3.25rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.025em !important;
+  color: #123c32 !important;
+}
+
+.lvl4-sec-header h2,
+.sec-sub-h2,
+.lvl4-info-card h2,
+.section-title {
+  font-size: clamp(1.55rem, 2.9vw, 2.25rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.16 !important;
+  color: #123c32 !important;
+}
+
+.main-svc-title,
+.lvl2-sub-content h3,
+.lvl3-item-body h3,
+.corp-cat-body h3,
+.corp-item-card h3,
+.info-panel h3,
+.why-adv-card h3,
+.about-showcase-card h3,
+.founder-exec-content h3 {
+  font-size: clamp(1.18rem, 1.75vw, 1.44rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.24 !important;
+  color: #123c32;
+}
+
+.footer-watermark {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  opacity: 0.75;
+}
+
 @media (max-width: 639px) {
   .scavex-pill-header {
-    padding: 11px 12px 11px 16px;
-    margin-bottom: 24px;
+    padding: 12px 13px 12px 16px;
+    margin-bottom: 26px;
     gap: 10px;
   }
 
@@ -358,11 +568,14 @@ ol {
   }
 
   .scavex-pill-title {
-    font-size: clamp(0.95rem, 4.2vw, 1.18rem);
+    font-size: clamp(1.2rem, 5vw, 1.52rem);
+    font-weight: 700;
+    line-height: 1.24;
+    letter-spacing: -0.018em;
   }
 
   .scavex-pill-badge {
-    padding: 8px 13px;
+    padding: 8px 12px;
     gap: 7px;
   }
 
@@ -449,15 +662,16 @@ ol {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #027a15 0%, #03961a 100%);
+  background: linear-gradient(135deg, #123c32 0%, #087d58 55%, #027a15 100%);
   color: #ffffff;
-  box-shadow: 0 10px 24px -6px rgba(3, 166, 28, 0.42);
+  border: 1px solid rgba(198, 160, 82, 0.35);
+  box-shadow: 0 12px 26px -8px rgba(18, 60, 50, 0.42);
 }
 
 .btn-primary:hover {
-  background: linear-gradient(135deg, #026311 0%, #027a15 100%);
+  background: linear-gradient(135deg, #087d58 0%, #123c32 100%);
   transform: translateY(-2px);
-  box-shadow: 0 14px 30px -6px rgba(3, 166, 28, 0.55);
+  box-shadow: 0 16px 34px -8px rgba(18, 60, 50, 0.52);
 }
 
 .btn-secondary {
@@ -649,7 +863,7 @@ ol {
 .header-brand-stripe {
   height: 3.5px;
   width: 100%;
-  background: linear-gradient(90deg, var(--scavex-gold-bright) 0%, var(--scavex-green) 50%, var(--scavex-teal) 100%);
+  background: linear-gradient(90deg, #123c32 0%, #087d58 48%, #c6a052 100%);
 }
 
 .header-inner {
@@ -1157,11 +1371,28 @@ dialog.mobile-drawer::backdrop {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(circle at 86% 18%, rgba(3, 166, 28, 0.08) 0%, transparent 45%),
-    radial-gradient(circle at 18% 82%, rgba(241, 205, 28, 0.1) 0%, transparent 40%),
-    #ffffff;
-  border-bottom: 1px solid var(--border-slate);
-  padding-block: clamp(44px, 6vw, 84px);
+    radial-gradient(circle at 88% 14%, rgba(8, 125, 88, 0.09) 0%, transparent 44%),
+    radial-gradient(circle at 12% 86%, rgba(198, 160, 82, 0.12) 0%, transparent 42%),
+    linear-gradient(180deg, #fcfdfc 0%, #ffffff 100%);
+  border-bottom: 1px solid var(--border-subtle);
+  padding-block: clamp(52px, 6.5vw, 96px);
+}
+
+.hero-light-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-light-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(18, 60, 50, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 60, 50, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%);
 }
 
 .hero-light-bg {
@@ -1291,10 +1522,13 @@ dialog.mobile-drawer::backdrop {
 }
 
 .metric-pill {
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid #dbe7de;
-  border-radius: 12px;
-  padding: 12px 10px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbf9 100%);
+  border: 1px solid #d5e3da;
+  border-top: 2.5px solid #087d58;
+  border-radius: 14px;
+  padding: 14px 10px;
   text-align: center;
   box-shadow: var(--shadow-xs);
   transition: transform 0.25s var(--ease-out), border-color 0.25s, box-shadow 0.25s;
@@ -1302,8 +1536,13 @@ dialog.mobile-drawer::backdrop {
 
 .metric-pill:hover {
   transform: translateY(-3px);
-  border-color: var(--scavex-green);
+  border-color: var(--scavex-gold);
+  border-top-color: var(--scavex-gold);
   box-shadow: var(--shadow-sm);
+}
+
+.hero-float-hud {
+  display: none;
 }
 
 .metric-val {
@@ -1323,11 +1562,21 @@ dialog.mobile-drawer::backdrop {
 .hero-logo-stage {
   position: relative;
   overflow: hidden;
-  border-radius: 16px;
-  border: 1px solid #d5e5d9;
-  background: #ffffff;
-  padding: clamp(18px, 3vw, 28px);
-  box-shadow: var(--shadow-card);
+  border-radius: 22px;
+  border: 1px solid #cfe0d6;
+  background: linear-gradient(145deg, #ffffff 0%, #f8fbf9 70%, #fcfaf3 100%);
+  padding: clamp(20px, 3vw, 30px);
+  box-shadow: 0 28px 64px -24px rgba(18, 60, 50, 0.2), 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.hero-logo-stage::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #123c32 0%, #087d58 50%, #c6a052 100%);
 }
 
 .hero-logo-frame {
@@ -1580,8 +1829,12 @@ dialog.mobile-drawer::backdrop {
   transform: scaleX(1);
 }
 
-.main-svc-card[hidden] {
-  display: none;
+.btn[hidden],
+.mega-cat-card[hidden],
+.mobile-div-row[hidden],
+.main-svc-card[hidden],
+.cat-deep-matches[hidden] {
+  display: none !important;
 }
 
 .main-svc-media {
@@ -1643,7 +1896,7 @@ dialog.mobile-drawer::backdrop {
 }
 
 .main-svc-title {
-  margin-top: 10px;
+  margin-top: 12px;
   font-family: var(--font-display);
   font-size: 1.18rem;
   font-weight: 800;
@@ -3030,11 +3283,21 @@ dialog.mobile-drawer::backdrop {
 .about-showcase-card {
   position: relative;
   overflow: hidden;
-  border-radius: 16px;
-  border: 1px solid #d5e5d9;
-  background: linear-gradient(160deg, #ffffff 0%, #f8fbf9 100%);
-  padding: clamp(22px, 3.8vw, 42px);
-  box-shadow: var(--shadow-sm);
+  border-radius: 22px;
+  border: 1px solid #d2e2d8;
+  background: linear-gradient(145deg, #ffffff 0%, #f8fbf9 75%, #fcfaf3 100%);
+  padding: clamp(26px, 4vw, 46px);
+  box-shadow: var(--shadow-card);
+}
+
+.about-showcase-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: linear-gradient(90deg, #123c32 0%, #087d58 52%, #c6a052 100%);
 }
 
 .about-pillars-mini {
@@ -3287,11 +3550,12 @@ dialog.mobile-drawer::backdrop {
 }
 
 .info-panel {
-  border-radius: 16px;
+  border-radius: 20px;
   border: 1px solid var(--border-subtle);
   background: #ffffff;
-  padding: 24px;
+  padding: clamp(22px, 2.8vw, 32px);
   box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.28s var(--ease-out), border-color 0.25s ease;
 }
 
 .contact-capsule {
@@ -3958,10 +4222,13 @@ dialog.mobile-drawer::backdrop {
 }
 
 .site-footer {
-  border-top: 1px solid #d5e5d9;
-  background: linear-gradient(180deg, #f6fbf7 0%, #edf6ee 100%);
+  position: relative;
+  border-top: 3px solid transparent;
+  background:
+    linear-gradient(180deg, #f7faf8 0%, #eef4f0 100%) padding-box,
+    linear-gradient(90deg, #123c32 0%, #087d58 50%, #c6a052 100%) border-box;
   color: var(--ink-secondary);
-  padding-block: 56px 32px;
+  padding-block: 64px 36px;
 }
 
 .footer-grid {
@@ -7888,21 +8155,20 @@ dialog.mobile-drawer::backdrop {
   }
 
   .scavex-pill-header {
-    padding: 13px 14px 13px 16px;
-    margin-bottom: 24px;
+    padding: 14px 15px 14px 18px;
+    margin-bottom: 26px;
     gap: 12px;
     border-radius: 15px;
-    background: linear-gradient(135deg, #ffffff 0%, color-mix(in srgb, var(--div-tint, #eef8f1) 60%, #ffffff) 100%);
-    border: 1px solid color-mix(in srgb, var(--div-accent, #03a61c) 24%, #dce8df);
-    border-left: 5px solid var(--div-accent, #03a61c);
-    box-shadow: 0 10px 26px -14px rgba(10, 42, 22, 0.14);
+    box-shadow:
+      0 0 0 4px rgba(18, 60, 50, 0.045),
+      0 14px 28px -14px rgba(18, 60, 50, 0.16);
   }
 
   .scavex-pill-title {
-    font-size: clamp(1.32rem, 5.4vw, 1.62rem);
+    font-size: clamp(1.24rem, 5.2vw, 1.58rem);
     line-height: 1.24;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.018em;
   }
 
   .scavex-pill-badge {
@@ -8201,11 +8467,12 @@ dialog.mobile-drawer::backdrop {
   .sub-mc-h1,
   .sub-hero-title,
   main h1 {
-    font-size: clamp(1.88rem, 7.2vw, 2.42rem);
+    font-size: clamp(1.95rem, 8vw, 2.65rem);
     margin-top: 14px;
     margin-bottom: 14px;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    font-weight: 800;
   }
 
   .cta-title,
@@ -8218,12 +8485,12 @@ dialog.mobile-drawer::backdrop {
   .div-int-body h3,
   .exp-hero-overlay-card h3,
   main h2:not(.scavex-pill-title):not(.footer-heading) {
-    font-size: clamp(1.36rem, 5.4vw, 1.66rem);
-    line-height: 1.22;
+    font-size: clamp(1.48rem, 6.2vw, 1.9rem);
+    line-height: 1.18;
     margin-top: 10px;
     margin-bottom: 14px;
-    font-weight: 700;
-    letter-spacing: -0.022em;
+    font-weight: 800;
+    letter-spacing: -0.02em;
   }
 
   .sub-story-card h3,
@@ -8237,20 +8504,21 @@ dialog.mobile-drawer::backdrop {
   .founder-milestone-card h3,
   .info-panel h3,
   main h3 {
-    font-size: clamp(1.16rem, 4.6vw, 1.36rem);
-    line-height: 1.26;
+    font-size: clamp(1.18rem, 4.8vw, 1.42rem);
+    line-height: 1.24;
     margin-top: 10px;
     margin-bottom: 12px;
-    font-weight: 700;
-    letter-spacing: -0.016em;
+    font-weight: 800;
+    letter-spacing: -0.015em;
   }
 
   .sub-stage-card h4,
   .viz-flow-panel-copy h4,
   main h4 {
-    font-size: clamp(1.06rem, 4.2vw, 1.2rem);
+    font-size: clamp(1.06rem, 4vw, 1.22rem);
     line-height: 1.28;
     margin-bottom: 10px;
+    font-weight: 700;
   }
 
   .eyebrow-pill + h1,
@@ -10672,11 +10940,11 @@ a.lvl-badge-neutral:hover {
 }
 
 .lvl2-hero-title {
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3.6vw, 2.75rem);
-  font-weight: 800;
-  line-height: 1.13;
-  letter-spacing: -0.025em;
+  font-family: var(--font-scavex);
+  font-size: clamp(1.32rem, 2.7vw, 2.1rem);
+  font-weight: 400;
+  line-height: 1.32;
+  letter-spacing: 0.015em;
   color: var(--ink-primary);
 }
 
@@ -10869,10 +11137,11 @@ a.lvl-badge-neutral:hover {
 }
 
 .lvl3-hero-left h1 {
-  font-family: var(--font-display);
-  font-size: clamp(1.72rem, 3.4vw, 2.6rem);
-  font-weight: 800;
-  line-height: 1.14;
+  font-family: var(--font-scavex);
+  font-size: clamp(1.3rem, 2.6vw, 2rem);
+  font-weight: 400;
+  line-height: 1.32;
+  letter-spacing: 0.015em;
   color: var(--ink-primary);
 }
 
@@ -11148,11 +11417,11 @@ a.lvl-badge-neutral:hover {
 }
 
 .lvl4-hero-copy h1 {
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3.5vw, 2.7rem);
-  font-weight: 800;
-  line-height: 1.13;
-  letter-spacing: -0.025em;
+  font-family: var(--font-scavex);
+  font-size: clamp(1.3rem, 2.65vw, 2.05rem);
+  font-weight: 400;
+  line-height: 1.32;
+  letter-spacing: 0.015em;
   color: var(--ink-primary);
 }
 
@@ -11747,10 +12016,11 @@ a.lvl-badge-neutral:hover {
 .corp-hero-box h1,
 .corp-item-hero-box h1 {
   margin-top: 12px;
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3.5vw, 2.65rem);
-  font-weight: 800;
-  line-height: 1.14;
+  font-family: var(--font-scavex);
+  font-size: clamp(1.3rem, 2.65vw, 2.05rem);
+  font-weight: 400;
+  line-height: 1.32;
+  letter-spacing: 0.015em;
   color: var(--ink-primary);
 }
 
@@ -12341,12 +12611,526 @@ a.lvl-badge-neutral:hover {
   color: var(--scavex-green-accessible) !important;
 }
 
+/* ==========================================================================
+   UNIVERSAL BACK BUTTON & PAGE UTILITY BAR (ALL INNER PAGES)
+   ========================================================================== */
+.page-nav-strip {
+  position: relative;
+  z-index: 20;
+  background: linear-gradient(180deg, #f8fcf9 0%, #ffffff 100%);
+  border-bottom: 1px solid #e0ede4;
+  padding-block: 11px;
+}
+
+.page-nav-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.page-nav-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.page-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1.5px solid #c7dfd0;
+  color: var(--ink-primary);
+  font-size: 0.83rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.12);
+  transition: transform 0.2s var(--ease-out), border-color 0.2s, background-color 0.2s, color 0.2s;
+}
+
+.page-back-btn:hover {
+  transform: translateX(-2px);
+  border-color: var(--scavex-green-accessible);
+  background: var(--bg-mint);
+  color: var(--scavex-green-accessible);
+}
+
+.page-parent-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: #f2f9f4;
+  border: 1px solid #d5e7da;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--scavex-green-accessible);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.page-parent-pill:hover {
+  background: var(--scavex-green-accessible);
+  color: #ffffff;
+}
+
+.page-nav-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.page-util-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #d7e5dc;
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+}
+
+.page-util-btn:hover {
+  border-color: var(--scavex-green-accessible);
+  color: var(--scavex-green-accessible);
+  background: #f5fbf6;
+}
+
+.page-util-btn.is-copied {
+  background: var(--scavex-green-accessible);
+  border-color: var(--scavex-green-accessible);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   GUIDED 3-STEP SERVICE FINDER (COMPACT CORPORATE BAR)
+   ========================================================================== */
+.svc-selector-card {
+  margin-bottom: 22px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ffffff 0%, #f6fbf7 75%, #fffef7 100%);
+  border: 1px solid #d2e4d8;
+  box-shadow: 0 12px 28px -18px rgba(15, 23, 42, 0.14), 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.svc-selector-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-bottom: 12px;
+}
+
+.svc-selector-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: end;
+}
+
+@media (max-width: 1023px) {
+  .svc-selector-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .svc-bar-actions {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 639px) {
+  .svc-selector-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .svc-bar-actions {
+    grid-column: auto;
+  }
+}
+
+.svc-step-compact {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.svc-step-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--scavex-green-accessible);
+}
+
+.svc-count-mini {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.svc-step-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #eef8f1;
+  border: 1px solid #cde4d4;
+  color: var(--scavex-green-accessible);
+}
+
+.svc-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.scavex-select {
+  font: inherit;
+  font-size: max(1rem, 0.88rem);
+  font-weight: 600;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 36px 9px 13px;
+  border-radius: 10px;
+  border: 1.5px solid #cbd9cf;
+  background-color: #ffffff;
+  color: var(--ink-primary);
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%23027a15' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.scavex-select-sm {
+  min-height: 40px;
+  padding: 7px 34px 7px 12px;
+  font-size: max(1rem, 0.85rem);
+}
+
+.scavex-select:hover {
+  border-color: var(--scavex-green);
+}
+
+.scavex-select:focus-visible {
+  border-color: var(--scavex-green-accessible);
+  box-shadow: 0 0 0 3px rgba(3, 166, 28, 0.16);
+  outline: none;
+}
+
+/* Deep Search Live Matches inside #what-we-offer and /services */
+.cat-deep-matches {
+  margin-bottom: 24px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1.5px solid #cde3d3;
+  box-shadow: var(--shadow-sm);
+}
+
+.cat-deep-matches[hidden] {
+  display: none;
+}
+
+.cat-deep-grid {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 12px;
+}
+
+.deep-match-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 13px 15px;
+  border-radius: 13px;
+  background: #f8fcf9;
+  border: 1px solid #d8e8dd;
+  transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+}
+
+.deep-match-card:hover {
+  border-color: var(--scavex-green-accessible);
+  background: #eef8f1;
+  transform: translateY(-2px);
+}
+
+.deep-match-meta {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--scavex-green-accessible);
+}
+
+.deep-match-card strong {
+  font-size: 0.9rem;
+  color: var(--ink-primary);
+  line-height: 1.35;
+}
+
+.deep-match-card small {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+/* Subcategory Preview Chips inside 26 Division Cards */
+.main-svc-subpills {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.main-svc-subpill {
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background: #f4faf6;
+  border: 1px solid #dcebe0;
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+/* Mega Menu Filter & Sector Chips */
+.mega-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e7f0ea;
+}
+
+.mega-filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mega-filter-chip {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid #d5e5d9;
+  background: #f8fcf9;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.mega-filter-chip[aria-pressed="true"],
+.mega-filter-chip:hover {
+  background: var(--scavex-green-accessible);
+  border-color: var(--scavex-green-accessible);
+  color: #ffffff;
+}
+
+.mega-search-input {
+  min-width: 240px;
+  min-height: 38px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1.5px solid #cbd9cf;
+  background: #f8fcf9;
+  font: inherit;
+  font-size: 0.84rem;
+  color: var(--ink-primary);
+}
+
+.mega-search-input:focus {
+  outline: none;
+  border-color: var(--scavex-green-accessible);
+  background: #ffffff;
+}
+
+.mobile-filter-wrap {
+  margin: 14px 0 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Contact Page Interactive Service Enquiry Form */
+.contact-scope-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 640px) {
+  .contact-scope-tabs {
+    grid-template-columns: 1fr;
+  }
+}
+
+.contact-scope-label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 46px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 2px solid #d5e5d9;
+  background: #f8fcf9;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+}
+
+.contact-scope-label input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.contact-scope-label:has(:checked) {
+  border-color: var(--scavex-green-accessible);
+  background: #eef8f1;
+  color: var(--scavex-green-accessible);
+  box-shadow: 0 6px 16px -8px rgba(2, 122, 21, 0.35);
+}
+
+.contact-scope-label:has(:focus-visible) {
+  outline: 3px solid var(--scavex-green-accessible);
+  outline-offset: 2px;
+}
+
+.selected-svc-banner {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f1faf4 0%, #ffffff 100%);
+  border: 1px solid #c5e2ce;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.contact-form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 640px) {
+  .contact-form-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+.form-status-card {
+  margin-top: 18px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  border: 1.5px solid #9bd4ab;
+  background: #f1faf4;
+  color: var(--ink-primary);
+}
+
+.form-status-card.is-error {
+  border-color: #fca5a5;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.form-status-card[hidden] {
+  display: none;
+}
+
+/* Mobile Dock 5-Button Support when Back button included */
+.ux-mobile-dock.has-five {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+/* Toast Feedback */
+.ux-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 86px;
+  transform: translateX(-50%) translateY(16px);
+  z-index: 1500;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--ink-primary);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s var(--ease-out);
+}
+
+.ux-toast.is-shown {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media print {
+  .site-header,
+  .site-footer,
+  .page-nav-strip,
+  .ux-mobile-dock,
+  .ux-desktop-float,
+  .lvl4-spy-wrap,
+  .ux-toc-bar-wrap,
+  .seq-pager {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+  }
+
+  .scavex-pill-header,
+  .scavex-h1-box,
+  .lvl4-sec-header {
+    border: 1.5px solid #027a15 !important;
+    box-shadow: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .hero-float-hud,
+  .scavex-pill-header,
+  .scavex-h1-box,
+  .lvl4-sec-header {
+    animation: none !important;
   }
 }
