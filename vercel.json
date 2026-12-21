@@ -7,17 +7,6 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.scavex.in"
-        }
-      ],
-      "destination": "https://scavex.in/:path*",
-      "permanent": true
-    },
-    {
       "source": "/industries",
       "destination": "/#what-we-offer",
       "permanent": true
