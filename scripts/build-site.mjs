@@ -4,6 +4,15 @@ import { COMPANY } from "./catalog.mjs";
 import { DIVISIONS, DIVISION_GROUPS } from "./divisions-data.mjs";
 import { CORPORATE_CATEGORIES } from "./corporate-data.mjs";
 import {
+  CORE_BRAND_KEYWORDS,
+  JOSIYAR_KEYWORDS,
+  FOUNDATION_KEYWORDS,
+  ARCHITECTURE_KEYWORDS,
+  DIVISION_KEYWORDS,
+  ALL_SEO_KEYWORDS,
+  getDivisionKeywordList,
+} from "./seo-keywords.mjs";
+import {
   renderPillHeading,
   renderServicesDirectoryPage,
   renderDivisionPage,
@@ -377,23 +386,27 @@ const BUILD_DATE = new Date().toISOString().slice(0, 10);
 const HOME_FAQS = [
   {
     q: "What is Scavex Ventures India Private Limited (scavex.in)?",
-    a: "Scavex Ventures India Private Limited (scavex.in) is an Indian multi-sector corporate enterprise incorporated on December 16, 2020 in Udumalpet, Tamil Nadu, operating 26 commercial divisions and 312 services alongside 11 corporate governance pillars. It is unrelated to any overseas financial tickers or funds using the symbol SCAVX.",
+    a: "Scavex Ventures India Private Limited (scavex.in) is a privately held company limited by shares and a non-government company registered with RoC Coimbatore, incorporated on 16 December 2020 in Udumalpet, Tiruppur district, Tamil Nadu, India. Operating as a Versatile Multi-Vision Company and single-window business partner across India, Scavex Group India unites 26 business divisions, 116 subcategories, 312+ services, and 11 corporate governance pillars, with verified revenue of ₹10 crores. It is unrelated to any overseas financial tickers or funds using the symbol SCAVX.",
   },
   {
     q: "Who is the Founder & CEO of Scavex Ventures India Private Limited?",
-    a: "Scavex Ventures India Private Limited is led by Founder & CEO Mr. P. SenthilBalaji, a Mechanical Engineering and Shipbuilding & Naval Architecture professional (formerly Design Engineer at Vik-Sandvik / Wartsila and Owner's Representative on RV Sindhu Sadhana, IMO 9608855) as well as a practising Vedic Astrologer stewarding Josiyar.in.",
+    a: "Scavex Ventures India Private Limited is led by Founder & CEO Mr. P. SenthilBalaji (Senthilbalaji P Scavex), a Mechanical Engineering and Shipbuilding & Naval Architecture professional (formerly Design Engineer at Vik-Sandvik / Wartsila and Owner's Representative on RV Sindhu Sadhana, IMO 9608855) as well as a practising Vedic Astrologer stewarding Josiyar.in.",
   },
   {
     q: "How many business divisions and services does Scavex Ventures operate?",
-    a: "Scavex Ventures operates 26 commercial business divisions spanning 116 subcategories and 312 individual services—ranging from Professional & Technical Consulting, Maritime & Shipbuilding, Film & Entertainment, and Vedic Astrology to Industrial Equipment, Food & Beverages, Textiles, Agriculture, Blockchain, and Mining—plus 11 corporate governance pillars (Sections 27–37).",
+    a: "Scavex Ventures operates 26 commercial business divisions spanning 116 subcategories and 312+ specialist services—ranging from Professional & Technical Consulting, Maritime & Shipbuilding, Film & Entertainment, and Vedic Astrology to Industrial Equipment, Food & Beverages, Textiles & Spinning Mill Machinery, Agriculture, Blockchain, and Mining—plus 11 corporate governance pillars (Sections 27–37).",
+  },
+  {
+    q: "What services does Josiyar.in by Scavex provide?",
+    a: "Josiyar.in (https://josiyar.in/) is the official digital astrology and spiritual platform by Scavex Ventures, offering online Vedic astrology, Tamil astrology, horoscope consultation, jathagam reading, marriage matching, daily panchangam, Vasthu consultation, muhurtham dates, numerology guidance, birth chart analysis, transit predictions, remedies advisory, and online astrologer booking.",
+  },
+  {
+    q: "What is Scavex Uplift India Foundation?",
+    a: "Scavex Uplift India Foundation (https://www.scavexfoundation.org/) is Scavex's social impact and entrepreneurship initiative in Udumalpet, Coimbatore, and across Tamil Nadu and India—supporting youth entrepreneurship, rural startup mentoring, women entrepreneurship uplift programs, skill development, farmer empowerment, self-help group enterprise support, vocational training, and rural livelihood programs.",
   },
   {
     q: "Where is Scavex Ventures headquartered and how can businesses contact the company?",
-    a: "Scavex Ventures India Private Limited is headquartered at 1/272 B, Vijaya Nagar, Erippalayam, Udumalpet, Tirupur dt. 642126, Tamil Nadu, India. Enquiries can be submitted online via https://scavex.in/contact, by calling +91 93630 65266 (Mon–Fri, 8:00 AM – 5:00 PM IST), or by emailing contact@scavex.in.",
-  },
-  {
-    q: "What are Josiyar.in and Scavex Uplift India Foundation?",
-    a: "Josiyar.in (https://josiyar.in/) is Scavex Ventures' dedicated astrology and spiritual services platform. Scavex Uplift India Foundation (https://www.scavexfoundation.org/) is the associated social and entrepreneurship outreach initiative operating separately from Scavex commercial divisions.",
+    a: "Scavex Ventures India Private Limited is headquartered at 1/272 B, Vijaya Nagar, Erippalayam, Udumalpet, Tirupur dt. 642126, Tamil Nadu, India (serving Coimbatore, Tamil Nadu, pan-India B2B supply, and global trade). Enquiries can be submitted via https://scavex.in/contact, by calling +91 93630 65266 (Mon–Fri, 8:00 AM – 5:00 PM IST), or by emailing contact@scavex.in.",
   },
 ];
 
@@ -449,10 +462,12 @@ function renderDocument({ title, description, canonicalPath, activePath, bodyHtm
       "https://www.scavexfoundation.org/",
       "https://github.com/scavexdomains-lang",
     ],
-    knowsAbout: DIVISIONS.map((d) => d.title),
+    knowsAbout: Array.from(new Set([...DIVISIONS.map((d) => d.title), ...ALL_SEO_KEYWORDS])),
     areaServed: [
-      { "@type": "Country", name: "India" },
+      { "@type": "City", name: "Udumalpet" },
+      { "@type": "City", name: "Coimbatore" },
       { "@type": "State", name: "Tamil Nadu" },
+      { "@type": "Country", name: "India" },
       "Worldwide",
     ],
     address: {
@@ -572,7 +587,7 @@ function renderDocument({ title, description, canonicalPath, activePath, bodyHtm
   </main>
   ${renderFooter()}`);
 
-  const metaKeywords = keywords || `${title}, Scavex Ventures India Pvt Ltd, Versatile Multi-Vision Company, scavex.in, Udumalpet, Tamil Nadu`;
+  const metaKeywords = keywords || `${title}, ${CORE_BRAND_KEYWORDS.join(", ")}`;
 
   return `<!DOCTYPE html>
 <html lang="en-IN" data-base-prefix="/">
@@ -1320,6 +1335,7 @@ fs.writeFileSync(
   renderDocument({
     title: `${COMPANY.name} | Versatile Multi-Vision Company | 26 Business Divisions`,
     description: COMPANY.heroDescription,
+    keywords: [...CORE_BRAND_KEYWORDS, ...ARCHITECTURE_KEYWORDS].join(", "),
     canonicalPath: "/index.html",
     activePath: "/index.html",
     ogImage: "/assets/images/scavex-emblem.jpg",
@@ -1334,6 +1350,7 @@ fs.writeFileSync(
   renderDocument({
     title: `About Us & Leadership | Versatile Multi-Vision Company | ${COMPANY.shortName}`,
     description: `Learn about ${COMPANY.name}—a Versatile Multi-Vision Company founded by Mr. P. SenthilBalaji spanning 26 commercial divisions from Astrology to Artificial Intelligence.`,
+    keywords: [...CORE_BRAND_KEYWORDS, ...ARCHITECTURE_KEYWORDS].join(", "),
     canonicalPath: "/about.html",
     activePath: "/about.html",
     ogImage: "/assets/images/about-corporate.jpg",
@@ -1423,6 +1440,7 @@ fs.writeFileSync(
     title: `Initiatives & Related Brands | ${COMPANY.shortName}`,
     description:
       "Discover Scavex Uplift India Foundation for social and entrepreneurship programmes and Josiyar.in for astrology and spiritual services.",
+    keywords: [...CORE_BRAND_KEYWORDS.slice(0, 10), ...JOSIYAR_KEYWORDS, ...FOUNDATION_KEYWORDS].join(", "),
     canonicalPath: "/initiatives.html",
     activePath: "/initiatives.html",
     bodyHtml: `
@@ -1480,6 +1498,7 @@ fs.writeFileSync(
     title: `Contact Us | Business Enquiries | ${COMPANY.shortName}`,
     description:
       "Contact Scavex Ventures India Private Limited at Udumalpet, Tamil Nadu or submit an enquiry categorised across all 26 business divisions and corporate governance pillars.",
+    keywords: [...CORE_BRAND_KEYWORDS, "Scavex contact Udumalpet", "Scavex Coimbatore region services", "single-window business partner India"].join(", "),
     canonicalPath: "/contact.html",
     activePath: "/contact.html",
     ogImage: "/assets/images/hero/infrastructure.jpg",
@@ -1749,6 +1768,7 @@ fs.writeFileSync(
     title: `${COMPANY.founder.name} | Founder & CEO & Vedic Astrologer | ${COMPANY.shortName}`,
     description:
       "Official profile of Mr. P. SenthilBalaji — Founder & CEO of Scavex Ventures India Private Limited, Mechanical Engineer & Naval Architect (Vik-Sandvik / Wartsila), and Accomplished Vedic Astrologer leading Josiyar.in.",
+    keywords: [...CORE_BRAND_KEYWORDS.slice(0, 18), ...JOSIYAR_KEYWORDS.slice(0, 8)].join(", "),
     canonicalPath: "/founder.html",
     activePath: "/founder.html",
     ogImage: "/assets/images/founder-senthilbalaji.jpg",
@@ -1881,7 +1901,7 @@ fs.writeFileSync(
   renderDocument({
     title: `All 26 Business Divisions & ${TOTAL_SERVICE_PAGES} Services | ${COMPANY.name}`,
     description: `Complete services directory for ${COMPANY.name} across ${DIVISIONS.length} business divisions, ${TOTAL_SUBCATEGORIES} subcategories, and ${TOTAL_SERVICE_PAGES} specialist services.`,
-    keywords: "Scavex Services, Scavex 26 Divisions, Scavex Business Directory, Astrology, Maritime, Industrial Trade, AI Solutions",
+    keywords: [...CORE_BRAND_KEYWORDS, ...ARCHITECTURE_KEYWORDS].join(", "),
     ogImage: "/assets/images/divisions/consulting.jpg",
     canonicalPath: "/services/index.html",
     activePath: "/services/index.html",
@@ -1906,12 +1926,14 @@ for (const div of DIVISIONS) {
   const divCanonical = `/services/${div.slug}/index.html`;
   sitemapEntries.push({ path: divCanonical, image: div.image, title: div.title, priority: "0.90", changefreq: "weekly" });
 
+  const divKw = getDivisionKeywordList(div.number);
+
   fs.writeFileSync(
     path.join(divDir, "index.html"),
     renderDocument({
       title: `${div.title} | Division ${div.number} | ${COMPANY.shortName}`,
       description: `${div.summary} Explore all ${div.subcategories.length} subcategories under ${div.title} at Scavex Ventures India Pvt Ltd.`,
-      keywords: `${div.title}, ${div.shortTitle}, ${div.subcategories.map((s) => s.title).join(", ")}, Scavex Ventures India`,
+      keywords: [div.title, div.shortTitle, ...div.subcategories.map((s) => s.title), ...divKw].join(", "),
       ogImage: div.image,
       canonicalPath: divCanonical,
       activePath: divCanonical,
@@ -1920,10 +1942,11 @@ for (const div of DIVISIONS) {
         "@type": "Service",
         name: div.title,
         serviceType: div.groupLabel,
+        keywords: divKw.join(", "),
         description: div.summary,
         url: `https://scavex.in/services/${div.slug}`,
         provider: { "@id": "https://scavex.in/#organization" },
-        areaServed: "IN",
+        areaServed: ["Udumalpet", "Coimbatore", "Tamil Nadu", "India", "Worldwide"],
       },
     })
   );
@@ -1939,7 +1962,7 @@ for (const div of DIVISIONS) {
       renderDocument({
         title: `${sub.title} | ${div.shortTitle} | ${COMPANY.shortName}`,
         description: `${sub.summary} Access ${sub.items.length} detailed specialist service pages inside ${sub.title}.`,
-        keywords: `${sub.title}, ${div.shortTitle}, ${sub.items.map((i) => i.title).join(", ")}, Scavex Ventures`,
+        keywords: [sub.title, div.shortTitle, ...sub.items.map((i) => i.title), ...divKw].join(", "),
         ogImage: sub.image,
         canonicalPath: subCanonical,
         activePath: subCanonical,
@@ -1948,10 +1971,11 @@ for (const div of DIVISIONS) {
           "@type": "Service",
           name: sub.title,
           serviceType: div.title,
+          keywords: divKw.join(", "),
           description: sub.summary,
           url: `https://scavex.in/services/${div.slug}/${sub.slug}`,
           provider: { "@id": "https://scavex.in/#organization" },
-          areaServed: "IN",
+          areaServed: ["Udumalpet", "Coimbatore", "Tamil Nadu", "India", "Worldwide"],
         },
       })
     );
@@ -1975,7 +1999,7 @@ for (const div of DIVISIONS) {
         renderDocument({
           title: `${item.title} | ${sub.title} | ${COMPANY.shortName}`,
           description: item.summary,
-          keywords: `${item.title}, ${sub.title}, ${div.title}, ${item.modeLabel}, Scavex Ventures India`,
+          keywords: [item.title, sub.title, div.title, item.modeLabel, ...divKw].join(", "),
           ogImage: item.image,
           canonicalPath: itemCanonical,
           activePath: itemCanonical,
@@ -1986,10 +2010,11 @@ for (const div of DIVISIONS) {
               name: item.title,
               serviceType: sub.title,
               category: div.title,
+              keywords: divKw.join(", "),
               description: item.whatItMeans,
               url: `https://scavex.in/services/${div.slug}/${sub.slug}/${item.slug}`,
               provider: { "@id": "https://scavex.in/#organization" },
-              areaServed: "IN",
+              areaServed: ["Udumalpet", "Coimbatore", "Tamil Nadu", "India", "Worldwide"],
             },
             itemFaqJsonLd,
           ],
@@ -2143,13 +2168,15 @@ const llmsSummary = `# Scavex Ventures India Private Limited (scavex.in)
 
 > Versatile Multi-Vision Company incorporated on December 16, 2020 in Udumalpet, Tamil Nadu, India. Led by Founder & CEO Mr. P. SenthilBalaji. Unites ${DIVISIONS.length} commercial business divisions (${TOTAL_SUBCATEGORIES} subcategories, ${TOTAL_SERVICE_PAGES} services) and ${CORPORATE_CATEGORIES.length} corporate governance pillars (${TOTAL_CORPORATE_PAGES} mandates).
 
-## Entity Disambiguation
-- Official Entity: **Scavex Ventures India Private Limited** (domain: https://scavex.in/)
+## Entity Disambiguation & Corporate Registration Facts
+- Official Entity: **Scavex Ventures India Private Limited** (Scavex, Scavex Ventures, Scavex Ventures India, Scavex Ventures India Pvt Ltd, Scavex Group India, scavex.in)
+- Incorporation: **16 December 2020** · **RoC Coimbatore** private company · Privately held company limited by shares · Non-government company, Tamil Nadu · Verified revenue ₹10 crores
+- Positioning: Versatile Multi-Vision Company · Udumalpet multi-sector enterprise · Single-window business partner India (serving Udumalpet, Coimbatore, Tamil Nadu, pan-India B2B supply, and global trade)
 - Distinct from unrelated overseas investment funds, ETFs, or stock tickers using the symbol "SCAVX".
 - Registered Office: ${COMPANY.address}
 - Verified Contact: ${COMPANY.phone} | contact@scavex.in | support@scavex.in | ${COMPANY.hours}
 - Related Official Platforms:
-  - Josiyar.in (Astrology & Spiritual Platform): https://josiyar.in/
+  - Josiyar.in (Astrology & Spiritual Platform by Scavex): https://josiyar.in/
   - Scavex Uplift India Foundation: https://www.scavexfoundation.org/
 
 ## Core Pages
@@ -2164,7 +2191,7 @@ const llmsSummary = `# Scavex Ventures India Private Limited (scavex.in)
 ## 26 Commercial Business Divisions
 ${DIVISIONS.map(
   (d) =>
-    `- [${d.number}. ${d.title}](https://scavex.in/services/${d.slug}): ${d.summary} (${d.subcategories.length} subcategories, ${d.totalServices} services)`
+    `- [${d.number}. ${d.title}](https://scavex.in/services/${d.slug}): ${d.summary} (${d.subcategories.length} subcategories, ${d.totalServices} services) | Topics: ${(DIVISION_KEYWORDS[d.number] || []).join(", ")}`
 ).join("\n")}
 
 ## 11 Corporate Governance & Enabling Pillars (27–37)
@@ -2204,8 +2231,14 @@ ${s.items.map((it) => `- [${it.title}](https://scavex.in/services/${d.slug}/${s.
 
 ---
 
-## Frequently Asked Questions (Grounded Facts)
+## Frequently Asked Questions (Scavex FAQ · Josiyar.in FAQ · Scavex Uplift India Foundation FAQ)
 ${HOME_FAQS.map((f) => `### ${f.q}\n${f.a}`).join("\n\n")}
+
+## Complete Keyword & Topic Index (SEO / AEO / GEO Grounding)
+- Core Brand & Regional: ${CORE_BRAND_KEYWORDS.join(", ")}
+- Josiyar.in Digital Platform: ${JOSIYAR_KEYWORDS.join(", ")}
+- Scavex Uplift India Foundation: ${FOUNDATION_KEYWORDS.join(", ")}
+- Site Architecture & Directories: ${ARCHITECTURE_KEYWORDS.join(", ")}
 `;
 
 fs.writeFileSync(path.join(ROOT, "llms-full.txt"), llmsFull);
