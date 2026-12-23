@@ -1,11 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
   "buildCommand": "npm run build",
+  "outputDirectory": "public",
   "cleanUrls": true,
   "trailingSlash": false,
   "functions": {
     "api/index.ts": {
-      "includeFiles": "{dist,scripts}/**"
+      "includeFiles": "{dist,scripts,assets,public}/**"
     }
   },
   "rewrites": [
@@ -14,7 +16,7 @@
       "destination": "/api/index"
     },
     {
-      "source": "/((?!assets/|favicon\\.ico|sitemap\\.xml|robots\\.txt|llms\\.txt|llms-full\\.txt|site\\.webmanifest|\\.well-known/).*)",
+      "source": "/(.*)",
       "destination": "/api/index"
     }
   ],
@@ -34,7 +36,7 @@
     {
       "source": "/assets/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }
       ]
     },
     {

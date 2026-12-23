@@ -50,18 +50,33 @@ function sendHtml(res: ServerResponse, status: number, html: string): void {
   res.end(html);
 }
 
-function serveStaticFile(res: ServerResponse, filePath: string): boolean {
-  const resolved = path.resolve(filePath);
-  if (!resolved.startsWith(ROOT_DIR)) return false;
+function resolveStaticCandidate(relPath: string): string | null {
+  const cleanRel = relPath.replace(/^\/+/, "");
+  const bases = [
+    ROOT_DIR,
+    path.join(ROOT_DIR, "public"),
+    process.cwd(),
+    path.join(process.cwd(), "public"),
+  ];
+  for (const base of bases) {
+    const resolvedBase = path.resolve(base);
+    const candidate = path.resolve(resolvedBase, cleanRel);
+    if (!candidate.startsWith(resolvedBase + path.sep)) continue;
+    if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+      return candidate;
+    }
+  }
+  return null;
+}
 
-  if (!fs.existsSync(resolved)) return false;
-  const stat = fs.statSync(resolved);
-  if (!stat.isFile()) return false;
+function serveStaticFile(res: ServerResponse, pathname: string): boolean {
+  const resolved = resolveStaticCandidate(pathname);
+  if (!resolved) return false;
 
   const ext = path.extname(resolved).toLowerCase();
   const mime = MIME_TYPES[ext] || "application/octet-stream";
   const cacheControl = resolved.includes(`${path.sep}assets${path.sep}`)
-    ? "public, max-age=31536000, immutable"
+    ? "public, max-age=3600, stale-while-revalidate=86400"
     : "public, max-age=3600";
 
   setSecurityHeaders(res);
@@ -69,7 +84,7 @@ function serveStaticFile(res: ServerResponse, filePath: string): boolean {
     "Content-Type": mime,
     "Cache-Control": cacheControl,
   });
-  fs.createReadStream(resolved).pipe(res);
+  res.end(fs.readFileSync(resolved));
   return true;
 }
 
@@ -84,8 +99,7 @@ export function requestHandler(req: IncomingMessage, res: ServerResponse): void 
 
   // Serve static assets under /assets/ or known root metadata files
   if (pathname.startsWith("/assets/") || STATIC_ROOT_FILES.has(pathname)) {
-    const filePath = path.join(ROOT_DIR, pathname.replace(/^\/+/, ""));
-    if (serveStaticFile(res, filePath)) return;
+    if (serveStaticFile(res, pathname)) return;
   }
 
   // 301 redirect legacy .html, /index, or trailing-slash URLs to clean canonical URLs
