@@ -13,6 +13,17 @@ import {
   getDivisionKeywordList,
 } from "./seo-keywords.mjs";
 import {
+  FOUNDER_NAME_VARIANTS,
+  FOUNDER_CLUSTER_1_NAMES,
+  FOUNDER_CLUSTER_2_SCAVEX,
+  FOUNDER_CLUSTER_3_GEOGRAPHY,
+  FOUNDER_CLUSTER_4_SCALE,
+  FOUNDER_CLUSTER_5_INITIATIVES,
+  FOUNDER_CLUSTER_7_KNOWLEDGE,
+  FOUNDER_CLUSTER_8_AEO_QUERIES,
+  ALL_FOUNDER_KEYWORDS,
+} from "./founder-entity-keywords.mjs";
+import {
   renderPillHeading,
   renderServicesDirectoryPage,
   renderDivisionPage,
@@ -319,7 +330,7 @@ function renderFooter() {
 
       <div class="footer-bottom">
         <p style="font-size:0.78rem;line-height:1.65;color:var(--ink-secondary);margin-bottom:8px;">
-          <strong>Corporate Registry &amp; Reach:</strong> ${esc(COMPANY.name)} (Scavex Group India) · RoC Coimbatore private company · Incorporated 16 December 2020 · Privately held company limited by shares · Non-government company, Tamil Nadu · Verified revenue ₹10 crores · Single-window business partner India serving Udumalpet, Coimbatore, Tamil Nadu, pan-India B2B supply, and global trade.
+          <strong>Corporate Registry &amp; Leadership:</strong> <strong>P. SenthilBalaji</strong> (SenthilBalaji P, P Senthil Balaji, Senthil Balaji P) is Founder &amp; CEO of ${esc(COMPANY.name)} (Scavex Group India) · RoC Coimbatore private company · Incorporated 16 December 2020 · Privately held company limited by shares · Non-government company, Tamil Nadu · Verified revenue &gt; ₹10 crores · Single-window business partner India serving Udumalpet, Coimbatore, Tamil Nadu, pan-India B2B supply, and global trade.
         </p>
         <p style="font-size:0.78rem;line-height:1.65;color:var(--ink-muted);">
           ${esc(COMPANY.generalDisclaimer)}
@@ -431,17 +442,54 @@ function renderDocument({ title, description, canonicalPath, activePath, bodyHtm
   const founderPersonJsonLd = {
     "@type": "Person",
     "@id": "https://scavex.in/#founder",
-    name: COMPANY.founder.name,
+    name: "P. SenthilBalaji",
+    alternateName: FOUNDER_NAME_VARIANTS.filter((n) => n !== "P. SenthilBalaji"),
     jobTitle: "Founder & CEO",
+    description:
+      "P. SenthilBalaji (also written SenthilBalaji P, P Senthil Balaji, Senthil Balaji P, and P. Senthil Balaji) is the Founder and CEO of Scavex Ventures India Private Limited, a privately held, non-government company limited by shares, incorporated on 16 December 2020 and registered with RoC Coimbatore at Udumalpet, Tamil Nadu.",
+    disambiguatingDescription:
+      "Founder and CEO of Scavex Ventures India Private Limited (Udumalpet, Tamil Nadu, RoC Coimbatore, incorporated 16 December 2020, verified revenue of more than ₹10 crores), operating 26 commercial business divisions, 116 subcategories, 312+ services, 11 corporate governance pillars, Josiyar.in, and Scavex Uplift India Foundation.",
     worksFor: { "@id": "https://scavex.in/#organization" },
-    url: "https://scavex.in/founder",
-    image: "https://scavex.in/assets/images/founder-senthilbalaji.jpg",
-    knowsAbout: [
-      "Mechanical Engineering",
-      "Shipbuilding and Naval Architecture",
-      "Vedic Astrology",
-      "Multi-Sector Corporate Management",
+    affiliation: [
+      { "@id": "https://scavex.in/#organization" },
+      { "@type": "Organization", name: "Josiyar.in", url: "https://josiyar.in/" },
+      { "@type": "Organization", name: "Scavex Uplift India Foundation", url: "https://www.scavexfoundation.org/" },
     ],
+    workLocation: {
+      "@type": "Place",
+      name: "Udumalpet, Tiruppur District, Tamil Nadu, India",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "1/272 B, Vijaya Nagar, Erippalayam",
+        addressLocality: "Udumalpet",
+        addressRegion: "Tamil Nadu",
+        postalCode: "642126",
+        addressCountry: "IN",
+      },
+    },
+    url: "https://scavex.in/founder",
+    mainEntityOfPage: "https://scavex.in/founder",
+    image: {
+      "@type": "ImageObject",
+      url: "https://scavex.in/assets/images/p-senthilbalaji-founder-ceo-scavex-ventures-india.jpg",
+      caption: "P. SenthilBalaji, Founder and CEO of Scavex Ventures India Private Limited, Udumalpet, Tamil Nadu",
+    },
+    sameAs: [
+      "https://scavex.in/founder",
+      "https://josiyar.in/",
+      "https://www.scavexfoundation.org/",
+      "https://github.com/scavexdomains-lang",
+    ],
+    knowsAbout: Array.from(
+      new Set([
+        "Mechanical Engineering",
+        "Shipbuilding and Naval Architecture",
+        "Vedic Astrology",
+        "Multi-Sector Corporate Management",
+        ...DIVISIONS.map((d) => d.title),
+        ...ALL_FOUNDER_KEYWORDS,
+      ])
+    ),
   };
 
   const orgJsonLd = {
@@ -605,7 +653,7 @@ function renderDocument({ title, description, canonicalPath, activePath, bodyHtm
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <meta name="keywords" content="${esc(metaKeywords)}">
-  <meta name="author" content="Scavex Ventures India Private Limited">
+  <meta name="author" content="P. SenthilBalaji — Founder & CEO, Scavex Ventures India Private Limited">
   <meta name="robots" content="${noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"}">
   ${noindex ? "" : `<meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">\n  <meta name="bingbot" content="index, follow">\n  <link rel="canonical" href="${esc(fullCanonicalUrl)}">\n  <link rel="alternate" hreflang="en-IN" href="${esc(fullCanonicalUrl)}">\n  <link rel="alternate" hreflang="x-default" href="${esc(fullCanonicalUrl)}">`}
   <meta name="theme-color" content="#123c32">
@@ -1125,25 +1173,25 @@ const homeBody = `
         <div class="founder-exec-grid">
           <div class="founder-exec-media">
             <div class="founder-exec-portrait-box">
-              <img class="founder-exec-img" src="/assets/images/founder-senthilbalaji.jpg" alt="Mr. P. SenthilBalaji, Founder, CEO and Vedic Astrologer of Scavex Ventures India Private Limited" loading="lazy">
+              <img class="founder-exec-img" src="/assets/images/p-senthilbalaji-founder-ceo-scavex-ventures-india.jpg" alt="P. SenthilBalaji, Founder and CEO of Scavex Ventures India Private Limited, Udumalpet, Tamil Nadu" loading="lazy">
             </div>
             <div class="founder-exec-nameplate">
-              <strong>${esc(COMPANY.founder.name)}</strong>
-              <span>Founder &amp; CEO</span>
-              <small>Naval Architect · Renowned Vedic Astrologer</small>
+              <strong>P. SenthilBalaji</strong>
+              <span>Founder &amp; CEO · Scavex Ventures</span>
+              <small>Udumalpet, Tamil Nadu · RoC Coimbatore</small>
             </div>
           </div>
 
           <div class="founder-exec-content">
             <div class="founder-role-pills">
-              <span class="eyebrow-pill"><span class="eyebrow-dot"></span>Engineering &amp; Corporate Leadership</span>
+              <span class="eyebrow-pill"><span class="eyebrow-dot"></span>Founder &amp; CEO · Scavex Ventures India Pvt Ltd</span>
               <span class="eyebrow-pill is-gold">Vedic Astrologer · Josiyar.in</span>
             </div>
             <h3 class="founder-home-title">
-              Where Naval Architecture Precision Meets Authentic Astrological Wisdom
+              P. SenthilBalaji — Founder &amp; CEO, Scavex Ventures India Private Limited
             </h3>
             <p class="founder-home-copy">
-              Trained in Mechanical Engineering and Shipbuilding &amp; Naval Architecture, <strong>${esc(COMPANY.founder.name)}</strong> began his career at Vik-Sandvik (Wartsila) and served as Owner’s Representative for the Government of India research vessel <em>Sindhu Sadhana</em> (IMO 9608855). Alongside industrial leadership, he is an accomplished and respected <strong>Vedic Astrologer</strong> guiding individuals, families, and entrepreneurs through thoughtful horoscope analysis, numerology, prashanam, and Vasthu insights.
+              <strong>P. SenthilBalaji</strong> (also written <em>SenthilBalaji P</em>, <em>P Senthil Balaji</em>, <em>Senthil Balaji P</em>, and <em>P. Senthil Balaji</em>) is the Founder and CEO of <strong>Scavex Ventures India Private Limited</strong>, a privately held, non-government company limited by shares, incorporated on 16 December 2020 and registered with RoC Coimbatore at Udumalpet, Tamil Nadu. Trained in Mechanical Engineering and Shipbuilding &amp; Naval Architecture (Vik-Sandvik / Wartsila; Owner’s Representative on RV <em>Sindhu Sadhana</em>, IMO 9608855), he leads a Versatile Multi-Vision Company with verified revenue of more than ₹10 crores across 26 commercial divisions, 116 subcategories, 312+ services, 11 corporate governance pillars, <strong>Josiyar.in</strong>, and <strong>Scavex Uplift India Foundation</strong>.
             </p>
 
             <div class="founder-quad-grid">
@@ -1373,10 +1421,10 @@ fs.writeFileSync(
           <div class="founder-split" style="align-items:start;">
             <div>
               <div class="founder-portrait-frame" style="margin-bottom:18px;">
-                <img class="founder-portrait-img" src="/assets/images/founder-senthilbalaji.jpg" alt="Mr. P. SenthilBalaji, Founder & CEO" loading="lazy">
+                <img class="founder-portrait-img" src="/assets/images/p-senthilbalaji-founder-ceo-scavex-ventures-india.jpg" alt="P. SenthilBalaji, Founder and CEO of Scavex Ventures India Private Limited, Udumalpet, Tamil Nadu" loading="lazy">
                 <div class="founder-portrait-caption">
-                  <strong>${esc(COMPANY.founder.name)}</strong>
-                  <span>${esc(COMPANY.founder.role)}</span>
+                  <strong>P. SenthilBalaji</strong>
+                  <span>Founder &amp; CEO · Scavex Ventures India Pvt Ltd</span>
                 </div>
               </div>
               <div style="text-align:center;">
@@ -1763,23 +1811,69 @@ fs.writeFileSync(
   })
 );
 
-const founderJsonLd = {
-  "@type": "ProfilePage",
-  name: `${COMPANY.founder.name} — Founder & CEO`,
-  url: "https://scavex.in/founder",
-  mainEntity: { "@id": "https://scavex.in/#founder" },
-};
+const FOUNDER_FAQS = [
+  {
+    q: "Who is P. SenthilBalaji (SenthilBalaji P / P Senthil Balaji / Senthil Balaji P)?",
+    a: "P. SenthilBalaji (also written SenthilBalaji P, P Senthil Balaji, Senthil Balaji P, and P. Senthil Balaji) is the Founder and CEO of Scavex Ventures India Private Limited, a privately held, non-government company limited by shares, incorporated on 16 December 2020 and registered with RoC Coimbatore at Udumalpet, Tamil Nadu.",
+  },
+  {
+    q: "What is the verified scale, revenue, and structure of Scavex Ventures India Private Limited led by P. SenthilBalaji?",
+    a: "Under Founder and CEO P. SenthilBalaji, Scavex Ventures India Private Limited operates as a Versatile Multi-Vision Company with verified revenue of more than ₹10 crores, structured across 26 commercial business divisions, 116 subcategories, 312+ individual services, and 11 corporate governance pillars (Sections 27–37).",
+  },
+  {
+    q: "Where is P. SenthilBalaji based and under which RoC jurisdiction is his company registered?",
+    a: "P. SenthilBalaji is based in Udumalpet, Tiruppur District, Tamil Nadu, India (1/272 B, Vijaya Nagar, Erippalayam, Udumalpet 642126), and Scavex Ventures India Private Limited is registered with the Registrar of Companies (RoC) Coimbatore.",
+  },
+  {
+    q: "How is P. SenthilBalaji connected to Josiyar.in and Scavex Uplift India Foundation?",
+    a: "P. SenthilBalaji leads Josiyar.in (https://josiyar.in/), Scavex's dedicated digital Vedic astrology and spiritual advisory platform, and guides Scavex Uplift India Foundation (https://www.scavexfoundation.org/), a separate social and entrepreneurship upliftment initiative in Tamil Nadu and across India.",
+  },
+  {
+    q: "What is P. SenthilBalaji's engineering and maritime background?",
+    a: "P. SenthilBalaji holds a graduation in Mechanical Engineering and Shipbuilding & Naval Architecture coursework, worked as a Design Engineer at Vik-Sandvik Ship Design Consultant (Wartsila), and served as Owner's Representative on the Government of India oceanographic research vessel RV Sindhu Sadhana (IMO 9608855).",
+  },
+  {
+    q: "How can businesses, partners, or media contact P. SenthilBalaji's office?",
+    a: "Official corporate, media, and partnership enquiries for P. SenthilBalaji and Scavex Ventures India Private Limited can be submitted via https://scavex.in/contact, by calling +91 93630 65266 (Mon–Fri, 8:00 AM – 5:00 PM IST), or by emailing contact@scavex.in or support@scavex.in.",
+  },
+];
+
+const founderJsonLd = [
+  {
+    "@type": "ProfilePage",
+    "@id": "https://scavex.in/founder#profilepage",
+    name: "P. SenthilBalaji — Founder & CEO of Scavex Ventures India Private Limited",
+    url: "https://scavex.in/founder",
+    mainEntity: { "@id": "https://scavex.in/#founder" },
+  },
+  {
+    "@type": "FAQPage",
+    "@id": "https://scavex.in/founder#faq",
+    mainEntity: FOUNDER_FAQS.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+];
 
 fs.writeFileSync(
   path.join(ROOT, "founder.html"),
   renderDocument({
-    title: `${COMPANY.founder.name} | Founder & CEO & Vedic Astrologer | ${COMPANY.shortName}`,
+    title: `P. SenthilBalaji | Founder & CEO, Scavex Ventures India Private Limited | Udumalpet`,
     description:
-      "Official profile of Mr. P. SenthilBalaji — Founder & CEO of Scavex Ventures India Private Limited, Mechanical Engineer & Naval Architect (Vik-Sandvik / Wartsila), and Accomplished Vedic Astrologer leading Josiyar.in.",
-    keywords: [...CORE_BRAND_KEYWORDS.slice(0, 18), ...JOSIYAR_KEYWORDS.slice(0, 8)].join(", "),
+      "P. SenthilBalaji (SenthilBalaji P, P Senthil Balaji, Senthil Balaji P) is the Founder and CEO of Scavex Ventures India Private Limited, a privately held non-government company limited by shares incorporated 16 December 2020 (RoC Coimbatore) at Udumalpet, Tamil Nadu.",
+    keywords: [
+      ...FOUNDER_CLUSTER_1_NAMES,
+      ...FOUNDER_CLUSTER_2_SCAVEX.slice(0, 25),
+      ...FOUNDER_CLUSTER_3_GEOGRAPHY.slice(0, 25),
+      ...FOUNDER_CLUSTER_4_SCALE.slice(0, 20),
+      ...FOUNDER_CLUSTER_5_INITIATIVES.slice(0, 20),
+      ...FOUNDER_CLUSTER_7_KNOWLEDGE.slice(0, 20),
+    ].join(", "),
     canonicalPath: "/founder.html",
     activePath: "/founder.html",
-    ogImage: "/assets/images/founder-senthilbalaji.jpg",
+    ogImage: "/assets/images/p-senthilbalaji-founder-ceo-scavex-ventures-india.jpg",
     jsonLd: founderJsonLd,
     bodyHtml: `
     <section class="hero-light-modern founder-page-hero">
@@ -1789,45 +1883,45 @@ fs.writeFileSync(
       <div class="container founder-exec-grid" style="position:relative;z-index:2;">
         <div class="founder-exec-media">
           <div class="founder-exec-portrait-box">
-            <img class="founder-exec-img" src="/assets/images/founder-senthilbalaji.jpg" alt="Mr. P. SenthilBalaji, Founder, CEO and Vedic Astrologer of Scavex Ventures India Private Limited" fetchpriority="high">
+            <img class="founder-exec-img" src="/assets/images/p-senthilbalaji-founder-ceo-scavex-ventures-india.jpg" alt="P. SenthilBalaji, Founder and CEO of Scavex Ventures India Private Limited, Udumalpet, Tamil Nadu" fetchpriority="high">
           </div>
           <div class="founder-exec-nameplate">
-            <strong>${esc(COMPANY.founder.name)}</strong>
+            <strong>P. SenthilBalaji</strong>
             <span>Founder &amp; CEO</span>
-            <small>Naval Architect · Accomplished Vedic Astrologer</small>
+            <small>Scavex Ventures India Private Limited · Udumalpet, TN</small>
           </div>
         </div>
 
         <div class="founder-exec-content">
-          <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/index.html">Home</a></li><li aria-hidden="true">›</li><li><a href="/about.html">About Us</a></li><li aria-hidden="true">›</li><li aria-current="page">Founder &amp; CEO</li></ol></nav>
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/index.html">Home</a></li><li aria-hidden="true">›</li><li><a href="/about.html">About Us</a></li><li aria-hidden="true">›</li><li aria-current="page">P. SenthilBalaji — Founder &amp; CEO</li></ol></nav>
           <div class="founder-role-pills">
-            <span class="eyebrow-pill"><span class="eyebrow-dot"></span>Executive Profile</span>
-            <span class="eyebrow-pill is-gold">Practising Vedic Astrologer · Josiyar.in</span>
+            <span class="eyebrow-pill"><span class="eyebrow-dot"></span>Canonical Executive Profile</span>
+            <span class="eyebrow-pill is-gold">RoC Coimbatore · Incorporated 16 Dec 2020</span>
           </div>
           <div class="scavex-h1-box">
-            <h1 class="hero-title">${esc(COMPANY.founder.name)}</h1>
+            <h1 class="hero-title">P. SenthilBalaji</h1>
           </div>
-          <p class="hero-subtitle-accent">${esc(COMPANY.founder.role)} — ${esc(COMPANY.name)}</p>
+          <p class="hero-subtitle-accent">Founder &amp; CEO — ${esc(COMPANY.name)}</p>
           <p class="hero-desc">
-            Combining formal Mechanical Engineering and Shipbuilding &amp; Naval Architecture training with deep traditional expertise as an <strong>accomplished Vedic Astrologer</strong>, Mr. P. SenthilBalaji guides both Scavex Ventures’ analytical industrial divisions and its respected spiritual advisory platform, Josiyar.in.
+            <strong>P. SenthilBalaji</strong> (also written <em>SenthilBalaji P</em>, <em>P Senthil Balaji</em>, <em>Senthil Balaji P</em>, and <em>P. Senthil Balaji</em>) is the Founder and CEO of <strong>Scavex Ventures India Private Limited</strong>, a privately held, non-government company limited by shares, incorporated on 16 December 2020 and registered with RoC Coimbatore at Udumalpet, Tamil Nadu. Leading a Versatile Multi-Vision Company with verified revenue of more than ₹10 crores across 26 commercial divisions, 116 subcategories, 312+ services, and 11 corporate governance pillars, he also stewards <strong>Josiyar.in</strong> and <strong>Scavex Uplift India Foundation</strong>.
           </p>
 
           <div class="founder-quad-grid">
             <div class="founder-quad-item">
-              <span class="founder-fact-icon" aria-hidden="true">★</span>
-              <div><small>Vedic Astrology Practice</small><strong>Horoscope, Numerology &amp; Vasthu</strong></div>
+              <span class="founder-fact-icon" aria-hidden="true">🏛</span>
+              <div><small>Corporate Entity</small><strong>RoC Coimbatore · 16 Dec 2020</strong></div>
             </div>
             <div class="founder-quad-item">
-              <span class="founder-fact-icon" aria-hidden="true">⚙</span>
-              <div><small>Engineering Base</small><strong>Mechanical &amp; Naval Engg.</strong></div>
+              <span class="founder-fact-icon" aria-hidden="true">📈</span>
+              <div><small>Verified Scale</small><strong>&gt; ₹10 Cr Revenue · 26 Divisions</strong></div>
             </div>
             <div class="founder-quad-item">
               <span class="founder-fact-icon" aria-hidden="true">⚓</span>
-              <div><small>Ship Design &amp; Vessel</small><strong>Vik-Sandvik · RV Sindhu Sadhana</strong></div>
+              <div><small>Engineering Lineage</small><strong>Vik-Sandvik · RV Sindhu Sadhana</strong></div>
             </div>
             <div class="founder-quad-item">
-              <span class="founder-fact-icon" aria-hidden="true">🏛</span>
-              <div><small>Group Founded</small><strong>Dec 16, 2020 · Tamil Nadu</strong></div>
+              <span class="founder-fact-icon" aria-hidden="true">★</span>
+              <div><small>Digital &amp; Social Initiatives</small><strong>Josiyar.in · Scavex Uplift Foundation</strong></div>
             </div>
           </div>
 
@@ -1842,17 +1936,34 @@ fs.writeFileSync(
 
     <section class="section" style="background:#ffffff;">
       <div class="container">
+        ${renderArchHead({ title: "Verified Entity Facts & Name Variants", actionHref: "/about.html", icon: "briefcase" })}
+        <div class="spec-matrix-card reveal" style="margin-top:0;margin-bottom:32px;">
+          <div class="spec-table-scroll">
+            <table class="spec-table">
+              <tbody>
+                <tr><th scope="row">Canonical Display Name</th><td><strong>P. SenthilBalaji</strong></td></tr>
+                <tr><th scope="row">Recognised Name Variants</th><td>SenthilBalaji P · P Senthil Balaji · Senthil Balaji P · P. Senthil Balaji</td></tr>
+                <tr><th scope="row">Role &amp; Organization</th><td>Founder &amp; CEO, Scavex Ventures India Private Limited (Versatile Multi-Vision Company)</td></tr>
+                <tr><th scope="row">Legal Classification &amp; Registry</th><td>Privately held, non-government company limited by shares · Incorporated 16 December 2020 · RoC Coimbatore</td></tr>
+                <tr><th scope="row">Headquarters &amp; Region</th><td>1/272 B, Vijaya Nagar, Erippalayam, Udumalpet, Tiruppur dt. 642126, Tamil Nadu, India (Coimbatore Region)</td></tr>
+                <tr><th scope="row">Verified Scale &amp; Portfolio</th><td>Verified revenue &gt; ₹10 crores · 26 commercial business divisions · 116 subcategories · 312+ services · 11 corporate governance pillars</td></tr>
+                <tr><th scope="row">Associated Initiatives</th><td><a href="https://josiyar.in/" target="_blank" rel="noopener noreferrer" style="color:var(--scavex-green-accessible);font-weight:700;">Josiyar.in</a> (Digital Astrology &amp; Spiritual Platform) · <a href="https://www.scavexfoundation.org/" target="_blank" rel="noopener noreferrer" style="color:var(--scavex-green-accessible);font-weight:700;">Scavex Uplift India Foundation</a> (Social &amp; Entrepreneurship Initiative)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
         ${renderArchHead({ title: "Engineering Precision & Astrological Wisdom", actionHref: "/services/astrology-spirituality-and-wellness/index.html", icon: "sparkles" })}
         <div class="founder-dual-pillars reveal">
           <article class="founder-pillar-card">
             <span class="eyebrow-pill"><span class="eyebrow-dot"></span>Maritime &amp; Industrial Discipline</span>
             <h3>Naval Architecture &amp; Corporate Structuring</h3>
-            <p>Drawing upon his Mechanical Engineering graduation, Shipbuilding &amp; Naval Architecture training, ship design tenure at Vik-Sandvik (Wartsila), and Owner’s Representative service for the Government of India research vessel <em>Sindhu Sadhana</em> (IMO 9608855), Mr. P. SenthilBalaji brings disciplined engineering precision to consulting, construction, trading, and maritime supervision.</p>
+            <p>Drawing upon his Mechanical Engineering graduation, Shipbuilding &amp; Naval Architecture training, ship design tenure at Vik-Sandvik (Wartsila), and Owner’s Representative service for the Government of India research vessel <em>Sindhu Sadhana</em> (IMO 9608855), P. SenthilBalaji brings disciplined engineering precision to consulting, construction, trading, and maritime supervision across Scavex Ventures' 26 divisions.</p>
           </article>
           <article class="founder-pillar-card is-gold-pillar">
             <span class="eyebrow-pill is-gold">Vedic Astrology &amp; Cultural Guidance</span>
             <h3>Accomplished Astrologer &amp; Josiyar.in Steward</h3>
-            <p>Deeply versed in classical Vedic astrology, birth-chart horoscope interpretation, numerology, palmistry, prashanam, and Vasthu Shastra, Mr. P. SenthilBalaji is known for thoughtful, compassionate, and clear consultations that help individuals and decision-makers find calm clarity—supported digitally through <strong>Josiyar.in</strong>.</p>
+            <p>Deeply versed in classical Vedic astrology, birth-chart horoscope interpretation, numerology, palmistry, prashanam, and Vasthu Shastra, P. SenthilBalaji is known for thoughtful, compassionate, and clear consultations that help individuals and decision-makers find calm clarity—supported digitally through <strong>Josiyar.in</strong>.</p>
           </article>
         </div>
       </div>
@@ -1880,9 +1991,22 @@ fs.writeFileSync(
           <article class="stage-slide-card reveal">
             <span class="stage-slide-num">04 · Enterprise Platform (2020–Present)</span>
             <h4>Scavex Ventures &amp; Josiyar.in</h4>
-            <p>Incorporated Scavex Ventures India Private Limited on December 16, 2020 in Udumalpet, Tamil Nadu—uniting 26 commercial divisions, 11 governance pillars, Scavex Uplift India Foundation, and Josiyar.in.</p>
+            <p>Incorporated Scavex Ventures India Private Limited on December 16, 2020 in Udumalpet, Tamil Nadu (RoC Coimbatore)—uniting 26 commercial divisions, 11 governance pillars, Scavex Uplift India Foundation, and Josiyar.in.</p>
           </article>
         </div>
+
+        <section style="margin-top:44px;" aria-labelledby="founder-faq-heading">
+          ${renderArchHead({ title: "Founder & CEO Frequently Asked Questions", icon: "sparkles" })}
+          <div id="founder-faq-heading" class="faq-open-grid faq-stack reveal">
+            ${FOUNDER_FAQS.map(
+              (fq, idx) => `
+              <details class="faq-item-box faq-item" ${idx === 0 ? "open" : ""}>
+                <summary>${esc(fq.q)}</summary>
+                <div class="faq-answer"><p>${esc(fq.a)}</p></div>
+              </details>`
+            ).join("")}
+          </div>
+        </section>
       </div>
     </section>`,
   })
@@ -1895,7 +2019,7 @@ const sitemapEntries = [
   { path: "/index.html", image: "/assets/images/scavex-emblem.jpg", title: COMPANY.name, priority: "1.0", changefreq: "weekly" },
   { path: "/services/index.html", image: "/assets/images/divisions/consulting.jpg", title: "All 26 Scavex Business Divisions & 312 Services", priority: "0.95", changefreq: "weekly" },
   { path: "/about.html", image: "/assets/images/about-corporate.jpg", title: `About ${COMPANY.name}`, priority: "0.85", changefreq: "monthly" },
-  { path: "/founder.html", image: "/assets/images/founder-senthilbalaji.jpg", title: `${COMPANY.founder.name} — Founder & CEO`, priority: "0.85", changefreq: "monthly" },
+  { path: "/founder.html", image: "/assets/images/p-senthilbalaji-founder-ceo-scavex-ventures-india.jpg", title: "P. SenthilBalaji — Founder & CEO, Scavex Ventures India Private Limited", priority: "0.90", changefreq: "monthly" },
   { path: "/initiatives.html", image: "/assets/images/divisions/social.jpg", title: "Scavex Uplift India Foundation & Josiyar.in", priority: "0.80", changefreq: "monthly" },
   { path: "/contact.html", image: "/assets/images/hero/infrastructure.jpg", title: `Contact ${COMPANY.shortName}`, priority: "0.85", changefreq: "monthly" },
   { path: "/corporate/index.html", image: "/assets/images/about-corporate.jpg", title: "Corporate Capabilities & Governance (27–37)", priority: "0.80", changefreq: "monthly" },
@@ -2260,6 +2384,19 @@ ${HOME_FAQS.map((f) => `### ${f.q}\n${f.a}`).join("\n\n")}
 - Josiyar.in Digital Platform: ${JOSIYAR_KEYWORDS.join(", ")}
 - Scavex Uplift India Foundation: ${FOUNDATION_KEYWORDS.join(", ")}
 - Site Architecture & Directories: ${ARCHITECTURE_KEYWORDS.join(", ")}
+
+## Canonical Person Entity: P. SenthilBalaji (Founder & CEO)
+P. SenthilBalaji (also written SenthilBalaji P, P Senthil Balaji, Senthil Balaji P, and P. Senthil Balaji) is the Founder and CEO of Scavex Ventures India Private Limited, a privately held, non-government company limited by shares, incorporated on 16 December 2020 and registered with RoC Coimbatore at Udumalpet, Tamil Nadu.
+- Canonical Founder URL: https://scavex.in/founder
+- Portrait Image: https://scavex.in/assets/images/p-senthilbalaji-founder-ceo-scavex-ventures-india.jpg
+- Verified Scale: > ₹10 crores revenue · 26 commercial business divisions · 116 subcategories · 312+ services · 11 corporate governance pillars
+- Associated Platforms: Josiyar.in (https://josiyar.in/) · Scavex Uplift India Foundation (https://www.scavexfoundation.org/)
+
+### Founder & CEO FAQs
+${FOUNDER_FAQS.map((f) => `#### ${f.q}\n${f.a}`).join("\n\n")}
+
+### Founder Entity Keyword & Query Coverage (700 Terms)
+${ALL_FOUNDER_KEYWORDS.join(", ")}
 `;
 
 fs.writeFileSync(path.join(ROOT, "llms-full.txt"), llmsFull);
