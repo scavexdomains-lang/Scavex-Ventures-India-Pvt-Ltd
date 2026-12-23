@@ -1,20 +1,10 @@
-import {
-  COMPANY,
-  CORPORATE_CATEGORIES,
-  DIVISIONS,
-  renderCorporateCategoryPage,
-  renderCorporateHubPage,
-  renderCorporateItemPage,
-  renderDivisionPage,
-  renderServiceDetailPage,
-  renderServicesDirectoryPage,
-  renderSubcategoryPage,
-} from "../data/index.js";
-import { renderHomeMainServicesSection, toCleanUrl } from "../layout/document.js";
+import { COMPANY, CORPORATE_CATEGORIES, DIVISIONS } from "../data/index.js";
+import { toCleanUrl } from "../layout/document.js";
 import type { SitemapEntry } from "../types.js";
 import { renderAboutPage } from "./about.js";
 import { renderContactPage } from "./contact.js";
 import { renderFounderPage } from "./founder.js";
+import { GENERATED_PAGE_ROUTES } from "./generated-manifest.js";
 import { renderHomePage } from "./home.js";
 import { renderInitiativesPage } from "./initiatives.js";
 import {
@@ -35,6 +25,20 @@ function normalizeRoute(rawPath: string): string {
   return clean;
 }
 
+function finalizeHtml(rawHtml: string): string {
+  return rawHtml
+    .replace(/href="\/index\.html(#[^"]*)?"/g, (_, hash) => `href="/${hash || ""}"`)
+    .replace(
+      /href="(\/[^\s"'?#<>]+)\/index\.html([#?][^"']*)?"/g,
+      (_, base, suffix) => `href="${base}${suffix || ""}"`,
+    )
+    .replace(
+      /href="(\/[^\s"'?#<>]+)\.html([#?][^"']*)?"/g,
+      (_, base, suffix) => `href="${base}${suffix || ""}"`,
+    )
+    .replace(/src="(\/assets\/images\/[^"?]+)"/g, 'src="$1?v=20261223"');
+}
+
 function buildRouteRenderers(): Map<string, RouteRenderer> {
   const routes = new Map<string, RouteRenderer>();
 
@@ -48,30 +52,8 @@ function buildRouteRenderers(): Map<string, RouteRenderer> {
   routes.set("/disclaimer", () => renderDisclaimerPage());
   routes.set("/404", () => renderNotFoundPage());
 
-  routes.set("/services", () =>
-    renderServicesDirectoryPage(DIVISIONS, renderHomeMainServicesSection()),
-  );
-
-  for (const div of DIVISIONS) {
-    routes.set(normalizeRoute(div.url), () => renderDivisionPage(div, DIVISIONS));
-    for (const sub of div.subcategories) {
-      routes.set(normalizeRoute(sub.url), () => renderSubcategoryPage(div, sub));
-      sub.items.forEach((item, idx) => {
-        routes.set(normalizeRoute(item.url), () =>
-          renderServiceDetailPage(div, sub, item, idx),
-        );
-      });
-    }
-  }
-
-  routes.set("/corporate", () => renderCorporateHubPage(CORPORATE_CATEGORIES));
-  for (const cap of CORPORATE_CATEGORIES) {
-    routes.set(normalizeRoute(cap.url), () =>
-      renderCorporateCategoryPage(cap, CORPORATE_CATEGORIES),
-    );
-    for (const item of cap.items) {
-      routes.set(normalizeRoute(item.url), () => renderCorporateItemPage(cap, item));
-    }
+  for (const [routePath, renderFn] of GENERATED_PAGE_ROUTES) {
+    routes.set(normalizeRoute(routePath), renderFn);
   }
 
   return routes;
@@ -97,16 +79,13 @@ export function renderRoute(pathname: string): string | null {
   const renderer = getRouteRenderers().get(normalized);
   if (!renderer) return null;
 
-  const html = renderer().replace(
-    /src="(\/assets\/images\/[^"?]+)"/g,
-    'src="$1?v=20261223"',
-  );
+  const html = finalizeHtml(renderer());
   htmlCache.set(normalized, html);
   return html;
 }
 
 export function render404(): string {
-  return renderRoute("/404") ?? renderNotFoundPage();
+  return renderRoute("/404") ?? finalizeHtml(renderNotFoundPage());
 }
 
 export function getTotalRoutesCount(): number {

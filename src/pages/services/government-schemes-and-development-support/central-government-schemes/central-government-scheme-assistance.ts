@@ -1,0 +1,7 @@
+import { renderServiceDocument } from "../../../catalog-wrappers.js";
+
+export const routePath = "/services/government-schemes-and-development-support/central-government-schemes/central-government-scheme-assistance";
+
+export function renderPage(): string {
+  return renderServiceDocument("government-schemes-and-development-support", "central-government-schemes", "central-government-scheme-assistance");
+}
