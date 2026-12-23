@@ -4,17 +4,17 @@
   "description": "From Astrology to Artificial Intelligence, Scavex Ventures India Pvt Ltd offers expert solutions aimed at boosting “per capita income” and driving the economic development of our nation.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#123c32",
+  "background_color": "#f4f7fb",
+  "theme_color": "#091b3a",
   "icons": [
     {
-      "src": "/assets/images/scavex-icon.png",
+      "src": "/assets/images/scavex-emblem.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/assets/images/apple-touch-icon.png",
-      "sizes": "180x180",
+      "src": "/assets/images/scavex-logo.png",
+      "sizes": "512x512",
       "type": "image/png"
     }
   ]

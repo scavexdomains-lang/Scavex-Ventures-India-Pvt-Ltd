@@ -1,0 +1,126 @@
+import fs from "node:fs";
+import http, { type IncomingMessage, type ServerResponse } from "node:http";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { handleContactApi } from "./api/contact.js";
+import { getTotalRoutesCount, render404, renderRoute } from "./pages/router.js";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT_DIR = path.resolve(__dirname, "..");
+const PORT = Number(process.env.PORT || 3001);
+
+const MIME_TYPES: Record<string, string> = {
+  ".css": "text/css; charset=utf-8",
+  ".js": "application/javascript; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".webmanifest": "application/manifest+json; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
+  ".ico": "image/x-icon",
+  ".woff2": "font/woff2",
+};
+
+const STATIC_ROOT_FILES = new Set([
+  "/favicon.ico",
+  "/sitemap.xml",
+  "/robots.txt",
+  "/llms.txt",
+  "/llms-full.txt",
+  "/site.webmanifest",
+  "/.well-known/security.txt",
+]);
+
+function setSecurityHeaders(res: ServerResponse): void {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("X-Frame-Options", "SAMEORIGIN");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+}
+
+function sendHtml(res: ServerResponse, status: number, html: string): void {
+  setSecurityHeaders(res);
+  res.writeHead(status, {
+    "Content-Type": "text/html; charset=utf-8",
+    "Cache-Control": "public, max-age=300",
+  });
+  res.end(html);
+}
+
+function serveStaticFile(res: ServerResponse, filePath: string): boolean {
+  const resolved = path.resolve(filePath);
+  if (!resolved.startsWith(ROOT_DIR)) return false;
+
+  if (!fs.existsSync(resolved)) return false;
+  const stat = fs.statSync(resolved);
+  if (!stat.isFile()) return false;
+
+  const ext = path.extname(resolved).toLowerCase();
+  const mime = MIME_TYPES[ext] || "application/octet-stream";
+  const cacheControl = resolved.includes(`${path.sep}assets${path.sep}`)
+    ? "public, max-age=31536000, immutable"
+    : "public, max-age=3600";
+
+  setSecurityHeaders(res);
+  res.writeHead(200, {
+    "Content-Type": mime,
+    "Cache-Control": cacheControl,
+  });
+  fs.createReadStream(resolved).pipe(res);
+  return true;
+}
+
+export function requestHandler(req: IncomingMessage, res: ServerResponse): void {
+  const reqUrl = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
+  const pathname = decodeURIComponent(reqUrl.pathname);
+
+  if (pathname === "/api/contact") {
+    void handleContactApi(req, res, ROOT_DIR);
+    return;
+  }
+
+  // Serve static assets under /assets/ or known root metadata files
+  if (pathname.startsWith("/assets/") || STATIC_ROOT_FILES.has(pathname)) {
+    const filePath = path.join(ROOT_DIR, pathname.replace(/^\/+/, ""));
+    if (serveStaticFile(res, filePath)) return;
+  }
+
+  // 301 redirect legacy .html, /index, or trailing-slash URLs to clean canonical URLs
+  if (pathname !== "/" && (pathname.endsWith(".html") || pathname.endsWith("/"))) {
+    let clean = pathname;
+    if (clean.endsWith("/index.html")) clean = clean.slice(0, -11) || "/";
+    else if (clean.endsWith(".html")) clean = clean.slice(0, -5) || "/";
+    if (clean.length > 1 && clean.endsWith("/")) clean = clean.slice(0, -1);
+    if (clean === "/index") clean = "/";
+
+    const search = reqUrl.search || "";
+    res.writeHead(301, { Location: `${clean}${search}` });
+    res.end();
+    return;
+  }
+
+  // Render TypeScript page route
+  const html = renderRoute(pathname);
+  if (html !== null) {
+    sendHtml(res, 200, html);
+    return;
+  }
+
+  sendHtml(res, 404, render404());
+}
+
+const isDirectRun =
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+
+if (isDirectRun) {
+  const server = http.createServer(requestHandler);
+  server.listen(PORT, () => {
+    console.log(
+      `Scavex Node.js + TypeScript server listening on http://localhost:${PORT} (${getTotalRoutesCount()} routes)`,
+    );
+  });
+}

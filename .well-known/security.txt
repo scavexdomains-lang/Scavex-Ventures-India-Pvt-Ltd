@@ -1,4 +1,4 @@
-Contact: mailto:support@scavex.in
-Contact: mailto:contact@scavex.in
+Contact: mailto:scavex@scavex.in
 Canonical: https://scavex.in/.well-known/security.txt
 Preferred-Languages: en
+Expires: 2028-12-31T23:59:59.000Z
