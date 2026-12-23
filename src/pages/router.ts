@@ -97,7 +97,10 @@ export function renderRoute(pathname: string): string | null {
   const renderer = getRouteRenderers().get(normalized);
   if (!renderer) return null;
 
-  const html = renderer();
+  const html = renderer().replace(
+    /src="(\/assets\/images\/[^"?]+)"/g,
+    'src="$1?v=20261223"',
+  );
   htmlCache.set(normalized, html);
   return html;
 }

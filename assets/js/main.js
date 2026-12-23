@@ -5,7 +5,13 @@
   "use strict";
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const relUrl = (p) => "/" + String(p || "").replace(/^\/+/, "");
+  const relUrl = (p) => {
+    const clean = "/" + String(p || "").replace(/^\/+/, "");
+    if (!clean.includes("?") && (clean.startsWith("/assets/images/") || clean === "/assets/js/catalog-data.js")) {
+      return clean + "?v=20261223";
+    }
+    return clean;
+  };
 
   /* 01. Logo Intro Splash */
   const introEl = document.getElementById("scavex-logo-intro");
