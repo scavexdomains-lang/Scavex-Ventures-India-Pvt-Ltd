@@ -205,8 +205,32 @@ export function generateSeoAssets(): void {
   ].join("\n");
   writeAssetFile(".well-known/security.txt", securityTxt);
 
+  // Sync static assets and SEO metadata files to public/ for Vercel CDN serving
+  const publicDir = path.join(ROOT_DIR, "public");
+  fs.rmSync(publicDir, { recursive: true, force: true });
+  fs.mkdirSync(publicDir, { recursive: true });
+  for (const dir of ["assets", ".well-known"]) {
+    const srcDir = path.join(ROOT_DIR, dir);
+    if (fs.existsSync(srcDir)) {
+      fs.cpSync(srcDir, path.join(publicDir, dir), { recursive: true });
+    }
+  }
+  for (const file of [
+    "favicon.ico",
+    "sitemap.xml",
+    "robots.txt",
+    "llms.txt",
+    "llms-full.txt",
+    "site.webmanifest",
+  ]) {
+    const srcFile = path.join(ROOT_DIR, file);
+    if (fs.existsSync(srcFile)) {
+      fs.copyFileSync(srcFile, path.join(publicDir, file));
+    }
+  }
+
   console.log(
-    `Generated SEO/AEO/GEO assets: ${entries.length} sitemap URLs, catalog-data.js, robots.txt, llms.txt, llms-full.txt, site.webmanifest, security.txt`,
+    `Generated SEO/AEO/GEO assets and synced public/: ${entries.length} sitemap URLs, catalog-data.js, robots.txt, llms.txt, llms-full.txt, site.webmanifest, security.txt`,
   );
 }
 

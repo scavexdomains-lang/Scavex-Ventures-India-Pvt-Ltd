@@ -1,4 +1,8 @@
 node_modules/
 dist/
+public/
 .DS_Store
 data/enquiries.jsonl
+
+.next/
+out/

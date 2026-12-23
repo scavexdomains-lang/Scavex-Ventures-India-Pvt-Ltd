@@ -1,0 +1,14 @@
+import type { Metadata } from "next";
+import { PageShell } from "@/components/PageShell";
+import { DIVISIONS, renderSubcategoryPage } from "@/data/index";
+import { buildNextMetadata } from "@/layout/next-adapter";
+
+const div = DIVISIONS.find((d) => d.slug === "corporate-lobbying-and-government-relations")!;
+const sub = div.subcategories.find((s) => s.slug === "policy-and-advocacy")!;
+const html = renderSubcategoryPage(div, sub);
+
+export const metadata: Metadata = buildNextMetadata(html);
+
+export default function CorporateLobbyingAndGovernmentRelationsPolicyAndAdvocacyPage() {
+  return <PageShell html={html} />;
+}
