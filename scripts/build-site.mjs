@@ -318,6 +318,9 @@ function renderFooter() {
       </div>
 
       <div class="footer-bottom">
+        <p style="font-size:0.78rem;line-height:1.65;color:var(--ink-secondary);margin-bottom:8px;">
+          <strong>Corporate Registry &amp; Reach:</strong> ${esc(COMPANY.name)} (Scavex Group India) · RoC Coimbatore private company · Incorporated 16 December 2020 · Privately held company limited by shares · Non-government company, Tamil Nadu · Verified revenue ₹10 crores · Single-window business partner India serving Udumalpet, Coimbatore, Tamil Nadu, pan-India B2B supply, and global trade.
+        </p>
         <p style="font-size:0.78rem;line-height:1.65;color:var(--ink-muted);">
           ${esc(COMPANY.generalDisclaimer)}
         </p>
@@ -325,6 +328,9 @@ function renderFooter() {
           <p>© 2020–2026 ${esc(COMPANY.name)}. All Rights Reserved.</p>
           <p class="footer-watermark">site by Coralgenz Global</p>
           <div class="footer-legal-links">
+            <a href="/services">Services Directory</a>
+            <a href="/corporate">Governance Charter</a>
+            <a href="/sitemap.xml">Sitemap</a>
             <a href="/privacy-policy.html">Privacy Policy</a>
             <a href="/terms.html">Terms &amp; Conditions</a>
             <a href="/disclaimer.html">Legal Disclaimer</a>
@@ -587,7 +593,9 @@ function renderDocument({ title, description, canonicalPath, activePath, bodyHtm
   </main>
   ${renderFooter()}`);
 
-  const metaKeywords = keywords || `${title}, ${CORE_BRAND_KEYWORDS.join(", ")}`;
+  const metaKeywords = keywords
+    ? `${keywords}, ${CORE_BRAND_KEYWORDS.slice(0, 8).join(", ")}`
+    : `${title}, ${[...CORE_BRAND_KEYWORDS, ...ARCHITECTURE_KEYWORDS].join(", ")}`;
 
   return `<!DOCTYPE html>
 <html lang="en-IN" data-base-prefix="/">
@@ -2033,10 +2041,23 @@ fs.writeFileSync(
     title: `Corporate Capabilities & Governance (Pillars 27–37) | ${COMPANY.name}`,
     description:
       "Institutional governance, joint ventures, corporate banking, asset ownership, IP, M&A, CSR, legal compliance, and global branch capabilities of Scavex Ventures India Private Limited.",
-    keywords: "Scavex Corporate Governance, Joint Ventures India, Corporate Banking, IP Rights, Global Branches",
+    keywords: [
+      "Scavex 11 corporate governance pillars",
+      "Scavex governance charter",
+      "corporate management consulting",
+      "organizational governance India",
+      "board governance frameworks",
+      ...CORE_BRAND_KEYWORDS,
+      ...ARCHITECTURE_KEYWORDS,
+    ].join(", "),
     ogImage: "/assets/images/about-corporate.jpg",
     canonicalPath: "/corporate/index.html",
     activePath: "/corporate/index.html",
+    jsonLd: {
+      "@type": "CollectionPage",
+      name: `Corporate Governance & Capabilities (27–37) — ${COMPANY.name}`,
+      url: "https://scavex.in/corporate",
+    },
     bodyHtml: renderCorporateHubPage(CORPORATE_CATEGORIES),
   })
 );
@@ -2052,7 +2073,7 @@ for (const cat of CORPORATE_CATEGORIES) {
     renderDocument({
       title: `${cat.title} | Corporate Pillar ${cat.number} | ${COMPANY.shortName}`,
       description: cat.summary,
-      keywords: `${cat.title}, ${cat.items.map((i) => i.title).join(", ")}, Scavex Corporate Governance`,
+      keywords: [cat.title, ...cat.items.map((i) => i.title), "Scavex 11 corporate governance pillars", "Scavex governance charter", ...CORE_BRAND_KEYWORDS].join(", "),
       ogImage: cat.image,
       canonicalPath: catCanonical,
       activePath: catCanonical,
@@ -2068,7 +2089,7 @@ for (const cat of CORPORATE_CATEGORIES) {
       renderDocument({
         title: `${item.title} | ${cat.shortTitle} | ${COMPANY.shortName}`,
         description: item.summary,
-        keywords: `${item.title}, ${cat.title}, Scavex Ventures Corporate Governance`,
+        keywords: [item.title, cat.title, "Scavex 11 corporate governance pillars", "Scavex governance charter", ...CORE_BRAND_KEYWORDS].join(", "),
         ogImage: item.image,
         canonicalPath: itemCanonical,
         activePath: itemCanonical,

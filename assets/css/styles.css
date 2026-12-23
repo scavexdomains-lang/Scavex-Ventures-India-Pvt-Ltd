@@ -13093,6 +13093,40 @@ a.lvl-badge-neutral:hover {
   transform: translateX(-50%) translateY(0);
 }
 
+.topic-cluster-strip {
+  margin-top: 24px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: #f8fbf9;
+  border: 1px solid #d7e6dc;
+}
+
+.topic-cluster-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--scavex-green-accessible);
+  margin-bottom: 10px;
+}
+
+.topic-cluster-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.topic-cluster-pill {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background: #ffffff;
+  border: 1px solid #dce9e0;
+  border-radius: 999px;
+  padding: 4px 11px;
+}
+
 @media print {
   .site-header,
   .site-footer,

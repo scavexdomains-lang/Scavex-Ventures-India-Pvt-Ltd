@@ -1,6 +1,19 @@
 // Page Renderers for Scavex Ventures 4-Level Service Catalog (01–26) & Corporate Capabilities (27–37)
 // Strict Light UI | SEO-First Semantic Markup | Zero Hidden/Click-Gated Service Details
 import { renderDomainDiagram, renderDomainGraph, renderDomainSpecMatrix } from "./final-diagrams.mjs";
+import { DIVISION_KEYWORDS } from "./seo-keywords.mjs";
+
+function renderDivisionTopicTags(div) {
+  const topics = DIVISION_KEYWORDS[div.number] || [];
+  if (!topics.length) return "";
+  return `
+      <aside class="topic-cluster-strip reveal" aria-label="Specialised focus areas">
+        <span class="topic-cluster-label">Key Capabilities &amp; Regional Focus (Udumalpet · Coimbatore · Tamil Nadu · India)</span>
+        <div class="topic-cluster-pills">
+          ${topics.map((t) => `<span class="topic-cluster-pill">${esc(t)}</span>`).join("")}
+        </div>
+      </aside>`;
+}
 
 export function esc(value) {
   return String(value ?? "")
@@ -197,6 +210,8 @@ export function renderDivisionPage(div, allDivs) {
           : ""
       }
 
+      ${renderDivisionTopicTags(div)}
+
       <nav class="seq-pager reveal" aria-label="Navigate Divisions">
         <a href="${esc(prevDiv.url)}" class="seq-pager-btn">
           <span class="seq-dir">← Previous Division (${esc(prevDiv.number)})</span>
@@ -332,6 +347,7 @@ export function renderSubcategoryPage(div, sub) {
       </aside>`
           : ""
       }
+      ${renderDivisionTopicTags(div)}
     </div>
   </section>`;
 }
@@ -609,6 +625,8 @@ export function renderServiceDetailPage(div, sub, item, itemIdx = 0) {
       </div>`
           : ""
       }
+
+      ${renderDivisionTopicTags(div)}
 
       <div class="lvl4-cta-banner reveal">
         <div>
