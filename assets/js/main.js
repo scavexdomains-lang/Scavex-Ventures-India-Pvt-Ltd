@@ -8,7 +8,7 @@
   const relUrl = (p) => {
     const clean = "/" + String(p || "").replace(/^\/+/, "");
     if (!clean.includes("?") && (clean.startsWith("/assets/images/") || clean === "/assets/js/catalog-data.js")) {
-      return clean + "?v=20261223";
+      return clean + "?v=20261228b";
     }
     return clean;
   };

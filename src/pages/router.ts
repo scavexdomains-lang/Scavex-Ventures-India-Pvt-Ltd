@@ -36,7 +36,7 @@ function finalizeHtml(rawHtml: string): string {
       /href="(\/[^\s"'?#<>]+)\.html([#?][^"']*)?"/g,
       (_, base, suffix) => `href="${base}${suffix || ""}"`,
     )
-    .replace(/src="(\/assets\/images\/[^"?]+)"/g, 'src="$1?v=20261223"');
+    .replace(/src="(\/assets\/images\/[^"?]+)"/g, 'src="$1?v=20261228b"');
 }
 
 function buildRouteRenderers(): Map<string, RouteRenderer> {

@@ -41,11 +41,16 @@ function setSecurityHeaders(res: ServerResponse): void {
   res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
 }
 
-function sendHtml(res: ServerResponse, status: number, html: string): void {
+function isLocalHost(req: IncomingMessage): boolean {
+  const host = String(req.headers.host || "");
+  return host.startsWith("localhost") || host.startsWith("127.0.0.1") || host.startsWith("[::1]");
+}
+
+function sendHtml(req: IncomingMessage, res: ServerResponse, status: number, html: string): void {
   setSecurityHeaders(res);
   res.writeHead(status, {
     "Content-Type": "text/html; charset=utf-8",
-    "Cache-Control": "public, max-age=300",
+    "Cache-Control": isLocalHost(req) ? "no-store" : "public, max-age=0, must-revalidate",
   });
   res.end(html);
 }
@@ -69,15 +74,17 @@ function resolveStaticCandidate(relPath: string): string | null {
   return null;
 }
 
-function serveStaticFile(res: ServerResponse, pathname: string): boolean {
+function serveStaticFile(req: IncomingMessage, res: ServerResponse, pathname: string): boolean {
   const resolved = resolveStaticCandidate(pathname);
   if (!resolved) return false;
 
   const ext = path.extname(resolved).toLowerCase();
   const mime = MIME_TYPES[ext] || "application/octet-stream";
-  const cacheControl = resolved.includes(`${path.sep}assets${path.sep}`)
-    ? "public, max-age=3600, stale-while-revalidate=86400"
-    : "public, max-age=3600";
+  const cacheControl = isLocalHost(req)
+    ? "no-store"
+    : resolved.includes(`${path.sep}assets${path.sep}`)
+      ? "public, max-age=3600, stale-while-revalidate=86400"
+      : "public, max-age=3600";
 
   setSecurityHeaders(res);
   res.writeHead(200, {
@@ -99,7 +106,7 @@ export function requestHandler(req: IncomingMessage, res: ServerResponse): void 
 
   // Serve static assets under /assets/ or known root metadata files
   if (pathname.startsWith("/assets/") || STATIC_ROOT_FILES.has(pathname)) {
-    if (serveStaticFile(res, pathname)) return;
+    if (serveStaticFile(req, res, pathname)) return;
   }
 
   // 301 redirect legacy .html, /index, or trailing-slash URLs to clean canonical URLs
@@ -119,11 +126,11 @@ export function requestHandler(req: IncomingMessage, res: ServerResponse): void 
   // Render TypeScript page route
   const html = renderRoute(pathname);
   if (html !== null) {
-    sendHtml(res, 200, html);
+    sendHtml(req, res, 200, html);
     return;
   }
 
-  sendHtml(res, 404, render404());
+  sendHtml(req, res, 404, render404());
 }
 
 const isDirectRun =
