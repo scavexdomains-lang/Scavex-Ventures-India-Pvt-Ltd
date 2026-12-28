@@ -13472,156 +13472,228 @@ body {
 }
 
 /* ==========================================================================
-   SCAVEX ENTERPRISE ARCHITECTURAL UI SYSTEM
-   High-Trust Multi-Tone Surfaces · Subtle Ambient Motion · Precision Cards
+   MOBILE UI POLISH: EYEBROW PILLS + SUBCATEGORY & SUBPAGE ABOVE-THE-FOLD HERO
+   ========================================================================== */
+.eyebrow-pill {
+  padding: 5px 12px !important;
+  border-radius: 999px !important;
+}
+
+@media (max-width: 767px) {
+
+  /* 1. Eyebrow & Brand Badges (e.g. "Versatile Multi-Vision Company · Est. December 16, 2020") */
+  .eyebrow-pill,
+  .hero-light-badge,
+  .lvl-badge,
+  .lvl-badge-neutral {
+    font-size: 0.65rem !important;
+    letter-spacing: 0.035em !important;
+    line-height: 1.35 !important;
+    padding: 5px 10px !important;
+    border-radius: 10px !important;
+    gap: 6px !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+  }
+
+  .eyebrow-pill .eyebrow-dot {
+    flex-shrink: 0;
+  }
+
+  /* 2. Keep Universal Subpage Action Strip Compact on a Single Scrollable Row */
+  .page-nav-strip {
+    padding-block: 7px !important;
+  }
+
+  .page-nav-inner {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scrollbar-width: none;
+    gap: 8px !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .page-nav-inner::-webkit-scrollbar {
+    display: none;
+  }
+
+  .page-nav-left,
+  .page-nav-actions {
+    flex-wrap: nowrap !important;
+    flex-shrink: 0 !important;
+    gap: 6px !important;
+  }
+
+  .page-back-btn,
+  .page-parent-pill,
+  .page-util-btn {
+    min-height: 32px !important;
+    padding: 5px 10px !important;
+    font-size: 0.74rem !important;
+    white-space: nowrap !important;
+  }
+
+  /* 3. Pull Subcategory / Division / Service Hero Heading High Above the Fold */
+  .lvl2-hero,
+  .lvl3-hero,
+  .lvl4-hero,
+  .corp-hero {
+    padding: 14px 0 22px !important;
+  }
+
+  .lvl2-hero .breadcrumbs,
+  .lvl3-hero .breadcrumbs,
+  .lvl4-hero .breadcrumbs,
+  .corp-hero .breadcrumbs {
+    font-size: 0.71rem !important;
+    line-height: 1.35 !important;
+    margin-bottom: 8px !important;
+    gap: 4px 6px !important;
+  }
+
+  .lvl-badges-row {
+    margin-bottom: 8px !important;
+    gap: 6px !important;
+  }
+
+  .lvl2-hero .scavex-h1-box,
+  .lvl3-hero .scavex-h1-box,
+  .lvl4-hero .scavex-h1-box,
+  .corp-hero .scavex-h1-box {
+    padding: 11px 14px !important;
+    margin-top: 6px !important;
+    margin-bottom: 12px !important;
+    border-radius: 12px !important;
+    outline-offset: 2px !important;
+  }
+
+  .lvl2-hero-title,
+  .lvl3-hero-left h1,
+  .lvl4-hero-copy h1,
+  .corp-hero-box h1,
+  .corp-item-hero-box h1 {
+    font-size: clamp(1.32rem, 5.4vw, 1.65rem) !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  .lvl3-hero-split,
+  .lvl2-hero-grid,
+  .lvl4-hero-layout {
+    gap: 16px !important;
+  }
+
+  .lvl3-lead,
+  .lvl2-hero-intro {
+    margin-top: 6px !important;
+    font-size: 0.87rem !important;
+    line-height: 1.54 !important;
+  }
+
+  .lvl3-why-box {
+    margin-top: 12px !important;
+    padding: 12px 13px !important;
+    border-radius: 12px !important;
+  }
+
+  .lvl3-why-box p {
+    font-size: 0.82rem !important;
+    line-height: 1.48 !important;
+  }
+
+  .lvl-action-row {
+    margin-top: 14px !important;
+    gap: 8px !important;
+  }
+
+  .lvl-action-row .btn {
+    flex: 1 1 140px;
+    justify-content: center;
+    padding: 10px 14px !important;
+    font-size: 0.82rem !important;
+  }
+
+  .lvl3-media-card {
+    border-radius: 15px !important;
+  }
+
+  .lvl3-media-card img {
+    height: 175px !important;
+  }
+
+  .lvl3-media-strip {
+    padding: 10px 13px !important;
+  }
+
+  .lvl3-media-strip strong {
+    font-size: 0.84rem !important;
+  }
+
+  /* 4. Attractive Compact Mobile Cards Inside Subcategories & Divisions */
+  .lvl2-sub-grid,
+  .lvl3-items-grid,
+  .corp-cat-grid {
+    margin-top: 18px !important;
+    gap: 14px !important;
+  }
+
+  .lvl2-sub-card,
+  .lvl3-item-card,
+  .corp-cat-card {
+    padding: 0 0 12px !important;
+    border-radius: 14px !important;
+  }
+
+  .lvl2-sub-content h3,
+  .lvl3-item-body h3,
+  .corp-cat-body h3 {
+    font-size: 0.98rem !important;
+    line-height: 1.26 !important;
+    padding: 7px 10px !important;
+  }
+
+  .lvl2-sub-content p,
+  .lvl3-item-body p,
+  .corp-cat-body p {
+    font-size: 0.81rem !important;
+    line-height: 1.46 !important;
+  }
+}
+
+/* ==========================================================================
+   UNIFIED CORALGENZ CANVAS, POLISHED CARDS & SMALLSCREEN MOBILE OPTIMIZATION
    ========================================================================== */
 
 :root {
-  --bg-canvas: #ffffff;
-  --bg-soft: #f7fbf9;
-  --border-slate: #dce8e1;
-  --scavex-card-radius: 18px;
-  --scavex-card-border: #dce8e1;
-  --scavex-card-shadow:
-    0 2px 6px rgba(15, 23, 42, 0.035),
-    0 10px 26px -12px rgba(18, 60, 50, 0.08);
-  --scavex-card-shadow-hover:
-    0 20px 42px -14px rgba(18, 60, 50, 0.14),
-    0 6px 18px -4px rgba(2, 122, 21, 0.12);
+  --bg-canvas: #f8fafc;
+  --bg-soft: #f1f5f9;
+  --border-slate: #e2e8f0;
+  --cg-radius-card: 18px;
+  --cg-shadow-card: 0 4px 16px rgba(15, 23, 42, 0.045), 0 1px 3px rgba(15, 23, 42, 0.03);
+  --cg-shadow-hover: 0 18px 38px -8px rgba(15, 23, 42, 0.12), 0 6px 18px -4px rgba(2, 122, 21, 0.16);
 }
 
 html {
-  background-color: #ffffff;
+  background-color: #f8fafc;
 }
 
-/* Bright architectural canvas + subtle luminous ambient glow */
 body {
-  position: relative;
-  background-color: #ffffff !important;
-  background-image:
-    radial-gradient(rgba(18, 60, 50, 0.035) 1px, transparent 1px),
-    radial-gradient(ellipse 80% 50% at 15% -5%, rgba(3, 166, 28, 0.045) 0%, transparent 65%),
-    radial-gradient(ellipse 70% 45% at 88% 8%, rgba(27, 156, 133, 0.045) 0%, transparent 60%),
-    linear-gradient(180deg, #ffffff 0%, #f9fcfa 52%, #ffffff 100%) !important;
-  background-size: 26px 26px, 100% 100%, 100% 100%, 100% 100%;
-  background-attachment: scroll, fixed, fixed, fixed;
+  background: radial-gradient(at 50% -10%, #ebf3ff 0%, #f8fafc 42%, #f4f8f6 78%, #f8fafc 100%) !important;
+  background-attachment: fixed;
 }
 
-@keyframes scavexAmbientDrift {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.45;
-  }
-  50% {
-    transform: translate3d(2%, 1.2%, 0) scale(1.03);
-    opacity: 0.65;
-  }
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.45;
-  }
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: -12% -8% auto -8%;
-  height: 70vh;
-  pointer-events: none;
-  z-index: 0;
-  background:
-    radial-gradient(circle at 22% 28%, rgba(3, 166, 28, 0.04) 0%, transparent 48%),
-    radial-gradient(circle at 78% 22%, rgba(229, 183, 11, 0.045) 0%, transparent 45%),
-    radial-gradient(circle at 52% 65%, rgba(27, 156, 133, 0.04) 0%, transparent 52%);
-  will-change: transform, opacity;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  body::before {
-    animation: scavexAmbientDrift 26s ease-in-out infinite;
-  }
-}
-
-body > header,
-body > main,
-body > footer {
-  position: relative;
-  z-index: 1;
-}
-
-/* --------------------------------------------------------------------------
-   Bright Luminous Multi-Tone Section Surfaces
-   -------------------------------------------------------------------------- */
-.hero-light-modern,
-.lvl2-hero,
-.lvl3-hero {
-  position: relative;
-  background:
-    radial-gradient(ellipse 75% 65% at 18% 0%, rgba(3, 166, 28, 0.05) 0%, transparent 60%),
-    radial-gradient(ellipse 65% 55% at 88% 12%, rgba(229, 183, 11, 0.055) 0%, transparent 58%),
-    linear-gradient(180deg, #f7fcf9 0%, #ffffff 70%, #f9fcfa 100%) !important;
-  border-bottom: 1px solid #e1ede6;
-}
-
-.section,
-.section[style*="background:#ffffff"],
-.section[style*="background: #ffffff"] {
-  background:
-    radial-gradient(ellipse 65% 45% at 92% 6%, rgba(27, 156, 133, 0.03) 0%, transparent 60%),
-    linear-gradient(180deg, #ffffff 0%, #fafdfb 100%) !important;
-}
-
-.section-surface,
 .main-services-section,
 .services-section,
 .lvl2-grid-section,
-.lvl3-section {
-  background:
-    radial-gradient(ellipse 70% 50% at 10% 8%, rgba(3, 166, 28, 0.04) 0%, transparent 58%),
-    radial-gradient(ellipse 60% 45% at 90% 90%, rgba(229, 183, 11, 0.035) 0%, transparent 55%),
-    linear-gradient(180deg, #f5fbf7 0%, #fafdfb 50%, #f6fbf8 100%) !important;
-  border-top: 1px solid #dfece4 !important;
-  border-bottom: 1px solid #dfece4 !important;
+.lvl3-section,
+.corp-hub-section,
+.section[style*="background:#f8faf9"],
+.section[style*="background: #f8faf9"],
+.section[style*="background:#ffffff"],
+.section[style*="background: #ffffff"] {
+  background: linear-gradient(180deg, rgba(235, 243, 255, 0.42) 0%, #f8fafc 28%, #f8fafc 100%) !important;
 }
 
-.section-slate,
-.corp-hub-section {
-  background:
-    radial-gradient(ellipse 70% 50% at 85% 10%, rgba(27, 156, 133, 0.035) 0%, transparent 58%),
-    linear-gradient(180deg, #f6f9fc 0%, #ffffff 55%, #f7fafc 100%) !important;
-  border-top: 1px solid #e2eaf2 !important;
-  border-bottom: 1px solid #e2eaf2 !important;
-}
-
-.section-gold {
-  background:
-    radial-gradient(ellipse 60% 50% at 15% 15%, rgba(229, 183, 11, 0.08) 0%, transparent 60%),
-    linear-gradient(135deg, #fffef9 0%, #fdf9ec 100%) !important;
-  border-top: 1px solid #efe3ba !important;
-  border-bottom: 1px solid #efe3ba !important;
-}
-
-/* Executive Dark-Forest Trust Band for CTA / High-Impact Panels */
-.lvl4-cta-banner {
-  background: linear-gradient(135deg, #0d2b24 0%, #123c32 58%, #0f352c 100%) !important;
-  border: 1px solid rgba(198, 160, 82, 0.36) !important;
-  box-shadow: 0 22px 48px -18px rgba(13, 43, 36, 0.45) !important;
-  color: #f4f9f6 !important;
-}
-
-.lvl4-cta-banner h2,
-.lvl4-cta-banner p {
-  color: #ffffff !important;
-  background: none !important;
-  border: none !important;
-  outline: none !important;
-  box-shadow: none !important;
-  padding-inline: 0 !important;
-}
-
-/* --------------------------------------------------------------------------
-   High-Craft Card System (Distinct Role Tinting + Precision Depth)
-   -------------------------------------------------------------------------- */
 .main-svc-card,
 .service-card,
 .lvl2-sub-card,
@@ -13633,38 +13705,16 @@ body > footer {
 .initiative-card,
 .trust-card,
 .founder-card,
-.founder-pillar-card,
-.about-showcase-card,
-.info-panel,
-.why-adv-card,
-.lvl4-info-card,
 .contact-card {
   position: relative;
   background: #ffffff !important;
-  border: 1.5px solid var(--scavex-card-border) !important;
-  border-radius: var(--scavex-card-radius) !important;
-  box-shadow: var(--scavex-card-shadow) !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: var(--cg-radius-card) !important;
+  box-shadow: var(--cg-shadow-card) !important;
   overflow: hidden;
-  transition:
-    transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.28s ease,
-    box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1) !important;
-}
-
-/* Governance & Corporate cards: pure white with crisp slate border */
-.corp-cat-card,
-.corp-item-card {
-  background: #ffffff !important;
-  border-color: #dbe5ee !important;
-}
-
-/* Founder & Showcase cards: pure white with crisp warm gold-tinted border */
-.founder-pillar-card,
-.about-showcase-card,
-.trust-card,
-.initiative-card {
-  background: #ffffff !important;
-  border-color: #e6dfc8 !important;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
 .service-card::before {
@@ -13679,24 +13729,19 @@ body > footer {
 .corp-item-card::before,
 .folio-card::before,
 .folio-pillar-card::before,
-.initiative-card::before,
-.founder-pillar-card::before,
-.about-showcase-card::before,
-.why-adv-card::before {
+.initiative-card::before {
   content: "";
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 3.5px;
+  height: 3px;
   border-radius: 0;
-  background: linear-gradient(90deg, #123c32 0%, #027a15 48%, #c6a052 100%);
-  opacity: 0.72;
-  transform: scaleX(0.32);
-  transform-origin: 0% 50%;
-  transition:
-    transform 0.36s cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 0.28s ease;
+  background: linear-gradient(90deg, #027a15 0%, #1b9c85 52%, #c6a052 100%);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: 50% 50%;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
   z-index: 3;
 }
 
@@ -13710,15 +13755,10 @@ body > footer {
 .folio-pillar-card:hover,
 .initiative-card:hover,
 .trust-card:hover,
-.founder-pillar-card:hover,
-.about-showcase-card:hover,
-.why-adv-card:hover,
 .contact-card:hover {
   transform: translateY(-5px) !important;
-  border-color: rgba(2, 122, 21, 0.42) !important;
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    var(--scavex-card-shadow-hover) !important;
+  border-color: rgba(2, 122, 21, 0.34) !important;
+  box-shadow: var(--cg-shadow-hover) !important;
 }
 
 .main-svc-card:hover::before,
@@ -13729,32 +13769,100 @@ body > footer {
 .corp-item-card:hover::before,
 .folio-card:hover::before,
 .folio-pillar-card:hover::before,
-.initiative-card:hover::before,
-.founder-pillar-card:hover::before,
-.about-showcase-card:hover::before,
-.why-adv-card:hover::before {
+.initiative-card:hover::before {
   opacity: 1;
   transform: scaleX(1);
 }
 
-/* Uniform 3-Column Desktop Grid across Subcategory, Service & Corporate Pages */
+.main-svc-media,
+.service-card-banner {
+  background: linear-gradient(135deg, #f8fafc 0%, #eef2f7 100%) !important;
+  border: 1px solid #edf2f7 !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+.main-svc-media img,
+.service-card-banner img,
+.lvl2-sub-thumb img,
+.lvl3-item-top img,
+.corp-cat-media img {
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.main-svc-card:hover .main-svc-media img,
+.service-card:hover .service-card-banner img,
+.lvl2-sub-card:hover .lvl2-sub-thumb img,
+.lvl3-item-card:hover .lvl3-item-top img,
+.corp-cat-card:hover .corp-cat-media img {
+  transform: scale(1.06);
+}
+
+.main-svc-footer,
+.service-card-footer,
+.lvl2-sub-footer,
+.lvl3-item-footer,
+.corp-cat-footer {
+  border-top: 1px solid #f1f5f9 !important;
+}
+
+.main-svc-card:hover .main-svc-arrow-circle,
+.service-card:hover .service-arrow-wrap {
+  background: var(--scavex-green-accessible) !important;
+  color: #ffffff !important;
+  border-color: var(--scavex-green-accessible) !important;
+  transform: translate(2px, -2px);
+  box-shadow: 0 4px 12px rgba(2, 122, 21, 0.28);
+}
+
+.main-svc-card:hover .main-svc-arrow-circle svg,
+.service-card:hover .service-arrow-icon {
+  transform: rotate(-12deg) scale(1.08);
+}
+
+.stat-card,
+.metric-box,
+.faq-item {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.035) !important;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.stat-card:hover,
+.metric-box:hover,
+.faq-item[open] {
+  border-color: rgba(2, 122, 21, 0.28) !important;
+  box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.08) !important;
+}
+
+.eyebrow-pill {
+  padding: 5px 12px !important;
+  border-radius: 999px !important;
+  background: #eef7f1;
+  border: 1px solid #d2e7da;
+}
+
+/* Desktop & Tablet Card Grids: Compact Subpage Cards (Divisions, Services, Corporate) */
 .lvl2-sub-grid,
 .lvl3-items-grid,
 .corp-cat-grid {
-  margin-top: 28px !important;
+  margin-top: 26px !important;
   display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  gap: 24px !important;
+  gap: 20px !important;
   align-items: stretch !important;
 }
 
 .lvl2-sub-card,
 .lvl3-item-card,
-.corp-cat-card {
+.corp-cat-card,
+.corp-item-card {
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 15px 15px 18px !important;
+  padding: 13px 13px 16px !important;
 }
 
 .lvl2-sub-link,
@@ -13767,22 +13875,18 @@ body > footer {
   height: 100%;
 }
 
-.main-svc-media,
-.service-card-banner,
 .lvl2-sub-thumb,
 .lvl3-item-top,
 .corp-cat-media {
   position: relative;
   height: auto !important;
-  aspect-ratio: 16 / 9.8 !important;
-  background: linear-gradient(135deg, #edf3ef 0%, #e4edf2 100%) !important;
-  border: 1px solid #d9e6df !important;
+  aspect-ratio: 16 / 9 !important;
+  background: linear-gradient(135deg, #f8fafc 0%, #eef2f7 100%) !important;
+  border: 1px solid #e6edf2 !important;
   border-radius: 12px !important;
   overflow: hidden !important;
 }
 
-.main-svc-media img,
-.service-card-banner img,
 .lvl2-sub-thumb img,
 .lvl3-item-top img,
 .corp-cat-media img {
@@ -13790,150 +13894,41 @@ body > footer {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.main-svc-card:hover .main-svc-media img,
-.service-card:hover .service-card-banner img,
-.lvl2-sub-card:hover .lvl2-sub-thumb img,
-.lvl3-item-card:hover .lvl3-item-top img,
-.corp-cat-card:hover .corp-cat-media img {
-  transform: scale(1.06);
 }
 
 .lvl2-sub-content,
 .lvl3-item-body,
 .corp-cat-body {
-  padding: 16px 4px 2px !important;
+  padding: 13px 4px 2px !important;
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
-  gap: 8px;
+  gap: 7px;
 }
 
-.main-svc-footer,
-.service-card-footer,
-.lvl2-sub-footer,
-.lvl3-item-footer,
-.lvl3-item-cta-row,
-.corp-cat-footer {
-  margin-top: auto;
-  padding-top: 12px !important;
-  border-top: 1px solid #e6eeea !important;
-}
-
-.main-svc-card:hover .main-svc-arrow-circle,
-.service-card:hover .service-arrow-wrap {
-  background: var(--scavex-green-accessible) !important;
-  color: #ffffff !important;
-  border-color: var(--scavex-green-accessible) !important;
-  transform: translate(2px, -2px);
-  box-shadow: 0 4px 12px rgba(2, 122, 21, 0.28);
-}
-
-/* --------------------------------------------------------------------------
-   Authoritative Highlighted Headings & Subheadings
-   -------------------------------------------------------------------------- */
-.scavex-pill-header {
-  background: #ffffff !important;
-  border: 1.5px solid #cfe3d8 !important;
-  box-shadow:
-    0 0 0 5px rgba(2, 122, 21, 0.035),
-    0 14px 32px -14px rgba(18, 60, 50, 0.12) !important;
-}
-
-.scavex-h1-box,
-.lvl4-sec-header {
-  position: relative;
-  background: #ffffff !important;
-  border: 1.5px solid #cfe3d8 !important;
-  border-left: 5px solid #027a15 !important;
-  outline: 1px solid rgba(198, 160, 82, 0.32) !important;
-  outline-offset: 4px !important;
-  box-shadow: 0 12px 28px -14px rgba(18, 60, 50, 0.12) !important;
-}
-
-.scavex-h1-box h1,
-.scavex-h1-box .hero-title,
-.scavex-h1-box .lvl2-hero-title,
-.lvl4-sec-header h2 {
-  color: #10352c !important;
-  letter-spacing: -0.025em;
-}
-
-.eyebrow-pill,
-.lvl-badge {
-  background: linear-gradient(135deg, #e7f4ec 0%, #f3faf5 100%) !important;
-  border: 1px solid #b9dac6 !important;
-  color: #0b5d34 !important;
-  font-weight: 700 !important;
-  box-shadow: 0 2px 8px -4px rgba(18, 60, 50, 0.18);
-}
-
-.hero-sub,
-.lvl2-hero-concept,
-.section-lead {
-  color: #1d4a3d !important;
-  font-weight: 600 !important;
-}
-
-/* Crisp Executive Heading Plate on Cards & Sub-Sections */
-.lvl4-info-card h2,
-.sec-sub-h2,
-.diagram-head h3,
-.graph-visual-box h3,
-.spec-matrix-head h3,
-.founder-pillar-card h3,
-.about-showcase-card h3,
-.founder-exec-content h3,
-.siblings-head h2,
-.siblings-head h3,
-.related-services-strip h3,
-.main-svc-title,
 .lvl2-sub-content h3,
 .lvl3-item-body h3,
 .corp-cat-body h3,
-.corp-item-card h3,
-.info-panel h3,
-.why-adv-card h3 {
-  display: block;
-  padding: 10px 13px !important;
-  border-radius: 11px !important;
-  background: #ffffff !important;
-  border: 1px solid #dfece4 !important;
-  border-left: 3.5px solid #027a15 !important;
-  outline: none !important;
-  box-shadow: 0 2px 8px -4px rgba(18, 60, 50, 0.08) !important;
-  color: #123c32 !important;
-  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+.corp-item-card h3 {
+  font-size: 1.02rem !important;
+  line-height: 1.28 !important;
 }
 
-.main-svc-card:hover .main-svc-title,
-.lvl2-sub-card:hover .lvl2-sub-content h3,
-.lvl3-item-card:hover .lvl3-item-body h3,
-.corp-cat-card:hover .corp-cat-body h3 {
-  background: #ffffff !important;
-  border-color: #b8d8c5 !important;
-  border-left-color: #c6a052 !important;
-  color: #0d3128 !important;
+.lvl2-sub-content p,
+.lvl3-item-body p,
+.corp-cat-body p,
+.corp-item-card p {
+  font-size: 0.84rem !important;
+  line-height: 1.5 !important;
 }
 
-/* Metric, Stat & FAQ Cards */
-.stat-card,
-.metric-box,
-.faq-item {
-  background: #ffffff !important;
-  border: 1.5px solid #dce8e1 !important;
-  border-radius: 15px !important;
-  box-shadow: 0 4px 14px -6px rgba(18, 60, 50, 0.08) !important;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
-}
-
-.stat-card:hover,
-.metric-box:hover,
-.faq-item[open] {
-  border-color: #027a15 !important;
-  box-shadow: 0 14px 28px -12px rgba(18, 60, 50, 0.16) !important;
+.lvl3-item-cta-row {
+  margin-top: auto;
+  padding-top: 10px !important;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 @media (max-width: 1023px) {
@@ -13941,108 +13936,274 @@ body > footer {
   .lvl3-items-grid,
   .corp-cat-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 18px !important;
-  }
-}
-
-@media (max-width: 768px) {
-  .main-svc-card,
-  .service-card,
-  .lvl2-sub-card,
-  .lvl3-item-card,
-  .corp-cat-card {
-    border-radius: 14px !important;
-  }
-}
-
-@media (max-width: 639px) {
-  .lvl2-sub-grid,
-  .lvl3-items-grid,
-  .corp-cat-grid {
-    grid-template-columns: 1fr !important;
     gap: 16px !important;
   }
 }
 
 /* ==========================================================================
-   MOBILE HOME CARD REFINEMENT & COMPACT SUBPAGE CARD SIZING
+   FULL-SITE SMALLSCREEN MOBILE UI OPTIMIZATION (<= 767px & <= 480px)
    ========================================================================== */
-
-/* 1. Compact, refined card sizing on all subpages (Divisions, Services, Corporate) */
-.lvl2-sub-grid,
-.lvl3-items-grid,
-.corp-cat-grid {
-  gap: 20px !important;
-}
-
-.lvl2-sub-card,
-.lvl3-item-card,
-.corp-cat-card,
-.corp-item-card {
-  padding: 12px 12px 14px !important;
-  border-radius: 16px !important;
-}
-
-.lvl2-sub-thumb,
-.lvl3-item-top,
-.corp-cat-media {
-  aspect-ratio: 16 / 8.8 !important;
-  border-radius: 10px !important;
-}
-
-.lvl2-sub-content,
-.lvl3-item-body,
-.corp-cat-body {
-  padding: 12px 3px 2px !important;
-  gap: 6px !important;
-}
-
-.lvl2-sub-content h3,
-.lvl3-item-body h3,
-.corp-cat-body h3,
-.corp-item-card h3 {
-  font-size: 1.01rem !important;
-  line-height: 1.28 !important;
-  padding: 8px 11px !important;
-  border-radius: 9px !important;
-}
-
-.lvl2-sub-content p,
-.lvl3-item-body p,
-.corp-cat-body p,
-.corp-item-card p {
-  font-size: 0.83rem !important;
-  line-height: 1.5 !important;
-}
-
-.lvl2-sub-footer,
-.lvl3-item-footer,
-.lvl3-item-cta-row,
-.corp-cat-footer {
-  padding-top: 9px !important;
-  font-size: 0.8rem !important;
-}
-
-/* 2. Mobile UI: Full-Width Panoramic Showcase Image (Compact & Refined Across All Pages) */
 @media (max-width: 767px) {
-  .main-svc-card {
+  :root {
+    --container-pad: 14px;
+  }
+
+  /* 1. Brand Eyebrow Pills & Badges ("Versatile Multi-Vision Company · Est. December 16, 2020") */
+  .eyebrow-pill,
+  .hero-light-badge,
+  .lvl-badge,
+  .lvl-badge-neutral {
+    font-size: 0.64rem !important;
+    letter-spacing: 0.03em !important;
+    line-height: 1.35 !important;
+    padding: 5px 10px !important;
+    border-radius: 10px !important;
+    gap: 6px !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+  }
+
+  .eyebrow-pill .eyebrow-dot {
+    flex-shrink: 0;
+  }
+
+  /* 2. Universal Subpage Nav Strip: Single Compact Horizontal Scroll Row */
+  .page-nav-strip {
+    padding-block: 7px !important;
+  }
+
+  .page-nav-inner {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scrollbar-width: none;
+    gap: 8px !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .page-nav-inner::-webkit-scrollbar {
+    display: none;
+  }
+
+  .page-nav-left,
+  .page-nav-actions {
+    flex-wrap: nowrap !important;
+    flex-shrink: 0 !important;
+    gap: 6px !important;
+  }
+
+  .page-back-btn,
+  .page-parent-pill,
+  .page-util-btn {
+    min-height: 32px !important;
+    padding: 5px 10px !important;
+    font-size: 0.74rem !important;
+    white-space: nowrap !important;
+  }
+
+  /* 3. Home & Subpage Heroes: Pull Main Heading High Above the Fold */
+  .hero-light-modern,
+  .founder-page-hero {
+    padding: 18px 0 28px !important;
+  }
+
+  .lvl2-hero,
+  .lvl3-hero,
+  .lvl4-hero,
+  .corp-hero {
+    padding: 14px 0 22px !important;
+  }
+
+  .breadcrumbs {
+    font-size: 0.71rem !important;
+    line-height: 1.35 !important;
+    margin-bottom: 8px !important;
+    gap: 4px 6px !important;
+  }
+
+  .lvl-badges-row {
+    margin-bottom: 8px !important;
+    gap: 6px !important;
+  }
+
+  .scavex-h1-box {
+    padding: 12px 14px !important;
+    margin-top: 8px !important;
+    margin-bottom: 12px !important;
+    border-radius: 12px !important;
+    outline-offset: 2px !important;
+  }
+
+  .hero-title {
+    font-size: clamp(1.5rem, 6.4vw, 1.92rem) !important;
+    line-height: 1.16 !important;
+  }
+
+  .lvl2-hero-title,
+  .lvl3-hero-left h1,
+  .lvl4-hero-copy h1,
+  .corp-hero-box h1,
+  .corp-item-hero-box h1 {
+    font-size: clamp(1.28rem, 5.2vw, 1.58rem) !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  .hero-subtitle-accent {
+    font-size: 0.96rem !important;
+    margin-top: 4px !important;
+  }
+
+  .hero-desc,
+  .lvl3-lead,
+  .lvl2-hero-intro {
+    margin-top: 8px !important;
+    font-size: 0.87rem !important;
+    line-height: 1.54 !important;
+  }
+
+  .lvl3-hero-split,
+  .lvl2-hero-grid,
+  .lvl4-hero-layout,
+  .split-grid {
+    gap: 16px !important;
+  }
+
+  .lvl3-why-box {
+    margin-top: 12px !important;
+    padding: 12px 13px !important;
+    border-radius: 12px !important;
+  }
+
+  .lvl3-why-box p {
+    font-size: 0.82rem !important;
+    line-height: 1.48 !important;
+  }
+
+  .hero-cta-row,
+  .lvl-action-row {
+    margin-top: 14px !important;
+    gap: 8px !important;
+  }
+
+  .hero-cta-row .btn,
+  .lvl-action-row .btn {
+    flex: 1 1 140px;
+    justify-content: center;
+    padding: 10px 14px !important;
+    font-size: 0.82rem !important;
+  }
+
+  .lvl3-media-card {
+    border-radius: 15px !important;
+  }
+
+  .lvl3-media-card img {
+    height: 170px !important;
+  }
+
+  .lvl3-media-strip {
+    padding: 10px 13px !important;
+  }
+
+  .lvl3-media-strip strong {
+    font-size: 0.84rem !important;
+  }
+
+  /* 4. Balanced Sections, Pill Headers & Panels */
+  .section {
+    padding-block: 36px !important;
+  }
+
+  .scavex-pill-header {
+    padding: 11px 12px !important;
+    margin-bottom: 20px !important;
+    border-radius: 14px !important;
+    gap: 10px !important;
+  }
+
+  .scavex-pill-title {
+    font-size: 1.12rem !important;
+    line-height: 1.24 !important;
+  }
+
+  .about-showcase-card,
+  .founder-exec-card,
+  .info-panel,
+  .process-blueprint-card,
+  .spec-matrix-card,
+  .diagram-card {
+    padding: 16px 14px !important;
+    border-radius: 15px !important;
+  }
+
+  .hero-metrics,
+  .lvl-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  /* 5. Division Search & Filter Toolbar: Scrollable Chips Bar */
+  .main-svc-toolbar {
+    gap: 10px !important;
+    padding: 12px !important;
+  }
+
+  .cat-filter-chips {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .cat-filter-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cat-filter-chip {
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+    font-size: 0.76rem !important;
+    padding: 6px 12px !important;
+  }
+
+  /* 6. UNIFIED FINISHED MOBILE CARD DESIGN ACROSS ALL 560 PAGES */
+  .main-services-grid,
+  .lvl2-sub-grid,
+  .lvl3-items-grid,
+  .corp-cat-grid,
+  .corp-items-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+    margin-top: 18px !important;
+  }
+
+  .main-svc-card,
+  .service-card,
+  .lvl2-sub-card,
+  .lvl3-item-card,
+  .corp-cat-card {
     display: flex !important;
     flex-direction: column !important;
     align-items: stretch !important;
-    gap: 10px !important;
+    gap: 0 !important;
     padding: 0 0 14px !important;
-    border-radius: 16px !important;
+    border-radius: 15px !important;
   }
 
   .main-svc-media,
-  .service-card-banner {
+  .service-card-banner,
+  .lvl2-sub-thumb,
+  .lvl3-item-top,
+  .corp-cat-media {
     width: 100% !important;
     height: auto !important;
     aspect-ratio: 2.15 / 1 !important;
-    border-radius: 15px 15px 0 0 !important;
+    border-radius: 14px 14px 0 0 !important;
     border: none !important;
-    border-bottom: 2px solid rgba(2, 122, 21, 0.24) !important;
+    border-bottom: 2px solid rgba(2, 122, 21, 0.22) !important;
     position: relative !important;
+    overflow: hidden !important;
   }
 
   .main-svc-media::after,
@@ -14052,89 +14213,109 @@ body > footer {
     content: "";
     position: absolute;
     inset: auto 0 0 0;
-    height: 48%;
-    background: linear-gradient(180deg, transparent 0%, rgba(13, 43, 36, 0.34) 100%);
+    height: 46%;
+    background: linear-gradient(180deg, transparent 0%, rgba(13, 43, 36, 0.3) 100%);
     pointer-events: none;
   }
 
   .main-svc-badge {
     display: inline-flex !important;
-    top: 9px !important;
-    right: 9px !important;
+    top: 8px !important;
+    right: 8px !important;
     font-size: 0.66rem !important;
     padding: 4px 9px !important;
-    background: rgba(255, 255, 255, 0.92) !important;
+    background: rgba(255, 255, 255, 0.94) !important;
     backdrop-filter: blur(8px);
-    box-shadow: 0 4px 12px rgba(13, 43, 36, 0.14);
   }
 
-  .main-svc-body {
-    padding: 2px 13px 0 !important;
-    gap: 7px !important;
+  .main-svc-body,
+  .service-card-body,
+  .lvl2-sub-content,
+  .lvl3-item-body,
+  .corp-cat-body {
+    padding: 13px 14px 4px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
   }
 
-  .main-svc-footer {
-    padding-left: 13px !important;
-    padding-right: 13px !important;
+  .main-svc-kicker {
+    font-size: 0.67rem !important;
   }
 
   .main-svc-title {
-    font-size: 1.12rem !important;
+    font-size: 1.08rem !important;
     line-height: 1.28 !important;
     font-weight: 800 !important;
-    padding: 8px 11px !important;
+    margin-top: 2px !important;
   }
 
-  .main-svc-desc {
-    font-size: 0.83rem !important;
+  .service-card .card-title,
+  .lvl2-sub-content h3,
+  .lvl3-item-body h3,
+  .corp-cat-body h3,
+  .corp-item-card h3 {
+    font-size: 1rem !important;
+    line-height: 1.28 !important;
+    font-weight: 800 !important;
+  }
+
+  .main-svc-desc,
+  .card-desc,
+  .lvl2-sub-content p,
+  .lvl3-item-body p,
+  .corp-cat-body p {
+    font-size: 0.82rem !important;
     line-height: 1.48 !important;
     -webkit-line-clamp: 3 !important;
   }
 
-  .service-card .card-title,
-  .founder-pillar-card h3,
-  .about-showcase-card h3,
-  .initiative-card h3 {
-    font-size: 1.08rem !important;
-    line-height: 1.28 !important;
+  .main-svc-subpills,
+  .lvl2-item-pills {
+    margin-top: 4px !important;
+    gap: 5px !important;
   }
 
-  /* Subpage cards: compact edge-to-edge panoramic full image on mobile */
-  .lvl2-sub-card,
-  .lvl3-item-card,
-  .corp-cat-card {
-    padding: 0 0 13px !important;
-    border-radius: 15px !important;
-  }
-
-  .lvl2-sub-thumb,
-  .lvl3-item-top,
-  .corp-cat-media {
-    width: 100% !important;
-    height: auto !important;
-    aspect-ratio: 2.25 / 1 !important;
-    border-radius: 14px 14px 0 0 !important;
-    border: none !important;
-    border-bottom: 2px solid rgba(2, 122, 21, 0.22) !important;
-  }
-
-  .lvl2-sub-content,
-  .lvl3-item-body,
-  .corp-cat-body {
-    padding: 11px 12px 2px !important;
-  }
-
-  .lvl2-sub-footer,
-  .lvl3-item-footer,
+  .main-svc-foot,
+  .service-card-footer,
+  .lvl2-sub-cta,
   .lvl3-item-cta-row,
-  .corp-cat-footer {
-    padding-left: 12px !important;
-    padding-right: 12px !important;
+  .corp-cat-cta {
+    margin: 8px 0 0 !important;
+    padding-top: 10px !important;
+    border-top: 1px solid #eef2f5 !important;
   }
 
-  .lvl2-sub-content h3,
-  .lvl3-item-body h3,
-  .corp-cat-body h3 {
-    font-size: 1rem !important;
+  .corp-item-card {
+    padding: 14px !important;
+  }
+}
+
+/* Extra-Small Phones (<= 420px: iPhone SE / Mini / 320px-390px) */
+@media (max-width: 420px) {
+  .metric-pill {
+    padding: 12px 6px !important;
+  }
+
+  .metric-pill .metric-val {
+    font-size: 1.25rem !important;
+  }
+
+  .metric-pill .metric-lbl {
+    font-size: 0.7rem !important;
+    line-height: 1.25 !important;
+  }
+
+  .hero-logo-frame {
+    padding: 14px !important;
+  }
+
+  .scavex-pill-badge {
+    padding: 6px 9px !important;
+    font-size: 0.72rem !important;
+  }
+
+  .ux-mobile-dock {
+    padding: 6px 10px !important;
   }
 }
