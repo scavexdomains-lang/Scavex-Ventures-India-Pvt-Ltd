@@ -13472,73 +13472,101 @@ body {
 }
 
 /* ==========================================================================
-   SCAVEX ENTERPRISE ARCHITECTURAL UI SYSTEM
-   High-Trust Multi-Tone Surfaces · Subtle Ambient Motion · Precision Cards
+   SCAVEX ENTERPRISE ARCHITECTURAL UI SYSTEM (v3)
+   Deep Executive Dark Bands · Sector-Coded Two-Tone Cards · Subtle Motion
    ========================================================================== */
 
 :root {
-  --bg-canvas: #ffffff;
-  --bg-soft: #f7fbf9;
-  --border-slate: #dce8e1;
+  --bg-canvas: #e7eeea;
+  --bg-soft: #dce7e1;
+  --border-slate: #c2d4ca;
   --scavex-card-radius: 18px;
-  --scavex-card-border: #dce8e1;
+  --scavex-card-border: #c4d7cd;
   --scavex-card-shadow:
-    0 2px 6px rgba(15, 23, 42, 0.035),
-    0 10px 26px -12px rgba(18, 60, 50, 0.08);
+    0 2px 5px rgba(11, 38, 32, 0.05),
+    0 14px 28px -12px rgba(11, 38, 32, 0.16);
   --scavex-card-shadow-hover:
-    0 20px 42px -14px rgba(18, 60, 50, 0.14),
-    0 6px 18px -4px rgba(2, 122, 21, 0.12);
+    0 24px 48px -14px rgba(11, 38, 32, 0.24),
+    0 6px 18px -4px rgba(2, 122, 21, 0.18);
 }
 
 html {
-  background-color: #ffffff;
+  background-color: #e7eeea;
 }
 
-/* Bright architectural canvas + subtle luminous ambient glow */
 body {
   position: relative;
-  background-color: #ffffff !important;
+  background-color: #e7eeea !important;
   background-image:
-    radial-gradient(rgba(18, 60, 50, 0.035) 1px, transparent 1px),
-    radial-gradient(ellipse 80% 50% at 15% -5%, rgba(3, 166, 28, 0.045) 0%, transparent 65%),
-    radial-gradient(ellipse 70% 45% at 88% 8%, rgba(27, 156, 133, 0.045) 0%, transparent 60%),
-    linear-gradient(180deg, #ffffff 0%, #f9fcfa 52%, #ffffff 100%) !important;
-  background-size: 26px 26px, 100% 100%, 100% 100%, 100% 100%;
+    radial-gradient(rgba(18, 60, 50, 0.06) 1px, transparent 1px),
+    radial-gradient(ellipse 80% 50% at 15% -5%, rgba(2, 122, 21, 0.1) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 45% at 88% 8%, rgba(27, 156, 133, 0.09) 0%, transparent 60%),
+    linear-gradient(180deg, #e7eeea 0%, #e3ebf0 52%, #e8efeb 100%) !important;
+  background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100%;
   background-attachment: scroll, fixed, fixed, fixed;
 }
 
 @keyframes scavexAmbientDrift {
   0% {
     transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.45;
+    opacity: 0.68;
   }
   50% {
-    transform: translate3d(2%, 1.2%, 0) scale(1.03);
-    opacity: 0.65;
+    transform: translate3d(2%, 1.2%, 0) scale(1.035);
+    opacity: 0.95;
   }
   100% {
     transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.45;
+    opacity: 0.68;
+  }
+}
+
+@keyframes scavexGridGlide {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-12px, -12px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes scavexPulseLine {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
   }
 }
 
 body::before {
   content: "";
   position: fixed;
-  inset: -12% -8% auto -8%;
-  height: 70vh;
+  inset: -10% -6% auto -6%;
+  height: 75vh;
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(circle at 22% 28%, rgba(3, 166, 28, 0.04) 0%, transparent 48%),
-    radial-gradient(circle at 78% 22%, rgba(229, 183, 11, 0.045) 0%, transparent 45%),
-    radial-gradient(circle at 52% 65%, rgba(27, 156, 133, 0.04) 0%, transparent 52%);
+    radial-gradient(circle at 20% 26%, rgba(2, 122, 21, 0.1) 0%, transparent 48%),
+    radial-gradient(circle at 78% 20%, rgba(198, 160, 82, 0.095) 0%, transparent 45%),
+    radial-gradient(circle at 52% 62%, rgba(27, 156, 133, 0.085) 0%, transparent 52%);
   will-change: transform, opacity;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   body::before {
-    animation: scavexAmbientDrift 26s ease-in-out infinite;
+    animation: scavexAmbientDrift 28s ease-in-out infinite;
+  }
+  .hero-light-grid {
+    animation: scavexGridGlide 32s ease-in-out infinite;
+    will-change: transform;
+  }
+  .scavex-pill-header::before {
+    animation: scavexPulseLine 6s ease-in-out infinite;
   }
 }
 
@@ -13549,78 +13577,169 @@ body > footer {
   z-index: 1;
 }
 
+.site-header {
+  background: rgba(244, 248, 246, 0.93) !important;
+  backdrop-filter: blur(14px);
+  border-bottom: 1.5px solid #c5d7cd !important;
+}
+
 /* --------------------------------------------------------------------------
-   Bright Luminous Multi-Tone Section Surfaces
+   Multi-Tone Section Zones (Alternating Light Mineral + Deep Forest-Navy)
    -------------------------------------------------------------------------- */
 .hero-light-modern,
 .lvl2-hero,
-.lvl3-hero {
+.lvl3-hero,
+.lvl4-hero {
   position: relative;
   background:
-    radial-gradient(ellipse 75% 65% at 18% 0%, rgba(3, 166, 28, 0.05) 0%, transparent 60%),
-    radial-gradient(ellipse 65% 55% at 88% 12%, rgba(229, 183, 11, 0.055) 0%, transparent 58%),
-    linear-gradient(180deg, #f7fcf9 0%, #ffffff 70%, #f9fcfa 100%) !important;
-  border-bottom: 1px solid #e1ede6;
+    radial-gradient(ellipse 75% 65% at 14% 0%, rgba(2, 122, 21, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 65% 55% at 88% 10%, rgba(198, 160, 82, 0.12) 0%, transparent 58%),
+    linear-gradient(180deg, #ddeae3 0%, #e9f1ed 62%, #e1ece7 100%) !important;
+  border-bottom: 1.5px solid #bfd4c9 !important;
 }
 
+/* Standard sections: Warm Mineral-Slate (never plain flat white) */
 .section,
 .section[style*="background:#ffffff"],
 .section[style*="background: #ffffff"] {
   background:
-    radial-gradient(ellipse 65% 45% at 92% 6%, rgba(27, 156, 133, 0.03) 0%, transparent 60%),
-    linear-gradient(180deg, #ffffff 0%, #fafdfb 100%) !important;
+    radial-gradient(ellipse 60% 45% at 92% 6%, rgba(27, 156, 133, 0.075) 0%, transparent 60%),
+    linear-gradient(180deg, #e7eeea 0%, #e3eaef 100%) !important;
+  border-top: 1px solid #cddbd3;
 }
 
+/* 26 Divisions & Services: Institutional Sage-Mineral with Dot Matrix */
 .section-surface,
 .main-services-section,
 .services-section,
 .lvl2-grid-section,
 .lvl3-section {
   background:
-    radial-gradient(ellipse 70% 50% at 10% 8%, rgba(3, 166, 28, 0.04) 0%, transparent 58%),
-    radial-gradient(ellipse 60% 45% at 90% 90%, rgba(229, 183, 11, 0.035) 0%, transparent 55%),
-    linear-gradient(180deg, #f5fbf7 0%, #fafdfb 50%, #f6fbf8 100%) !important;
-  border-top: 1px solid #dfece4 !important;
-  border-bottom: 1px solid #dfece4 !important;
+    radial-gradient(rgba(18, 60, 50, 0.055) 1px, transparent 1px),
+    radial-gradient(ellipse 70% 50% at 10% 8%, rgba(2, 122, 21, 0.1) 0%, transparent 58%),
+    radial-gradient(ellipse 60% 45% at 90% 90%, rgba(198, 160, 82, 0.085) 0%, transparent 55%),
+    linear-gradient(180deg, #d7e7de 0%, #e2ede7 50%, #d8e7df 100%) !important;
+  background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100% !important;
+  border-top: 1.5px solid #bdd3c7 !important;
+  border-bottom: 1.5px solid #bdd3c7 !important;
 }
 
+/* DEEP EXECUTIVE FOREST-NAVY AUTHORITY BAND (.section-slate & .corp-hub-section) */
 .section-slate,
 .corp-hub-section {
+  position: relative;
   background:
-    radial-gradient(ellipse 70% 50% at 85% 10%, rgba(27, 156, 133, 0.035) 0%, transparent 58%),
-    linear-gradient(180deg, #f6f9fc 0%, #ffffff 55%, #f7fafc 100%) !important;
-  border-top: 1px solid #e2eaf2 !important;
-  border-bottom: 1px solid #e2eaf2 !important;
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    radial-gradient(ellipse 75% 60% at 15% 12%, rgba(27, 156, 133, 0.22) 0%, transparent 60%),
+    radial-gradient(ellipse 65% 55% at 88% 85%, rgba(198, 160, 82, 0.16) 0%, transparent 55%),
+    linear-gradient(155deg, #0a251f 0%, #0f332b 52%, #0d2734 100%) !important;
+  background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%, 100% 100% !important;
+  border-top: 2px solid rgba(198, 160, 82, 0.45) !important;
+  border-bottom: 2px solid rgba(198, 160, 82, 0.45) !important;
+  color: #e6f0ec !important;
 }
 
-.section-gold {
-  background:
-    radial-gradient(ellipse 60% 50% at 15% 15%, rgba(229, 183, 11, 0.08) 0%, transparent 60%),
-    linear-gradient(135deg, #fffef9 0%, #fdf9ec 100%) !important;
-  border-top: 1px solid #efe3ba !important;
-  border-bottom: 1px solid #efe3ba !important;
+.section-slate .scavex-pill-header,
+.corp-hub-section .scavex-pill-header {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.06) 100%) !important;
+  border: 1.5px solid rgba(198, 160, 82, 0.45) !important;
+  box-shadow: 0 18px 36px -16px rgba(0, 0, 0, 0.45) !important;
+  backdrop-filter: blur(12px);
 }
 
-/* Executive Dark-Forest Trust Band for CTA / High-Impact Panels */
-.lvl4-cta-banner {
-  background: linear-gradient(135deg, #0d2b24 0%, #123c32 58%, #0f352c 100%) !important;
-  border: 1px solid rgba(198, 160, 82, 0.36) !important;
-  box-shadow: 0 22px 48px -18px rgba(13, 43, 36, 0.45) !important;
+.section-slate .scavex-pill-title,
+.corp-hub-section .scavex-pill-title {
+  color: #ffffff !important;
+}
+
+.section-slate .scavex-pill-badge,
+.corp-hub-section .scavex-pill-badge {
+  background: rgba(198, 160, 82, 0.2) !important;
+  border: 1px solid rgba(229, 183, 11, 0.45) !important;
+  color: #fde68a !important;
+}
+
+.section-slate .about-showcase-card,
+.section-slate .why-adv-card,
+.section-slate .faq-item,
+.section-slate .metric-pill {
+  background:
+    radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(229, 183, 11, 0.1), transparent 60%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.04) 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 18px 38px -14px rgba(0, 0, 0, 0.42) !important;
+  backdrop-filter: blur(12px);
+  color: #e2eeea !important;
+}
+
+.section-slate .about-showcase-card h3,
+.section-slate .why-adv-card h3,
+.section-slate .faq-item summary {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.05) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-left: 3.5px solid #e5b70b !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+.section-slate .about-showcase-card p,
+.section-slate .why-adv-card p,
+.section-slate .faq-item p,
+.section-slate .metric-lbl {
+  color: #cfe0da !important;
+}
+
+.section-slate .metric-val {
+  color: #fde047 !important;
+}
+
+.section-slate .why-adv-tag,
+.section-slate .eyebrow-pill {
+  background: rgba(229, 183, 11, 0.16) !important;
+  border-color: rgba(229, 183, 11, 0.38) !important;
+  color: #fef08a !important;
+}
+
+.section-slate .why-adv-link {
+  color: #6ee7b7 !important;
+}
+
+/* Executive Champagne-Ivory Zone */
+.section-gold,
+.info-panel.section-gold {
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 15%, rgba(198, 160, 82, 0.18) 0%, transparent 60%),
+    linear-gradient(135deg, #f5eedb 0%, #ede2c6 100%) !important;
+  border: 1.5px solid #d7c083 !important;
+}
+
+/* Deep Executive Scavex Forest CTA & Process Panels */
+.lvl4-cta-banner,
+.process-blueprint-card {
+  background: linear-gradient(135deg, #0b2620 0%, #123c32 58%, #0e3038 100%) !important;
+  border: 1.5px solid rgba(198, 160, 82, 0.45) !important;
+  box-shadow: 0 24px 48px -18px rgba(11, 38, 32, 0.5) !important;
   color: #f4f9f6 !important;
 }
 
 .lvl4-cta-banner h2,
-.lvl4-cta-banner p {
+.lvl4-cta-banner p,
+.process-blueprint-card h3,
+.process-blueprint-card p,
+.process-blueprint-card strong {
   color: #ffffff !important;
-  background: none !important;
-  border: none !important;
-  outline: none !important;
-  box-shadow: none !important;
-  padding-inline: 0 !important;
+}
+
+.process-blueprint-card .bp-step-card,
+.process-blueprint-card .blueprint-step {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  backdrop-filter: blur(8px);
 }
 
 /* --------------------------------------------------------------------------
-   High-Craft Card System (Distinct Role Tinting + Precision Depth)
+   Two-Tone Sector-Coded Card GUI (Never Flat White)
    -------------------------------------------------------------------------- */
 .main-svc-card,
 .service-card,
@@ -13635,15 +13754,22 @@ body > footer {
 .founder-card,
 .founder-pillar-card,
 .about-showcase-card,
-.info-panel,
+.info-panel:not(.section-gold),
 .why-adv-card,
 .lvl4-info-card,
+.founder-exec-card,
 .contact-card {
+  --mx: 50%;
+  --my: 0%;
   position: relative;
-  background: #ffffff !important;
+  background:
+    radial-gradient(420px circle at var(--mx) var(--my), rgba(2, 122, 21, 0.06), transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, #eef5f1 100%) !important;
   border: 1.5px solid var(--scavex-card-border) !important;
   border-radius: var(--scavex-card-radius) !important;
-  box-shadow: var(--scavex-card-shadow) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    var(--scavex-card-shadow) !important;
   overflow: hidden;
   transition:
     transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
@@ -13651,20 +13777,64 @@ body > footer {
     box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
-/* Governance & Corporate cards: pure white with crisp slate border */
-.corp-cat-card,
-.corp-item-card {
-  background: #ffffff !important;
-  border-color: #dbe5ee !important;
+/* Sector-Specific Surface Tints & Accent Bars for 26 Divisions */
+.main-svc-card[data-cat-group="maritime-infra"] {
+  background:
+    radial-gradient(420px circle at var(--mx) var(--my), rgba(21, 76, 121, 0.075), transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, #ebf2f9 100%) !important;
+  border-color: #bfd1e4 !important;
+}
+.main-svc-card[data-cat-group="maritime-infra"]::before {
+  background: linear-gradient(90deg, #0f3554 0%, #1d6fa5 55%, #c6a052 100%) !important;
 }
 
-/* Founder & Showcase cards: pure white with crisp warm gold-tinted border */
+.main-svc-card[data-cat-group="media-spirituality"] {
+  background:
+    radial-gradient(420px circle at var(--mx) var(--my), rgba(154, 107, 20, 0.075), transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, #f9f3e4 100%) !important;
+  border-color: #dfd0a8 !important;
+}
+.main-svc-card[data-cat-group="media-spirituality"]::before {
+  background: linear-gradient(90deg, #6e480a 0%, #c6a052 55%, #123c32 100%) !important;
+}
+
+.main-svc-card[data-cat-group="industrial"] {
+  background:
+    radial-gradient(420px circle at var(--mx) var(--my), rgba(51, 65, 85, 0.075), transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, #edf1f6 100%) !important;
+  border-color: #c5cfd9 !important;
+}
+.main-svc-card[data-cat-group="industrial"]::before {
+  background: linear-gradient(90deg, #1e293b 0%, #475569 55%, #027a15 100%) !important;
+}
+
+.main-svc-card[data-cat-group="tech-rural"] {
+  background:
+    radial-gradient(420px circle at var(--mx) var(--my), rgba(15, 118, 110, 0.075), transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, #e9f5f4 100%) !important;
+  border-color: #b8dad6 !important;
+}
+.main-svc-card[data-cat-group="tech-rural"]::before {
+  background: linear-gradient(90deg, #0d4f49 0%, #0f766e 55%, #c6a052 100%) !important;
+}
+
+/* Corporate Cards inside Dark Authority Band */
+.corp-cat-card,
+.corp-item-card {
+  background:
+    radial-gradient(420px circle at var(--mx) var(--my), rgba(229, 183, 11, 0.08), transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, #edf3f8 100%) !important;
+  border-color: #c1d1e1 !important;
+}
+
 .founder-pillar-card,
-.about-showcase-card,
 .trust-card,
-.initiative-card {
-  background: #ffffff !important;
-  border-color: #e6dfc8 !important;
+.initiative-card,
+.founder-exec-card {
+  background:
+    radial-gradient(420px circle at var(--mx) var(--my), rgba(198, 160, 82, 0.08), transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, #f8f3e3 100%) !important;
+  border-color: #d6c89d !important;
 }
 
 .service-card::before {
@@ -13682,7 +13852,8 @@ body > footer {
 .initiative-card::before,
 .founder-pillar-card::before,
 .about-showcase-card::before,
-.why-adv-card::before {
+.why-adv-card::before,
+.founder-exec-card::before {
   content: "";
   position: absolute;
   top: 0;
@@ -13691,8 +13862,8 @@ body > footer {
   height: 3.5px;
   border-radius: 0;
   background: linear-gradient(90deg, #123c32 0%, #027a15 48%, #c6a052 100%);
-  opacity: 0.72;
-  transform: scaleX(0.32);
+  opacity: 0.82;
+  transform: scaleX(0.38);
   transform-origin: 0% 50%;
   transition:
     transform 0.36s cubic-bezier(0.16, 1, 0.3, 1),
@@ -13713,9 +13884,10 @@ body > footer {
 .founder-pillar-card:hover,
 .about-showcase-card:hover,
 .why-adv-card:hover,
+.founder-exec-card:hover,
 .contact-card:hover {
   transform: translateY(-5px) !important;
-  border-color: rgba(2, 122, 21, 0.42) !important;
+  border-color: rgba(2, 122, 21, 0.5) !important;
   box-shadow:
     inset 0 1px 0 #ffffff,
     var(--scavex-card-shadow-hover) !important;
@@ -13732,7 +13904,8 @@ body > footer {
 .initiative-card:hover::before,
 .founder-pillar-card:hover::before,
 .about-showcase-card:hover::before,
-.why-adv-card:hover::before {
+.why-adv-card:hover::before,
+.founder-exec-card:hover::before {
   opacity: 1;
   transform: scaleX(1);
 }
@@ -13741,20 +13914,22 @@ body > footer {
 .lvl2-sub-grid,
 .lvl3-items-grid,
 .corp-cat-grid {
-  margin-top: 28px !important;
+  margin-top: 26px !important;
   display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  gap: 24px !important;
+  gap: 20px !important;
   align-items: stretch !important;
 }
 
 .lvl2-sub-card,
 .lvl3-item-card,
-.corp-cat-card {
+.corp-cat-card,
+.corp-item-card {
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 15px 15px 18px !important;
+  padding: 12px 12px 14px !important;
+  border-radius: 16px !important;
 }
 
 .lvl2-sub-link,
@@ -13768,16 +13943,25 @@ body > footer {
 }
 
 .main-svc-media,
-.service-card-banner,
+.service-card-banner {
+  position: relative;
+  height: auto !important;
+  aspect-ratio: 16 / 9.8 !important;
+  background: linear-gradient(135deg, #e2ece6 0%, #d8e5ed 100%) !important;
+  border: 1px solid #c7dad0 !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+
 .lvl2-sub-thumb,
 .lvl3-item-top,
 .corp-cat-media {
   position: relative;
   height: auto !important;
-  aspect-ratio: 16 / 9.8 !important;
-  background: linear-gradient(135deg, #edf3ef 0%, #e4edf2 100%) !important;
-  border: 1px solid #d9e6df !important;
-  border-radius: 12px !important;
+  aspect-ratio: 16 / 8.8 !important;
+  background: linear-gradient(135deg, #e2ece6 0%, #d8e5ed 100%) !important;
+  border: 1px solid #c7dad0 !important;
+  border-radius: 10px !important;
   overflow: hidden !important;
 }
 
@@ -13804,11 +13988,11 @@ body > footer {
 .lvl2-sub-content,
 .lvl3-item-body,
 .corp-cat-body {
-  padding: 16px 4px 2px !important;
+  padding: 12px 3px 2px !important;
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
-  gap: 8px;
+  gap: 6px !important;
 }
 
 .main-svc-footer,
@@ -13818,8 +14002,8 @@ body > footer {
 .lvl3-item-cta-row,
 .corp-cat-footer {
   margin-top: auto;
-  padding-top: 12px !important;
-  border-top: 1px solid #e6eeea !important;
+  padding-top: 10px !important;
+  border-top: 1px solid #d9e6df !important;
 }
 
 .main-svc-card:hover .main-svc-arrow-circle,
@@ -13835,97 +14019,178 @@ body > footer {
    Authoritative Highlighted Headings & Subheadings
    -------------------------------------------------------------------------- */
 .scavex-pill-header {
-  background: #ffffff !important;
-  border: 1.5px solid #cfe3d8 !important;
+  background: linear-gradient(135deg, #ffffff 0%, #ebf5ef 64%, #faf3df 100%) !important;
+  border: 1.5px solid #adccb9 !important;
   box-shadow:
-    0 0 0 5px rgba(2, 122, 21, 0.035),
-    0 14px 32px -14px rgba(18, 60, 50, 0.12) !important;
+    0 0 0 5px rgba(18, 60, 50, 0.06),
+    0 18px 36px -16px rgba(18, 60, 50, 0.2),
+    inset 0 1px 0 #ffffff !important;
 }
 
 .scavex-h1-box,
 .lvl4-sec-header {
   position: relative;
-  background: #ffffff !important;
-  border: 1.5px solid #cfe3d8 !important;
+  background: linear-gradient(135deg, #ffffff 0%, #eaf5ee 65%, #faf4e2 100%) !important;
+  border: 1.5px solid #b0cebd !important;
   border-left: 5px solid #027a15 !important;
-  outline: 1px solid rgba(198, 160, 82, 0.32) !important;
+  outline: 1px solid rgba(198, 160, 82, 0.45) !important;
   outline-offset: 4px !important;
-  box-shadow: 0 12px 28px -14px rgba(18, 60, 50, 0.12) !important;
+  box-shadow:
+    0 16px 34px -16px rgba(18, 60, 50, 0.22),
+    inset 0 1px 0 #ffffff !important;
 }
 
 .scavex-h1-box h1,
 .scavex-h1-box .hero-title,
 .scavex-h1-box .lvl2-hero-title,
 .lvl4-sec-header h2 {
-  color: #10352c !important;
+  color: #0d3128 !important;
   letter-spacing: -0.025em;
 }
 
 .eyebrow-pill,
-.lvl-badge {
-  background: linear-gradient(135deg, #e7f4ec 0%, #f3faf5 100%) !important;
-  border: 1px solid #b9dac6 !important;
-  color: #0b5d34 !important;
+.lvl-badge,
+.hero-light-badge {
+  background: linear-gradient(135deg, #dcefe3 0%, #eaf6ef 100%) !important;
+  border: 1px solid #a4ccb6 !important;
+  color: #094b2a !important;
   font-weight: 700 !important;
-  box-shadow: 0 2px 8px -4px rgba(18, 60, 50, 0.18);
+  box-shadow: 0 2px 8px -4px rgba(18, 60, 50, 0.22);
 }
 
 .hero-sub,
+.hero-subtitle-accent,
 .lvl2-hero-concept,
 .section-lead {
-  color: #1d4a3d !important;
-  font-weight: 600 !important;
+  color: #124235 !important;
+  font-weight: 700 !important;
 }
 
-/* Crisp Executive Heading Plate on Cards & Sub-Sections */
+/* Reset non-card subsection headings to clean authoritative typography (no box highlight) */
 .lvl4-info-card h2,
 .sec-sub-h2,
 .diagram-head h3,
 .graph-visual-box h3,
 .spec-matrix-head h3,
-.founder-pillar-card h3,
-.about-showcase-card h3,
-.founder-exec-content h3,
 .siblings-head h2,
 .siblings-head h3,
 .related-services-strip h3,
+.info-panel h3 {
+  display: block;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Executive Highlighted Title Plaques — Strictly for Card Headings Only */
 .main-svc-title,
+.service-card .card-title,
 .lvl2-sub-content h3,
 .lvl3-item-body h3,
 .corp-cat-body h3,
 .corp-item-card h3,
-.info-panel h3,
-.why-adv-card h3 {
+.why-adv-card h3,
+.founder-pillar-card h3,
+.about-showcase-card h3,
+.founder-exec-content h3,
+.initiative-card h3,
+.trust-card h3,
+.folio-card h3,
+.folio-pillar-card h3 {
+  position: relative;
   display: block;
   padding: 10px 13px !important;
   border-radius: 11px !important;
-  background: #ffffff !important;
-  border: 1px solid #dfece4 !important;
-  border-left: 3.5px solid #027a15 !important;
+  background: linear-gradient(135deg, #ffffff 0%, #eaf4ee 62%, #f7f3e4 100%) !important;
+  border: 1px solid #bfd6c9 !important;
+  border-left: 4px solid #027a15 !important;
   outline: none !important;
-  box-shadow: 0 2px 8px -4px rgba(18, 60, 50, 0.08) !important;
-  color: #123c32 !important;
-  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 5px 14px -8px rgba(13, 43, 36, 0.22) !important;
+  color: #0c3128 !important;
+  letter-spacing: -0.015em;
+  transition:
+    background 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease,
+    color 0.28s ease;
+}
+
+.main-svc-card[data-cat-group="maritime-infra"] .main-svc-title {
+  background: linear-gradient(135deg, #ffffff 0%, #e8f0f8 68%, #f4f1e6 100%) !important;
+  border-color: #b8cde0 !important;
+  border-left-color: #154c79 !important;
+  color: #0d2b45 !important;
+}
+
+.main-svc-card[data-cat-group="media-spirituality"] .main-svc-title {
+  background: linear-gradient(135deg, #ffffff 0%, #f8f0dc 70%, #eef5f1 100%) !important;
+  border-color: #dccaa0 !important;
+  border-left-color: #9a6b14 !important;
+  color: #3f2b06 !important;
+}
+
+.main-svc-card[data-cat-group="industrial"] .main-svc-title {
+  background: linear-gradient(135deg, #ffffff 0%, #e9eef4 72%, #eef4f1 100%) !important;
+  border-color: #bfc9d4 !important;
+  border-left-color: #334155 !important;
+  color: #182332 !important;
+}
+
+.main-svc-card[data-cat-group="tech-rural"] .main-svc-title {
+  background: linear-gradient(135deg, #ffffff 0%, #e4f4f2 72%, #f6f2e4 100%) !important;
+  border-color: #b2d7d2 !important;
+  border-left-color: #0f766e !important;
+  color: #0b3c38 !important;
+}
+
+.corp-cat-body h3,
+.corp-item-card h3 {
+  background: linear-gradient(135deg, #ffffff 0%, #e9f0f7 72%, #f6f2e4 100%) !important;
+  border-color: #bcccd9 !important;
+  border-left-color: #0f3554 !important;
+  color: #0d273c !important;
+}
+
+.lvl2-sub-content h3,
+.lvl3-item-body h3,
+.corp-cat-body h3,
+.corp-item-card h3 {
+  font-size: 1.01rem !important;
+  line-height: 1.28 !important;
+  padding: 9px 12px !important;
+}
+
+.lvl2-sub-content p,
+.lvl3-item-body p,
+.corp-cat-body p,
+.corp-item-card p {
+  font-size: 0.83rem !important;
+  line-height: 1.5 !important;
 }
 
 .main-svc-card:hover .main-svc-title,
 .lvl2-sub-card:hover .lvl2-sub-content h3,
 .lvl3-item-card:hover .lvl3-item-body h3,
 .corp-cat-card:hover .corp-cat-body h3 {
-  background: #ffffff !important;
-  border-color: #b8d8c5 !important;
+  background: linear-gradient(135deg, #ffffff 0%, #f7f1de 100%) !important;
+  border-color: #b4d5c2 !important;
   border-left-color: #c6a052 !important;
-  color: #0d3128 !important;
+  color: #0a2a22 !important;
 }
 
 /* Metric, Stat & FAQ Cards */
 .stat-card,
 .metric-box,
 .faq-item {
-  background: #ffffff !important;
-  border: 1.5px solid #dce8e1 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #edf4f0 100%) !important;
+  border: 1.5px solid #c3d6cc !important;
   border-radius: 15px !important;
-  box-shadow: 0 4px 14px -6px rgba(18, 60, 50, 0.08) !important;
+  box-shadow: 0 4px 14px -6px rgba(18, 60, 50, 0.14) !important;
   transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
 
@@ -13933,7 +14198,7 @@ body > footer {
 .metric-box:hover,
 .faq-item[open] {
   border-color: #027a15 !important;
-  box-shadow: 0 14px 28px -12px rgba(18, 60, 50, 0.16) !important;
+  box-shadow: 0 14px 28px -12px rgba(18, 60, 50, 0.2) !important;
 }
 
 @media (max-width: 1023px) {
@@ -13945,85 +14210,7 @@ body > footer {
   }
 }
 
-@media (max-width: 768px) {
-  .main-svc-card,
-  .service-card,
-  .lvl2-sub-card,
-  .lvl3-item-card,
-  .corp-cat-card {
-    border-radius: 14px !important;
-  }
-}
-
-@media (max-width: 639px) {
-  .lvl2-sub-grid,
-  .lvl3-items-grid,
-  .corp-cat-grid {
-    grid-template-columns: 1fr !important;
-    gap: 16px !important;
-  }
-}
-
-/* ==========================================================================
-   MOBILE HOME CARD REFINEMENT & COMPACT SUBPAGE CARD SIZING
-   ========================================================================== */
-
-/* 1. Compact, refined card sizing on all subpages (Divisions, Services, Corporate) */
-.lvl2-sub-grid,
-.lvl3-items-grid,
-.corp-cat-grid {
-  gap: 20px !important;
-}
-
-.lvl2-sub-card,
-.lvl3-item-card,
-.corp-cat-card,
-.corp-item-card {
-  padding: 12px 12px 14px !important;
-  border-radius: 16px !important;
-}
-
-.lvl2-sub-thumb,
-.lvl3-item-top,
-.corp-cat-media {
-  aspect-ratio: 16 / 8.8 !important;
-  border-radius: 10px !important;
-}
-
-.lvl2-sub-content,
-.lvl3-item-body,
-.corp-cat-body {
-  padding: 12px 3px 2px !important;
-  gap: 6px !important;
-}
-
-.lvl2-sub-content h3,
-.lvl3-item-body h3,
-.corp-cat-body h3,
-.corp-item-card h3 {
-  font-size: 1.01rem !important;
-  line-height: 1.28 !important;
-  padding: 8px 11px !important;
-  border-radius: 9px !important;
-}
-
-.lvl2-sub-content p,
-.lvl3-item-body p,
-.corp-cat-body p,
-.corp-item-card p {
-  font-size: 0.83rem !important;
-  line-height: 1.5 !important;
-}
-
-.lvl2-sub-footer,
-.lvl3-item-footer,
-.lvl3-item-cta-row,
-.corp-cat-footer {
-  padding-top: 9px !important;
-  font-size: 0.8rem !important;
-}
-
-/* 2. Mobile UI: Full-Width Panoramic Showcase Image (Compact & Refined Across All Pages) */
+/* Mobile UI: Edge-to-Edge Compact Panoramic Full Image + Clear Heading Scale */
 @media (max-width: 767px) {
   .main-svc-card {
     display: flex !important;
@@ -14041,7 +14228,7 @@ body > footer {
     aspect-ratio: 2.15 / 1 !important;
     border-radius: 15px 15px 0 0 !important;
     border: none !important;
-    border-bottom: 2px solid rgba(2, 122, 21, 0.24) !important;
+    border-bottom: 2px solid rgba(2, 122, 21, 0.28) !important;
     position: relative !important;
   }
 
@@ -14053,7 +14240,7 @@ body > footer {
     position: absolute;
     inset: auto 0 0 0;
     height: 48%;
-    background: linear-gradient(180deg, transparent 0%, rgba(13, 43, 36, 0.34) 100%);
+    background: linear-gradient(180deg, transparent 0%, rgba(13, 43, 36, 0.36) 100%);
     pointer-events: none;
   }
 
@@ -14063,9 +14250,9 @@ body > footer {
     right: 9px !important;
     font-size: 0.66rem !important;
     padding: 4px 9px !important;
-    background: rgba(255, 255, 255, 0.92) !important;
+    background: rgba(255, 255, 255, 0.94) !important;
     backdrop-filter: blur(8px);
-    box-shadow: 0 4px 12px rgba(13, 43, 36, 0.14);
+    box-shadow: 0 4px 12px rgba(13, 43, 36, 0.16);
   }
 
   .main-svc-body {
@@ -14099,7 +14286,6 @@ body > footer {
     line-height: 1.28 !important;
   }
 
-  /* Subpage cards: compact edge-to-edge panoramic full image on mobile */
   .lvl2-sub-card,
   .lvl3-item-card,
   .corp-cat-card {
@@ -14115,7 +14301,7 @@ body > footer {
     aspect-ratio: 2.25 / 1 !important;
     border-radius: 14px 14px 0 0 !important;
     border: none !important;
-    border-bottom: 2px solid rgba(2, 122, 21, 0.22) !important;
+    border-bottom: 2px solid rgba(2, 122, 21, 0.24) !important;
   }
 
   .lvl2-sub-content,
@@ -14136,5 +14322,14 @@ body > footer {
   .lvl3-item-body h3,
   .corp-cat-body h3 {
     font-size: 1rem !important;
+  }
+}
+
+@media (max-width: 639px) {
+  .lvl2-sub-grid,
+  .lvl3-items-grid,
+  .corp-cat-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
   }
 }

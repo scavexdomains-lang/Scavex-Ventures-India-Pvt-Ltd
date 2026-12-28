@@ -1889,4 +1889,31 @@
   };
   window.addEventListener("scroll", syncFloatVisibility, { passive: true });
   syncFloatVisibility();
+
+  /* Subtle Enterprise Card Spotlight (Desktop hover only, reduced-motion safe) */
+  if (!reducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    let activeCard = null;
+    let rafId = 0;
+    document.addEventListener(
+      "pointermove",
+      (ev) => {
+        const card = ev.target?.closest?.(
+          ".main-svc-card, .service-card, .lvl2-sub-card, .lvl3-item-card, .corp-cat-card, .why-adv-card, .founder-pillar-card, .about-showcase-card, .founder-exec-card",
+        );
+        if (!card) return;
+        activeCard = card;
+        const clientX = ev.clientX;
+        const clientY = ev.clientY;
+        if (rafId) return;
+        rafId = window.requestAnimationFrame(() => {
+          rafId = 0;
+          if (!activeCard) return;
+          const r = activeCard.getBoundingClientRect();
+          activeCard.style.setProperty("--mx", `${Math.round(clientX - r.left)}px`);
+          activeCard.style.setProperty("--my", `${Math.round(clientY - r.top)}px`);
+        });
+      },
+      { passive: true },
+    );
+  }
 })();
