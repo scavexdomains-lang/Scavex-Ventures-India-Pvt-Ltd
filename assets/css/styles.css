@@ -13477,32 +13477,32 @@ body {
    ========================================================================== */
 
 :root {
-  --bg-canvas: #f2f6f4;
-  --bg-soft: #eaf1ee;
-  --border-slate: #d5e2db;
+  --bg-canvas: #ffffff;
+  --bg-soft: #f7fbf9;
+  --border-slate: #dce8e1;
   --scavex-card-radius: 18px;
-  --scavex-card-border: #d5e3dc;
+  --scavex-card-border: #dce8e1;
   --scavex-card-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.04),
-    0 8px 22px -10px rgba(18, 60, 50, 0.1);
+    0 2px 6px rgba(15, 23, 42, 0.035),
+    0 10px 26px -12px rgba(18, 60, 50, 0.08);
   --scavex-card-shadow-hover:
-    0 20px 42px -14px rgba(18, 60, 50, 0.2),
-    0 6px 16px -4px rgba(2, 122, 21, 0.14);
+    0 20px 42px -14px rgba(18, 60, 50, 0.14),
+    0 6px 18px -4px rgba(2, 122, 21, 0.12);
 }
 
 html {
-  background-color: #f2f6f4;
+  background-color: #ffffff;
 }
 
-/* Subtle architectural dot-grid + calm breathing ambient mesh on body */
+/* Bright architectural canvas + subtle luminous ambient glow */
 body {
   position: relative;
-  background-color: #f2f6f4 !important;
+  background-color: #ffffff !important;
   background-image:
-    radial-gradient(rgba(18, 60, 50, 0.045) 1px, transparent 1px),
-    radial-gradient(ellipse 80% 50% at 15% -5%, rgba(2, 122, 21, 0.08) 0%, transparent 65%),
-    radial-gradient(ellipse 70% 45% at 88% 8%, rgba(27, 156, 133, 0.08) 0%, transparent 60%),
-    linear-gradient(180deg, #f2f6f4 0%, #eef4f7 52%, #f4f7f5 100%) !important;
+    radial-gradient(rgba(18, 60, 50, 0.035) 1px, transparent 1px),
+    radial-gradient(ellipse 80% 50% at 15% -5%, rgba(3, 166, 28, 0.045) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 45% at 88% 8%, rgba(27, 156, 133, 0.045) 0%, transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, #f9fcfa 52%, #ffffff 100%) !important;
   background-size: 26px 26px, 100% 100%, 100% 100%, 100% 100%;
   background-attachment: scroll, fixed, fixed, fixed;
 }
@@ -13510,15 +13510,15 @@ body {
 @keyframes scavexAmbientDrift {
   0% {
     transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.55;
+    opacity: 0.45;
   }
   50% {
-    transform: translate3d(2.5%, 1.5%, 0) scale(1.04);
-    opacity: 0.78;
+    transform: translate3d(2%, 1.2%, 0) scale(1.03);
+    opacity: 0.65;
   }
   100% {
     transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.55;
+    opacity: 0.45;
   }
 }
 
@@ -13530,9 +13530,9 @@ body::before {
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(circle at 22% 28%, rgba(2, 122, 21, 0.075) 0%, transparent 48%),
-    radial-gradient(circle at 78% 22%, rgba(198, 160, 82, 0.07) 0%, transparent 45%),
-    radial-gradient(circle at 52% 65%, rgba(27, 156, 133, 0.065) 0%, transparent 52%);
+    radial-gradient(circle at 22% 28%, rgba(3, 166, 28, 0.04) 0%, transparent 48%),
+    radial-gradient(circle at 78% 22%, rgba(229, 183, 11, 0.045) 0%, transparent 45%),
+    radial-gradient(circle at 52% 65%, rgba(27, 156, 133, 0.04) 0%, transparent 52%);
   will-change: transform, opacity;
 }
 
@@ -13550,25 +13550,25 @@ body > footer {
 }
 
 /* --------------------------------------------------------------------------
-   Purposeful Multi-Tone Section Surfaces (No Plain Flat White)
+   Bright Luminous Multi-Tone Section Surfaces
    -------------------------------------------------------------------------- */
 .hero-light-modern,
 .lvl2-hero,
 .lvl3-hero {
   position: relative;
   background:
-    radial-gradient(ellipse 75% 65% at 18% 0%, rgba(2, 122, 21, 0.085) 0%, transparent 60%),
-    radial-gradient(ellipse 65% 55% at 88% 12%, rgba(198, 160, 82, 0.085) 0%, transparent 58%),
-    linear-gradient(180deg, #eaf2ee 0%, #f3f7f6 65%, #eef4f2 100%) !important;
-  border-bottom: 1px solid #d2e2da;
+    radial-gradient(ellipse 75% 65% at 18% 0%, rgba(3, 166, 28, 0.05) 0%, transparent 60%),
+    radial-gradient(ellipse 65% 55% at 88% 12%, rgba(229, 183, 11, 0.055) 0%, transparent 58%),
+    linear-gradient(180deg, #f7fcf9 0%, #ffffff 70%, #f9fcfa 100%) !important;
+  border-bottom: 1px solid #e1ede6;
 }
 
 .section,
 .section[style*="background:#ffffff"],
 .section[style*="background: #ffffff"] {
   background:
-    radial-gradient(ellipse 65% 45% at 92% 6%, rgba(27, 156, 133, 0.05) 0%, transparent 60%),
-    linear-gradient(180deg, #f3f7f5 0%, #eef4f7 100%) !important;
+    radial-gradient(ellipse 65% 45% at 92% 6%, rgba(27, 156, 133, 0.03) 0%, transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, #fafdfb 100%) !important;
 }
 
 .section-surface,
@@ -13577,28 +13577,28 @@ body > footer {
 .lvl2-grid-section,
 .lvl3-section {
   background:
-    radial-gradient(ellipse 70% 50% at 10% 8%, rgba(2, 122, 21, 0.065) 0%, transparent 58%),
-    radial-gradient(ellipse 60% 45% at 90% 90%, rgba(198, 160, 82, 0.055) 0%, transparent 55%),
-    linear-gradient(180deg, #e7f0ec 0%, #eff5f2 50%, #e9f1ee 100%) !important;
-  border-top: 1px solid #cfe0d7 !important;
-  border-bottom: 1px solid #cfe0d7 !important;
+    radial-gradient(ellipse 70% 50% at 10% 8%, rgba(3, 166, 28, 0.04) 0%, transparent 58%),
+    radial-gradient(ellipse 60% 45% at 90% 90%, rgba(229, 183, 11, 0.035) 0%, transparent 55%),
+    linear-gradient(180deg, #f5fbf7 0%, #fafdfb 50%, #f6fbf8 100%) !important;
+  border-top: 1px solid #dfece4 !important;
+  border-bottom: 1px solid #dfece4 !important;
 }
 
 .section-slate,
 .corp-hub-section {
   background:
-    radial-gradient(ellipse 70% 50% at 85% 10%, rgba(18, 60, 50, 0.055) 0%, transparent 58%),
-    linear-gradient(180deg, #eaeff4 0%, #f1f5f9 55%, #e9eff5 100%) !important;
-  border-top: 1px solid #d2dce6 !important;
-  border-bottom: 1px solid #d2dce6 !important;
+    radial-gradient(ellipse 70% 50% at 85% 10%, rgba(27, 156, 133, 0.035) 0%, transparent 58%),
+    linear-gradient(180deg, #f6f9fc 0%, #ffffff 55%, #f7fafc 100%) !important;
+  border-top: 1px solid #e2eaf2 !important;
+  border-bottom: 1px solid #e2eaf2 !important;
 }
 
 .section-gold {
   background:
-    radial-gradient(ellipse 60% 50% at 15% 15%, rgba(198, 160, 82, 0.12) 0%, transparent 60%),
-    linear-gradient(135deg, #fbf8ee 0%, #f5efe0 100%) !important;
-  border-top: 1px solid #e7d8aa !important;
-  border-bottom: 1px solid #e7d8aa !important;
+    radial-gradient(ellipse 60% 50% at 15% 15%, rgba(229, 183, 11, 0.08) 0%, transparent 60%),
+    linear-gradient(135deg, #fffef9 0%, #fdf9ec 100%) !important;
+  border-top: 1px solid #efe3ba !important;
+  border-bottom: 1px solid #efe3ba !important;
 }
 
 /* Executive Dark-Forest Trust Band for CTA / High-Impact Panels */
@@ -13640,12 +13640,10 @@ body > footer {
 .lvl4-info-card,
 .contact-card {
   position: relative;
-  background: linear-gradient(180deg, #ffffff 0%, #fbfdfc 100%) !important;
+  background: #ffffff !important;
   border: 1.5px solid var(--scavex-card-border) !important;
   border-radius: var(--scavex-card-radius) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.96),
-    var(--scavex-card-shadow) !important;
+  box-shadow: var(--scavex-card-shadow) !important;
   overflow: hidden;
   transition:
     transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
@@ -13653,20 +13651,20 @@ body > footer {
     box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
-/* Governance & Corporate cards receive crisp slate-emerald executive tint */
+/* Governance & Corporate cards: pure white with crisp slate border */
 .corp-cat-card,
 .corp-item-card {
-  background: linear-gradient(180deg, #ffffff 0%, #f7fafc 100%) !important;
-  border-color: #d0dce6 !important;
+  background: #ffffff !important;
+  border-color: #dbe5ee !important;
 }
 
-/* Founder & Showcase cards receive subtle warm ivory-emerald sheen */
+/* Founder & Showcase cards: pure white with crisp warm gold-tinted border */
 .founder-pillar-card,
 .about-showcase-card,
 .trust-card,
 .initiative-card {
-  background: linear-gradient(180deg, #ffffff 0%, #fcfaf3 100%) !important;
-  border-color: #dfd9c3 !important;
+  background: #ffffff !important;
+  border-color: #e6dfc8 !important;
 }
 
 .service-card::before {
@@ -13837,25 +13835,22 @@ body > footer {
    Authoritative Highlighted Headings & Subheadings
    -------------------------------------------------------------------------- */
 .scavex-pill-header {
-  background: linear-gradient(135deg, #ffffff 0%, #f3f9f5 68%, #fcf9ef 100%) !important;
-  border: 1.5px solid #bed6c9 !important;
+  background: #ffffff !important;
+  border: 1.5px solid #cfe3d8 !important;
   box-shadow:
-    0 0 0 5px rgba(18, 60, 50, 0.045),
-    0 18px 36px -16px rgba(18, 60, 50, 0.16),
-    inset 0 1px 0 #ffffff !important;
+    0 0 0 5px rgba(2, 122, 21, 0.035),
+    0 14px 32px -14px rgba(18, 60, 50, 0.12) !important;
 }
 
 .scavex-h1-box,
 .lvl4-sec-header {
   position: relative;
-  background: linear-gradient(135deg, #ffffff 0%, #f4faf6 65%, #fcfaf2 100%) !important;
-  border: 1.5px solid #c5dcd0 !important;
+  background: #ffffff !important;
+  border: 1.5px solid #cfe3d8 !important;
   border-left: 5px solid #027a15 !important;
-  outline: 1px solid rgba(198, 160, 82, 0.35) !important;
+  outline: 1px solid rgba(198, 160, 82, 0.32) !important;
   outline-offset: 4px !important;
-  box-shadow:
-    0 14px 32px -16px rgba(18, 60, 50, 0.18),
-    inset 0 1px 0 #ffffff !important;
+  box-shadow: 0 12px 28px -14px rgba(18, 60, 50, 0.12) !important;
 }
 
 .scavex-h1-box h1,
@@ -13904,11 +13899,11 @@ body > footer {
   display: block;
   padding: 10px 13px !important;
   border-radius: 11px !important;
-  background: linear-gradient(135deg, #f4f9f6 0%, #eef5f2 100%) !important;
-  border: 1px solid #d5e5dc !important;
+  background: #ffffff !important;
+  border: 1px solid #dfece4 !important;
   border-left: 3.5px solid #027a15 !important;
   outline: none !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0 2px 8px -4px rgba(18, 60, 50, 0.08) !important;
   color: #123c32 !important;
   transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 }
@@ -13917,7 +13912,7 @@ body > footer {
 .lvl2-sub-card:hover .lvl2-sub-content h3,
 .lvl3-item-card:hover .lvl3-item-body h3,
 .corp-cat-card:hover .corp-cat-body h3 {
-  background: linear-gradient(135deg, #ebf6ef 0%, #f9f6ea 100%) !important;
+  background: #ffffff !important;
   border-color: #b8d8c5 !important;
   border-left-color: #c6a052 !important;
   color: #0d3128 !important;
@@ -13927,10 +13922,10 @@ body > footer {
 .stat-card,
 .metric-box,
 .faq-item {
-  background: linear-gradient(180deg, #ffffff 0%, #f7fbf9 100%) !important;
-  border: 1.5px solid #d5e3dc !important;
+  background: #ffffff !important;
+  border: 1.5px solid #dce8e1 !important;
   border-radius: 15px !important;
-  box-shadow: 0 4px 14px -6px rgba(18, 60, 50, 0.1) !important;
+  box-shadow: 0 4px 14px -6px rgba(18, 60, 50, 0.08) !important;
   transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
 
