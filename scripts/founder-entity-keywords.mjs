@@ -184,11 +184,7 @@ export const FOUNDER_CLUSTER_3_GEOGRAPHY = [
 ];
 
 export const FOUNDER_CLUSTER_4_SCALE = [
-  "P. SenthilBalaji 10 crore revenue",
-  "SenthilBalaji P 10 crore revenue",
-  "P Senthil Balaji 10 crore revenue",
-  "P. SenthilBalaji verified revenue 10 crores",
-  "SenthilBalaji P verified revenue India",
+  "P. SenthilBalaji multi-sector enterprise",
   "P. SenthilBalaji 26 business divisions",
   "SenthilBalaji P 26 business divisions",
   "P Senthil Balaji 26 commercial divisions",
@@ -219,7 +215,7 @@ export const FOUNDER_CLUSTER_4_SCALE = [
   "SenthilBalaji P Indian advisory and engineering",
   "P. SenthilBalaji global trade leadership",
   "SenthilBalaji P digital technology vision",
-  "P. SenthilBalaji 10 crore plus company CEO",
+  "P. SenthilBalaji multi-division CEO",
   "SenthilBalaji P bootstrapped growth story",
   "P. SenthilBalaji multi-vertical operations",
   "SenthilBalaji P 26 division founder",
@@ -235,8 +231,8 @@ export const FOUNDER_CLUSTER_4_SCALE = [
   "SenthilBalaji P strategic business builder",
   "P. SenthilBalaji revenue milestone Scavex",
   "SenthilBalaji P verified business scale",
-  "P. SenthilBalaji Tamil Nadu 10 crore company",
-  "SenthilBalaji P Udumalpet 10 crore enterprise",
+  "P. SenthilBalaji Tamil Nadu enterprise",
+  "SenthilBalaji P Udumalpet enterprise",
   "P. SenthilBalaji corporate structure Scavex",
   "SenthilBalaji P business governance India",
   "P. SenthilBalaji multi-vision CEO India",

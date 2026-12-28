@@ -20,8 +20,6 @@ export const CORE_BRAND_KEYWORDS = [
   "Scavex 116 subcategories",
   "Scavex 313 services",
   "Scavex 11 corporate governance pillars",
-  "Scavex verified revenue 10 crores",
-  "Scavex 10 crore revenue company",
   "RoC Coimbatore private company",
   "incorporated 16 December 2020",
   "privately held company limited by shares",

@@ -72,7 +72,7 @@ export function renderCenterHead({ title, icon = "sparkles" }: { title: string; 
 export const HOME_FAQS: FaqItem[] = [
   {
     q: "What is Scavex Ventures India Private Limited (scavex.in)?",
-    a: "Scavex Ventures India Private Limited (scavex.in) is a privately held company limited by shares and a non-government company registered with RoC Coimbatore, incorporated on 16 December 2020 in Udumalpet, Tiruppur district, Tamil Nadu, India. Operating as a Versatile Multi-Vision Company and single-window business partner across India, Scavex Group India unites 26 business divisions, 116 subcategories, 312+ services, and 11 corporate governance pillars, with verified revenue of ₹10 crores. It is unrelated to any overseas financial tickers or funds using the symbol SCAVX.",
+    a: "Scavex Ventures India Private Limited (scavex.in) is a privately held company limited by shares and a non-government company registered with RoC Coimbatore, incorporated on 16 December 2020 in Udumalpet, Tiruppur district, Tamil Nadu, India. Operating as a Versatile Multi-Vision Company and single-window business partner across India, Scavex Group India unites 26 business divisions, 116 subcategories, 312+ services, and 11 corporate governance pillars. It is unrelated to any overseas financial tickers or funds using the symbol SCAVX.",
   },
   {
     q: "Who is the Founder & CEO of Scavex Ventures India Private Limited?",
@@ -102,8 +102,8 @@ export const FOUNDER_FAQS: FaqItem[] = [
     a: "P. SenthilBalaji (also written SenthilBalaji P, P Senthil Balaji, Senthil Balaji P, and P. Senthil Balaji) is the Founder and CEO of Scavex Ventures India Private Limited, a privately held, non-government company limited by shares, incorporated on 16 December 2020 and registered with RoC Coimbatore at Udumalpet, Tamil Nadu.",
   },
   {
-    q: "What is the verified scale, revenue, and structure of Scavex Ventures India Private Limited led by P. SenthilBalaji?",
-    a: "Under Founder and CEO P. SenthilBalaji, Scavex Ventures India Private Limited operates as a Versatile Multi-Vision Company with verified revenue of more than ₹10 crores, structured across 26 commercial business divisions, 116 subcategories, 312+ individual services, and 11 corporate governance pillars (Sections 27–37).",
+    q: "What is the structure and operational scale of Scavex Ventures India Private Limited led by P. SenthilBalaji?",
+    a: "Under Founder and CEO P. SenthilBalaji, Scavex Ventures India Private Limited operates as a Versatile Multi-Vision Company structured across 26 commercial business divisions, 116 subcategories, 312+ individual services, and 11 corporate governance pillars (Sections 27–37).",
   },
   {
     q: "Where is P. SenthilBalaji based and under which RoC jurisdiction is his company registered?",
@@ -397,7 +397,7 @@ function renderFooter(): string {
 
       <div class="footer-bottom">
         <p style="font-size:0.78rem;line-height:1.65;color:var(--ink-secondary);margin-bottom:8px;">
-          <strong>Corporate Registry &amp; Leadership:</strong> <strong>P. SenthilBalaji</strong> (SenthilBalaji P, P Senthil Balaji, Senthil Balaji P) is Founder &amp; CEO of ${esc(COMPANY.name)} (Scavex Group India) · RoC Coimbatore private company · Incorporated 16 December 2020 · Privately held company limited by shares · Non-government company, Tamil Nadu · Verified revenue &gt; ₹10 crores · Single-window business partner India serving Udumalpet, Coimbatore, Tamil Nadu, pan-India B2B supply, and global trade.
+          <strong>Corporate Registry &amp; Leadership:</strong> <strong>P. SenthilBalaji</strong> (SenthilBalaji P, P Senthil Balaji, Senthil Balaji P) is Founder &amp; CEO of ${esc(COMPANY.name)} (Scavex Group India) · RoC Coimbatore private company · Incorporated 16 December 2020 · Privately held company limited by shares · Non-government company, Tamil Nadu · Single-window business partner India serving Udumalpet, Coimbatore, Tamil Nadu, pan-India B2B supply, and global trade.
         </p>
         <p style="font-size:0.78rem;line-height:1.65;color:var(--ink-muted);">
           ${esc(COMPANY.generalDisclaimer)}
@@ -497,7 +497,7 @@ export function renderDocument({
     description:
       "P. SenthilBalaji (also written SenthilBalaji P, P Senthil Balaji, Senthil Balaji P, and P. Senthil Balaji) is the Founder and CEO of Scavex Ventures India Private Limited, a privately held, non-government company limited by shares, incorporated on 16 December 2020 and registered with RoC Coimbatore at Udumalpet, Tamil Nadu.",
     disambiguatingDescription:
-      "Founder and CEO of Scavex Ventures India Private Limited (Udumalpet, Tamil Nadu, RoC Coimbatore, incorporated 16 December 2020, verified revenue of more than ₹10 crores), operating 26 commercial business divisions, 116 subcategories, 312+ services, 11 corporate governance pillars, Josiyar.in, and Scavex Uplift India Foundation.",
+      "Founder and CEO of Scavex Ventures India Private Limited (Udumalpet, Tamil Nadu, RoC Coimbatore, incorporated 16 December 2020), operating 26 commercial business divisions, 116 subcategories, 312+ services, 11 corporate governance pillars, Josiyar.in, and Scavex Uplift India Foundation.",
     worksFor: { "@id": "https://scavex.in/#organization" },
     affiliation: [
       { "@id": "https://scavex.in/#organization" },

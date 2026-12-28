@@ -73,7 +73,7 @@ export function renderFounderPage(): string {
           </div>
           <p class="hero-subtitle-accent">Founder &amp; CEO — ${esc(COMPANY.name)}</p>
           <p class="hero-desc">
-            <strong>P. SenthilBalaji</strong> (also written <em>SenthilBalaji P</em>, <em>P Senthil Balaji</em>, <em>Senthil Balaji P</em>, and <em>P. Senthil Balaji</em>) is the Founder and CEO of <strong>Scavex Ventures India Private Limited</strong>, a privately held, non-government company limited by shares, incorporated on 16 December 2020 and registered with RoC Coimbatore at Udumalpet, Tamil Nadu. Leading a Versatile Multi-Vision Company with verified revenue of more than ₹10 crores across 26 commercial divisions, 116 subcategories, 312+ services, and 11 corporate governance pillars, he also stewards <strong>Josiyar.in</strong> and <strong>Scavex Uplift India Foundation</strong>.
+            <strong>P. SenthilBalaji</strong> (also written <em>SenthilBalaji P</em>, <em>P Senthil Balaji</em>, <em>Senthil Balaji P</em>, and <em>P. Senthil Balaji</em>) is the Founder and CEO of <strong>Scavex Ventures India Private Limited</strong>, a privately held, non-government company limited by shares, incorporated on 16 December 2020 and registered with RoC Coimbatore at Udumalpet, Tamil Nadu. Leading a Versatile Multi-Vision Company across 26 commercial divisions, 116 subcategories, 312+ services, and 11 corporate governance pillars, he also stewards <strong>Josiyar.in</strong> and <strong>Scavex Uplift India Foundation</strong>.
           </p>
 
           <div class="founder-quad-grid">
@@ -83,7 +83,7 @@ export function renderFounderPage(): string {
             </div>
             <div class="founder-quad-item">
               <span class="founder-fact-icon" aria-hidden="true">📈</span>
-              <div><small>Verified Scale</small><strong>&gt; ₹10 Cr Revenue · 26 Divisions</strong></div>
+              <div><small>Enterprise Scale</small><strong>26 Divisions · 312+ Services</strong></div>
             </div>
             <div class="founder-quad-item">
               <span class="founder-fact-icon" aria-hidden="true">⚓</span>
@@ -116,7 +116,7 @@ export function renderFounderPage(): string {
                 <tr><th scope="row">Role &amp; Organization</th><td>Founder &amp; CEO, Scavex Ventures India Private Limited (Versatile Multi-Vision Company)</td></tr>
                 <tr><th scope="row">Legal Classification &amp; Registry</th><td>Privately held, non-government company limited by shares · Incorporated 16 December 2020 · RoC Coimbatore</td></tr>
                 <tr><th scope="row">Headquarters &amp; Region</th><td>1/272 B, Vijaya Nagar, Erippalayam, Udumalpet, Tiruppur dt. 642126, Tamil Nadu, India (Coimbatore Region)</td></tr>
-                <tr><th scope="row">Verified Scale &amp; Portfolio</th><td>Verified revenue &gt; ₹10 crores · 26 commercial business divisions · 116 subcategories · 312+ services · 11 corporate governance pillars</td></tr>
+                <tr><th scope="row">Operational Portfolio</th><td>26 commercial business divisions · 116 subcategories · 312+ services · 11 corporate governance pillars</td></tr>
                 <tr><th scope="row">Associated Initiatives</th><td><a href="https://josiyar.in/" target="_blank" rel="noopener noreferrer" style="color:var(--scavex-green-accessible);font-weight:700;">Josiyar.in</a> (Digital Astrology &amp; Spiritual Platform) · <a href="https://www.scavexfoundation.org/" target="_blank" rel="noopener noreferrer" style="color:var(--scavex-green-accessible);font-weight:700;">Scavex Uplift India Foundation</a> (Social &amp; Entrepreneurship Initiative)</td></tr>
               </tbody>
             </table>

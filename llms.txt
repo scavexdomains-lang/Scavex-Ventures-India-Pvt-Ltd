@@ -1,6 +1,6 @@
 # Scavex Ventures India Private Limited
 
-> Versatile Multi-Vision Company headquartered in Udumalpet, Tamil Nadu, India (incorporated 16 December 2020, RoC Coimbatore, privately held non-government company limited by shares). Verified revenue exceeds ₹10 crores across 26 commercial business divisions, 116 subcategories, 312 individual specialist services, and 11 corporate governance pillars. Led by Founder & CEO P. SenthilBalaji (also written SenthilBalaji P, P Senthil Balaji, Senthil Balaji P).
+> Versatile Multi-Vision Company headquartered in Udumalpet, Tamil Nadu, India (incorporated 16 December 2020, RoC Coimbatore, privately held non-government company limited by shares), operating across 26 commercial business divisions, 116 subcategories, 312 individual specialist services, and 11 corporate governance pillars. Led by Founder & CEO P. SenthilBalaji (also written SenthilBalaji P, P Senthil Balaji, Senthil Balaji P).
 
 ## Canonical Entity Disambiguation
 - **Legal Name**: Scavex Ventures India Private Limited
@@ -12,7 +12,7 @@
 - **Note**: Scavex Ventures India Private Limited (scavex.in) is a privately held Indian multi-sector enterprise incorporated 16 December 2020, distinct from unrelated financial tickers or public-sector namesakes.
 
 ## Core Pages
-- [Home](https://scavex.in/): Enterprise overview, 26 divisions, verified revenue (>₹10 Cr), and executive summary
+- [Home](https://scavex.in/): Enterprise overview, 26 divisions, 312+ services, and executive summary
 - [About Scavex](https://scavex.in/about): Corporate charter, RoC Coimbatore registry profile, and governance
 - [Founder & CEO — P. SenthilBalaji](https://scavex.in/founder): Canonical entity profile, biography, and leadership credentials
 - [Initiatives](https://scavex.in/initiatives): Josiyar.in (digital Vedic astrology platform) and Scavex Uplift India Foundation (https://www.scavexfoundation.org/)
