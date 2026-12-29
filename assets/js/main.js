@@ -230,13 +230,37 @@
   }
 
   if (!reducedMotion && window.matchMedia("(hover: hover)").matches) {
-    document.querySelectorAll(".service-card").forEach((card) => {
+    const hoverCards = document.querySelectorAll(
+      ".main-svc-card, .service-card, .lvl2-sub-card, .lvl3-item-card, .corp-cat-card, .corp-item-card, .why-adv-card, .founder-pillar-card, .about-showcase-card, .founder-exec-card, .info-panel, .process-blueprint-card"
+    );
+    hoverCards.forEach((card) => {
+      let rafPending = false;
       card.addEventListener("pointermove", (e) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+        if (rafPending) return;
+        rafPending = true;
+        const clientX = e.clientX;
+        const clientY = e.clientY;
+        window.requestAnimationFrame(() => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${Math.round(clientX - rect.left)}px`);
+          card.style.setProperty("--my", `${Math.round(clientY - rect.top)}px`);
+          rafPending = false;
+        });
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.removeProperty("--mx");
+        card.style.removeProperty("--my");
       });
     });
+  }
+
+  const siteHeader = document.querySelector(".site-header");
+  if (siteHeader) {
+    const syncHeaderState = () => {
+      siteHeader.classList.toggle("is-scrolled", window.scrollY > 12);
+    };
+    window.addEventListener("scroll", syncHeaderState, { passive: true });
+    syncHeaderState();
   }
 
   /* 05. User-Friendly Category Filter, Deep Matches & Guided 3-Step Service Selector */
