@@ -13646,6 +13646,46 @@ body::before {
   border-bottom: 1px solid #e4ebf2 !important;
 }
 
+#what-we-offer.section-surface {
+  background:
+    radial-gradient(ellipse 70% 48% at 15% 18%, rgba(226, 238, 250, 0.42) 0%, transparent 64%),
+    linear-gradient(180deg, #ffffff 0%, #f8fafc 18%, #f3f6fa 42%, #f8fafc 78%, #ffffff 100%) !important;
+  border-top: none !important;
+}
+
+#what-we-offer.section-surface::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(84%, 920px);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(148, 163, 184, 0.22) 22%,
+    rgba(18, 60, 50, 0.22) 50%,
+    rgba(148, 163, 184, 0.22) 78%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+#what-we-offer.section-surface::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  transform: translateX(-50%) rotate(45deg);
+  background: #ffffff;
+  border: 1px solid rgba(18, 60, 50, 0.28);
+  border-radius: 1px;
+  pointer-events: none;
+}
+
 .section-slate,
 .founder-page-hero,
 .corp-hero {
