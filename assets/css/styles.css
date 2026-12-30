@@ -58,17 +58,6 @@
   }
 }
 
-@keyframes scavexLogoColorFlow {
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
 @property --scavex-beam-angle {
   syntax: "<angle>";
   initial-value: 0deg;
@@ -160,9 +149,11 @@ h4,
   font-variant-numeric: tabular-nums lining-nums;
 }
 
+.hero-logo-footer,
+.hero-logo-footer span,
 .hero-logo-footer span:last-child {
-  font-family: var(--font-sans);
-  font-feature-settings: "zero" 0;
+  font-family: var(--font-display);
+  font-feature-settings: "ss01", "zero" 0;
 }
 
 .mega-cat-num,
@@ -14629,58 +14620,12 @@ body::before {
   }
 
   .scavex-h1-box.scavex-h1-slogan-box {
-    container-type: inline-size;
     padding: 11px 12px !important;
   }
 
   .hero-title {
     font-size: clamp(1.5rem, 6.4vw, 1.92rem) !important;
     line-height: 1.16 !important;
-  }
-
-  .scavex-h1-box .hero-title.hero-title-slogan {
-    display: block;
-    white-space: nowrap !important;
-    text-wrap: nowrap !important;
-    font-size: clamp(0.95rem, 5.8cqi, 1.88rem) !important;
-    line-height: 1.18 !important;
-    letter-spacing: -0.03em !important;
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    background-image: linear-gradient(
-      90deg var(--in-oklch),
-      #026311 0%,
-      #027a15 24%,
-      #03a61c 42%,
-      #926a11 62%,
-      #b38216 80%,
-      #8b6821 100%
-    );
-    background-size: 240% 100%;
-    background-position: 45% 50%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent !important;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .scavex-h1-box .hero-title.hero-title-slogan .text-brand-gradient {
-    display: contents;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .scavex-h1-box .hero-title.hero-title-slogan {
-      animation: scavexLogoColorFlow 6s ease-in-out infinite alternate;
-    }
-  }
-
-  @media (forced-colors: active) {
-    .scavex-h1-box .hero-title.hero-title-slogan {
-      background: none !important;
-      color: CanvasText !important;
-      -webkit-text-fill-color: currentColor;
-    }
   }
 
   .lvl2-hero-title,
@@ -15062,5 +15007,59 @@ body::before {
     padding: 10px 13px !important;
     border-radius: 12px !important;
     border-left-width: 4px !important;
+  }
+}
+
+/* ==========================================================================
+   HERO SLOGAN: SINGLE-LINE LOGO GREEN-TO-SANDAL SHADE (DESKTOP & MOBILE)
+   Static gradient shading from Scavex logo green to logo sandal/gold across
+   "Premium Brand for Premiers." on both mobile and desktop UI.
+   ========================================================================== */
+.scavex-h1-box.scavex-h1-slogan-box {
+  container-type: inline-size;
+}
+
+.scavex-h1-box .hero-title.hero-title-slogan {
+  display: block;
+  white-space: nowrap !important;
+  text-wrap: nowrap !important;
+  font-size: clamp(0.95rem, 5.75cqi, 2.35rem) !important;
+  line-height: 1.18 !important;
+  letter-spacing: -0.03em !important;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background-image: linear-gradient(
+    90deg var(--in-oklch),
+    #027a15 0%,
+    #02a61c 38%,
+    #dba80e 66%,
+    #e5b812 80%,
+    #eeb456 92%,
+    #c6870b 100%
+  );
+  background-size: 100% 100%;
+  background-position: 0% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+  animation: none !important;
+}
+
+.scavex-h1-box .hero-title.hero-title-slogan .text-brand-gradient {
+  display: contents;
+  background: none !important;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: inherit !important;
+  -webkit-text-fill-color: inherit !important;
+}
+
+@media (forced-colors: active) {
+  .scavex-h1-box .hero-title.hero-title-slogan {
+    background: none !important;
+    color: CanvasText !important;
+    -webkit-text-fill-color: currentColor;
   }
 }

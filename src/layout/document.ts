@@ -53,10 +53,9 @@ export function renderArchHead({ title, actionHref = "", icon = "briefcase" }: {
       <span class="scavex-pill-bar" aria-hidden="true"></span>
       <h2 class="scavex-pill-title">${esc(title)}</h2>
     </div>
-    ${
-      actionHref
-        ? `<a href="${esc(actionHref)}" class="scavex-pill-badge" title="${esc(title)}" aria-label="${esc(title)}">${badgeInner}</a>`
-        : `<div class="scavex-pill-badge" aria-hidden="true">${badgeInner}</div>`
+    ${actionHref
+      ? `<a href="${esc(actionHref)}" class="scavex-pill-badge" title="${esc(title)}" aria-label="${esc(title)}">${badgeInner}</a>`
+      : `<div class="scavex-pill-badge" aria-hidden="true">${badgeInner}</div>`
     }
   </div>`;
 }
@@ -279,12 +278,12 @@ function renderHeader(activePath: string): string {
           <div class="mega-filter-chips" role="group" aria-label="Filter divisions by sector">
             <button type="button" class="mega-filter-chip" data-mega-filter="all" aria-pressed="true">All (${DIVISIONS.length})</button>
             ${DIVISION_GROUPS.map(
-              (g) => `<button type="button" class="mega-filter-chip" data-mega-filter="${esc(g.id)}" aria-pressed="false">${esc(g.label)}</button>`
-            ).join("")}
+    (g) => `<button type="button" class="mega-filter-chip" data-mega-filter="${esc(g.id)}" aria-pressed="false">${esc(g.label)}</button>`
+  ).join("")}
           </div>
           <div>
-            <label for="mega-menu-search" class="visually-hidden">Filter divisions or services</label>
-            <input id="mega-menu-search" type="search" class="mega-search-input" placeholder="Filter 26 divisions or services...">
+            <label for="mega-menu-search" class="visually-hidden">Filter divisions, subcategories, services, or corporate pillars</label>
+            <input id="mega-menu-search" type="search" class="mega-search-input" placeholder="Search all divisions, subcategories & services...">
           </div>
         </div>
         <div class="mega-menu-grid mega-menu-grid-26">
@@ -317,11 +316,11 @@ function renderHeader(activePath: string): string {
 
           <div class="mobile-filter-wrap">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-              <p style="font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--scavex-green-accessible);">26 Commercial Divisions</p>
-              <span id="mobile-cat-count" class="cat-count-status">${DIVISIONS.length} of ${DIVISIONS.length}</span>
+              <p style="font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--scavex-green-accessible);">All Categories &amp; Services</p>
+              <span id="mobile-cat-count" class="cat-count-status" aria-live="polite">${DIVISIONS.length} of ${DIVISIONS.length}</span>
             </div>
-            <label for="mobile-cat-filter" class="visually-hidden">Search 26 commercial divisions</label>
-            <input id="mobile-cat-filter" type="search" class="cat-quick-search" placeholder="Search 26 divisions or services...">
+            <label for="mobile-cat-filter" class="visually-hidden">Search all divisions, subcategories, services, and corporate pillars</label>
+            <input id="mobile-cat-filter" type="search" class="cat-quick-search" placeholder="Search all divisions, subcategories & services...">
           </div>
           <div id="mobile-div-list" style="display:flex;flex-direction:column;gap:8px;">
             ${mobileDivRows}
@@ -362,8 +361,8 @@ function renderFooter(): string {
           <h2 class="footer-heading">Featured Divisions (01–26)</h2>
           <ul class="footer-links">
             ${DIVISIONS.slice(0, 6)
-              .map((d) => `<li><a href="/services/${esc(d.slug)}/index.html">${esc(d.number)}. ${esc(d.shortTitle)}</a></li>`)
-              .join("")}
+      .map((d) => `<li><a href="/services/${esc(d.slug)}/index.html">${esc(d.number)}. ${esc(d.shortTitle)}</a></li>`)
+      .join("")}
             <li><a href="/services" style="font-weight:700;color:var(--scavex-green-accessible);">Browse all 26 divisions &amp; ${TOTAL_SERVICE_PAGES} services →</a></li>
           </ul>
         </div>
@@ -632,8 +631,8 @@ export function renderDocument({
   const extraNodes = Array.isArray(jsonLd)
     ? jsonLd.filter((n): n is Record<string, unknown> => Boolean(n)).map((n) => ({ ...n, "@context": undefined }))
     : jsonLd
-    ? [{ ...jsonLd, "@context": undefined }]
-    : [];
+      ? [{ ...jsonLd, "@context": undefined }]
+      : [];
 
   const pageSchemaGraph = {
     "@context": "https://schema.org",
@@ -667,8 +666,7 @@ export function renderDocument({
 
   const renderedShell = rewriteBodyPaths(`
   <a href="#main-content" class="skip-link">Skip to main content</a>
-  ${
-    includeIntro
+  ${includeIntro
       ? `
   <div id="scavex-logo-intro" class="logo-intro" role="dialog" aria-modal="true" aria-label="Scavex Ventures Introduction" hidden>
     <div class="logo-intro-card">
@@ -681,7 +679,7 @@ export function renderDocument({
     <button type="button" id="scavex-intro-skip" class="logo-intro-skip">Skip Intro</button>
   </div>`
       : ""
-  }
+    }
   ${renderHeader(activePath)}
   <main id="main-content">
     ${renderPageNavStrip(cleanCanon)}
@@ -726,12 +724,12 @@ export function renderDocument({
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=20261229k">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20261230d">
   <script type="application/ld+json">${JSON.stringify(pageSchemaGraph)}</script>
 </head>
 <body>
   ${renderedShell}
-  <script type="module" src="/assets/js/main.js?v=20261229k"></script>
+  <script type="module" src="/assets/js/main.js?v=20261230a"></script>
 </body>
 </html>`;
 }
@@ -783,13 +781,13 @@ export function renderHomeMainServicesSection(): string {
     <div class="cat-filter-chips" role="group" aria-label="Filter 26 business divisions by sector">
       <button type="button" class="cat-filter-chip" data-cat-group-filter="all" aria-pressed="true">All (${DIVISIONS.length})</button>
       ${DIVISION_GROUPS.map(
-        (g) => `<button type="button" class="cat-filter-chip" data-cat-group-filter="${esc(g.id)}" aria-pressed="false">${esc(g.label)}</button>`
-      ).join("")}
+    (g) => `<button type="button" class="cat-filter-chip" data-cat-group-filter="${esc(g.id)}" aria-pressed="false">${esc(g.label)}</button>`
+  ).join("")}
     </div>
     <div class="cat-filter-meta">
-      <label for="cat-quick-search" class="visually-hidden">Search 26 divisions, subcategories, or services</label>
-      <input id="cat-quick-search" type="search" class="cat-quick-search" placeholder="Search divisions or 312 services...">
-      <span id="cat-count-status" class="cat-count-status">${DIVISIONS.length} of ${DIVISIONS.length}</span>
+      <label for="cat-quick-search" class="visually-hidden">Search 26 divisions, subcategories, services, or corporate pillars</label>
+      <input id="cat-quick-search" type="search" class="cat-quick-search" placeholder="Search all divisions, subcategories, services...">
+      <span id="cat-count-status" class="cat-count-status" aria-live="polite">${DIVISIONS.length} of ${DIVISIONS.length}</span>
       <button type="button" id="cat-filter-reset" class="btn btn-secondary btn-sm" hidden>Reset</button>
     </div>
   </search>
