@@ -31,8 +31,8 @@ export function renderHomePage(): string {
           <span class="badge-dot-pulse"></span>
           <span>${esc(COMPANY.heroEyebrow)}</span>
         </div>
-        <div class="scavex-h1-box">
-          <h1 class="hero-title">
+        <div class="scavex-h1-box scavex-h1-slogan-box">
+          <h1 class="hero-title hero-title-slogan">
             Premium Brand for <span class="text-brand-gradient">Premiers.</span>
           </h1>
         </div>

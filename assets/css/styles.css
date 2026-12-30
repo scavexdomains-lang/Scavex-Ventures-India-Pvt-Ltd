@@ -49,6 +49,24 @@
   --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --in-oklch: ;
+}
+
+@supports (background: linear-gradient(in oklch, white, black)) {
+  :root {
+    --in-oklch: in oklch;
+  }
+}
+
+@keyframes scavexLogoColorFlow {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
 }
 
 @property --scavex-beam-angle {
@@ -137,13 +155,18 @@ h4,
 .why-achieve-num,
 .mega-cat-num,
 .exp-tab-kicker,
-.card-badge span {
+.card-badge span,
+.hero-logo-footer span:last-child {
   font-variant-numeric: tabular-nums lining-nums;
 }
 
-.mega-cat-num,
-.ux-kbd-badge,
 .hero-logo-footer span:last-child {
+  font-family: var(--font-sans);
+  font-feature-settings: "zero" 0;
+}
+
+.mega-cat-num,
+.ux-kbd-badge {
   font-family: var(--font-mono);
 }
 
@@ -14593,6 +14616,10 @@ body::before {
     gap: 6px !important;
   }
 
+  .hero-grid > * {
+    min-width: 0;
+  }
+
   .scavex-h1-box {
     padding: 12px 14px !important;
     margin-top: 8px !important;
@@ -14601,9 +14628,59 @@ body::before {
     outline-offset: 2px !important;
   }
 
+  .scavex-h1-box.scavex-h1-slogan-box {
+    container-type: inline-size;
+    padding: 11px 12px !important;
+  }
+
   .hero-title {
     font-size: clamp(1.5rem, 6.4vw, 1.92rem) !important;
     line-height: 1.16 !important;
+  }
+
+  .scavex-h1-box .hero-title.hero-title-slogan {
+    display: block;
+    white-space: nowrap !important;
+    text-wrap: nowrap !important;
+    font-size: clamp(0.95rem, 5.8cqi, 1.88rem) !important;
+    line-height: 1.18 !important;
+    letter-spacing: -0.03em !important;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    background-image: linear-gradient(
+      90deg var(--in-oklch),
+      #026311 0%,
+      #027a15 24%,
+      #03a61c 42%,
+      #926a11 62%,
+      #b38216 80%,
+      #8b6821 100%
+    );
+    background-size: 240% 100%;
+    background-position: 45% 50%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .scavex-h1-box .hero-title.hero-title-slogan .text-brand-gradient {
+    display: contents;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .scavex-h1-box .hero-title.hero-title-slogan {
+      animation: scavexLogoColorFlow 6s ease-in-out infinite alternate;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .scavex-h1-box .hero-title.hero-title-slogan {
+      background: none !important;
+      color: CanvasText !important;
+      -webkit-text-fill-color: currentColor;
+    }
   }
 
   .lvl2-hero-title,
